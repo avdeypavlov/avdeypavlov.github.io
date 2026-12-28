@@ -1,3 +1,4 @@
+// © 2026 Avdey Pavlov. All rights reserved.
 (function () {
   "use strict";
   var today = new Date(), root = document.documentElement;
@@ -80,8 +81,8 @@
   }
   function colors() {
     var dark = root.classList.contains("dark");
-    COL = dark ? { dark: dark, top: "#eef0f1", low: "#c6cdd6", edge: "rgba(255,255,255,.35)", flake: "rgba(210,226,242,.5)" }
-      : { dark: dark, top: "#ffffff", low: "#dfe3e8", edge: "rgba(92,102,116,.4)", flake: "#ffffff", rim: "rgba(84,94,108,.46)" };
+    COL = dark ? { dark: dark, top: "#eef0f1", low: "#c6cdd6", edge: "rgba(255,255,255,.35)", flake: "rgb(226,234,243)" }
+      : { dark: dark, top: "#ffffff", low: "#dfe3e8", edge: "rgba(92,102,116,.4)", flake: "#ffffff", rim: "rgba(84,94,108,.62)" };
     COL.frost = dark ? "#7d9cba" : "#e4f0fb";
     drawFrost();
     drifts.forEach(function (d) { d.dirty = true; });
@@ -328,6 +329,21 @@
   function control(e) { return !e.target.closest || !!e.target.closest("a, button, input, dialog"); }
   function playing(e) { return snowing && !calm.matches && e.pointerType === "mouse" && !document.querySelector("dialog[open]"); }
 
+  function mascot(x, y) { return !!window.mascotAt && window.mascotAt(x, y); }
+  function past() {
+    if (!held) return false;
+    held.past = held.past || held.way || Math.sign(mx - held.b.d.rect.left - held.was);
+    return !held.past || held.way !== -held.past;
+  }
+  function tread(d, dt) {
+    if (window.mascotFeet) window.mascotFeet(d.box).forEach(function (feet) {
+      for (var i = Math.max(1, Math.ceil((feet.x - feet.half) / STEP)); i <= Math.min(d.h.length - 2, (feet.x + feet.half) / STEP); i++) {
+        var low = d.thick * (0.5 + 0.5 * Math.pow(Math.abs(i * STEP - feet.x) / feet.half, 6)), over = d.h[i] - low;
+        if (over > 0.3) { d.h[i] -= over * Math.min(1, dt * 9); d.dirty = d.moving = true; }
+      }
+    });
+  }
+
   function onMove(e) {
     if (!playing(e)) return;
     mx = e.clientX; my = e.clientY;
@@ -339,8 +355,12 @@
     moved = false;
     if (press && !hand && Math.hypot(mx - press.x, my - press.y) > 6) take(press);
     if (hand) return;
+    var near = !press && mascot(mx, my);
+    if (near && !past()) { root.classList.remove("snow-grab"); return let_go(); }
+    if (!near && held) held.past = 0;
     var man = overMan(mx, my), mine = held && !man && my > held.b.d.rect.top - held.b.r * 2 - 30 && my < held.b.d.rect.top + deep(held.b.d) && mx > held.b.d.rect.left + held.b.d.from - 8 && held.b.d;
     var d = mine || (!man && ((overBall(mx, my, 5) || {}).d || driftAt(mx, my, 24)));
+    if (near && !mine) { root.classList.remove("snow-grab"); return let_go(); }
     root.classList.toggle("snow-grab", !!(d || man));
     if (press) return;
     if (!d || d.quiet > T) return let_go();
@@ -386,7 +406,7 @@
   document.addEventListener("pointermove", onMove, { passive: true });
   document.addEventListener("pointerdown", function (e) {
     press = null;
-    if (!playing(e) || e.button || control(e) || !e.target.closest(ZONE)) return;
+    if (!playing(e) || e.button || control(e) || !e.target.closest(ZONE) || mascot(e.clientX, e.clientY)) return;
     look();
     var p = { x: e.clientX, y: e.clientY, man: overMan(e.clientX, e.clientY), ball: overBall(e.clientX, e.clientY, 8), drift: driftAt(e.clientX, e.clientY, 14) };
     if (p.man || p.ball || p.drift) press = p;
@@ -398,7 +418,7 @@
   root.addEventListener("pointerleave", function () { if (held || seen) { let_go(); wake(); } });
   document.addEventListener("click", function (e) {
     if (skip) { skip = false; e.preventDefault(); e.stopPropagation(); return; }
-    if (!snowing || calm.matches || control(e) || !e.target.closest(ZONE) || (e.pointerType && e.pointerType !== "mouse")) return;
+    if (!snowing || calm.matches || control(e) || !e.target.closest(ZONE) || (e.pointerType && e.pointerType !== "mouse") || mascot(e.clientX, e.clientY)) return;
     look();
     var m = overMan(e.clientX, e.clientY), b = !m && overBall(e.clientX, e.clientY, 5);
     if (m && e.detail < 2) m.wob = 0;
@@ -529,17 +549,17 @@
   var sky = document.createElement("canvas"), W = 0, H = 0, flakes = [], clock = 0, gyre = null, still = 2, cost = 0, share = 1;
   sky.className = "winter-sky";
   sky.setAttribute("aria-hidden", "true");
-  function flake(r) { var big = Math.random() < 0.25; return { q: Math.random(), c: Math.floor(rnd(0, W / CELL)), r: r, big: big, every: big ? 0.17 : 0.37, t: rnd(0, 0.37), k: 1 }; }
+  function flake() { return { q: Math.random(), x: rnd(0, W), y: rnd(0, H), z: Math.max(-0.2, 1.6 * Math.pow(Math.random(), 1.5) - 0.24), p: rnd(0, 6.28), vx: 0, vy: 22, a: 0 }; }
   function fit() {
     var k = ratio(), w = sky.clientWidth, h = sky.clientHeight;
     if (sky.width !== Math.round(w * k) || sky.height !== Math.round(h * k)) { sky.width = Math.round(w * k); sky.height = Math.round(h * k); }
     W = w; H = h;
-    var n = Math.round(Math.min(500, W * H / 2900) * share);
-    while (flakes.length < n) flakes.push(flake(Math.floor(rnd(0, H / CELL))));
+    var n = Math.round(lim(W * H / 2100, 120, 900) * share);
+    while (flakes.length < n) flakes.push(flake());
     flakes.length = n;
   }
   var PANELS = ".hero-demo, .frame, .web-stage, .step-single, .box, .live-frame";
-  var lines = [], mask = null, across = 0, seenAt = -1;
+  var lines = [], mask = null, across = 0, down = 0, seenAt = -1;
   function readLines() {
     lines = []; mask = null;
     var main = document.querySelector("main"), box = document.createRange(), node;
@@ -559,8 +579,8 @@
   }
   function cover() {
     if (mask && seenAt === scrollY) return;
-    seenAt = scrollY; across = Math.ceil(W / CELL) + 1;
-    var down = Math.ceil(H / CELL) + 1, far = W < 700 ? 40 : 88;
+    seenAt = scrollY; across = Math.ceil(W / CELL) + 1; down = Math.ceil(H / CELL) + 1;
+    var far = W < 700 ? 40 : 88;
     mask = new Float32Array(across * down).fill(1);
     lines.forEach(function (n) {
       var t = n.t - (n.pinned ? 0 : scrollY), b = n.b - (n.pinned ? 0 : scrollY), few = W < 700 ? 0.2 : n.pinned ? 0 : 0.05;
@@ -584,37 +604,74 @@
       gyre = { x: W * (s > 0 ? rnd(0.05, 0.5) : rnd(0.5, 0.95)), y: H * rnd(0.15, 0.6), vx: s * rnd(50, 110), vy: rnd(10, 35), s: s, R: Math.min(W * 0.32, rnd(130, 230)), age: 0, life: rnd(5, 8) };
     }
   }
-  function chance(v) { return Math.floor(v + Math.random()); }
+  var stirs = [], swing = null;
+  function onSwing(e) {
+    var t = e.timeStamp, x = e.clientX, y = e.clientY, s = swing;
+    if (!playing(e) || held || hand || mascot(x, y)) { swing = null; return; }
+    if (!s || t - s.t > 120) { swing = { x: x, y: y, t: t, vx: 0, vy: 0, way: 0, turn: 0, side: 1 }; return; }
+    var dt = Math.max(0.004, (t - s.t) / 1000), dx = x - s.x, dy = y - s.y, k = Math.min(1, dt * 25), vx = s.vx + (dx / dt - s.vx) * k, vy = s.vy + (dy / dt - s.vy) * k;
+    s.turn = s.turn * 0.9 + (s.vx * vy - s.vy * vx) / (Math.hypot(s.vx, s.vy) * Math.hypot(vx, vy) + 1);
+    if (Math.abs(s.turn) > 0.15) s.side = Math.sign(s.turn);
+    s.vx = vx; s.vy = vy; s.x = x; s.y = y; s.t = t;
+    if ((s.way += Math.hypot(dx, dy)) < 40) return;
+    s.way = 0;
+    var v = Math.hypot(vx, vy), p = Math.pow(lim(v / 1800, 0, 1), 1.3);
+    if (p < 0.02) return;
+    stirs.push({ x: x, y: y, vx: vx / v * p, vy: vy / v * p, p: p, s: s.side, R: 60 + 90 * p, age: 0, life: 0.8 + 1.4 * p });
+    if (stirs.length > 10) stirs.shift();
+  }
+  function stir(x, y) {
+    var vx = 0, vy = 0;
+    stirs.forEach(function (e) {
+      var dx = x - e.x, dy = y - e.y, q = Math.hypot(dx, dy) || 1;
+      if (q > e.R) return;
+      var left = 1 - e.age / e.life, round = 60 * e.p * e.s * Math.sin(Math.PI * q / e.R) * left, on = 44 * (1 - q / e.R) * left;
+      vx += -dy / q * round + e.vx * on; vy += dx / q * round + e.vy * on;
+    });
+    var v = Math.hypot(vx, vy), k = Math.min(1, 96 / (v || 1));
+    return { x: vx * k, y: vy * k, v: v * k };
+  }
   function fall(f, dt) {
-    if ((f.t += dt) < f.every * f.k) return;
-    f.t = 0;
-    var x = f.c * CELL, y = f.r * CELL, n = Math.ceil(W / CELL);
-    var vx = 0.45 * Math.sin(x / 190 + clock * 0.5) * Math.cos(y / 140 - clock * 0.4) + 0.8 * Math.sin(clock * 0.35) * Math.sin(clock * 0.13 + 1), vy = 1;
+    var vx = 14 * Math.sin(f.x / 260 + clock * 0.3) * Math.cos(f.y / 210 - clock * 0.2) + 12 * Math.sin(clock * 0.21) + 6 * Math.sin(clock * 0.9 + f.p), vy = 15 + 17 * f.z, quick = 1.6;
     if (gyre) {
-      var dx = x - gyre.x, dy = y - gyre.y, q = Math.hypot(dx, dy) || 1;
-      if (q < gyre.R) {
-        var p = 3.4 * Math.sin(Math.PI * gyre.age / gyre.life) * Math.min(1, 1.6 * (1 - q / gyre.R));
+      var dx = f.x - gyre.x, dy = f.y - gyre.y, q = Math.hypot(dx, dy) || 1, R = gyre.R * 1.4;
+      if (q < R) {
+        var p = 92 * Math.sin(Math.PI * gyre.age / gyre.life) * Math.min(1, 1.6 * (1 - q / R));
         vx += (-dy / q * gyre.s - dx / q * 0.25) * p; vy += (dx / q * gyre.s - dy / q * 0.25) * p;
       }
     }
-    var len = Math.max(0.7, Math.hypot(vx, vy));
-    f.k = rnd(0.85, 1.15) / len;
-    f.c = (f.c + chance(vx / len) + n) % n; f.r += chance(vy / len);
-    if (f.r * CELL > H) { f.r = 0; f.c = Math.floor(rnd(0, n)); }
+    if (stirs.length) { var m = stir(f.x, f.y); vx += m.x; vy += m.y; quick += m.v / 12; }
+    var ease = Math.min(1, dt * quick);
+    f.vx += (vx - f.vx) * ease; f.vy += (vy - f.vy) * ease;
+    f.x += f.vx * dt; f.y += f.vy * dt;
+    if (f.x < -6) f.x = W + 6; else if (f.x > W + 6) f.x = -6;
+    if (f.y > H + 6) { f.y = -6; f.x = rnd(0, W); f.a = 0; } else if (f.y < -30) f.y = -6;
   }
+  function near(f) { return mask[lim(Math.round(f.y / CELL), 0, down - 1) * across + lim(Math.round(f.x / CELL), 0, across - 1)] || 0; }
+  function low(y) { return 1 - 0.7 * ease(lim((y / H - 0.35) / 0.65, 0, 1)); }
   function drawSky(dt) {
-    var from = performance.now(), c = sky.getContext("2d"), k = ratio();
+    var from = performance.now(), c = sky.getContext("2d"), k = ratio(), tones = [];
+    if (sky.width !== Math.round(W * k)) fit();
     c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H);
     wind(dt); cover();
-    c.beginPath();
+    stirs = stirs.filter(function (e) { e.x += e.vx * 70 * dt; e.y += e.vy * 70 * dt; return (e.age += dt) < e.life; });
     flakes.forEach(function (f) {
       if (dt) fall(f, dt);
-      var x = f.c * CELL, y = f.r * CELL, r = (f.big ? 1.75 : 1) * (COL.rim ? 1.8 : 1) * lim(((mask[f.r * across + f.c] || 0) * 1.25 - f.q) * 4, 0, 1);
-      if (r < 0.3) return;
-      c.moveTo(x + r, y); c.arc(x, y, r, 0, 7);
+      f.a += (lim((near(f) * 1.25 - f.q) * 4, 0, 1) - f.a) * (dt ? Math.min(1, dt * 5) : 1);
+      var a = (COL.rim ? 0.25 + 0.25 * f.z : 0.25 + 0.35 * f.z) * f.a * low(f.y), n = Math.min(9, Math.floor(a * 10));
+      if (a > 0.03) (tones[n] = tones[n] || []).push(f);
     });
-    if (COL.rim) { c.strokeStyle = COL.rim; c.lineWidth = 1; c.stroke(); }
-    c.fillStyle = COL.flake; c.fill();
+    tones.forEach(function (list, n) {
+      c.beginPath();
+      list.forEach(function (f) {
+        var side = Math.max(1, Math.round((1.6 + 1.15 * f.z) * (COL.rim ? 1.5 : 1) * k) / k);
+        c.rect(Math.round((f.x - side / 2) * k) / k, Math.round((f.y - side / 2) * k) / k, side, side);
+      });
+      c.globalAlpha = (n + 0.7) / 10;
+      if (COL.rim) { c.strokeStyle = COL.rim; c.lineWidth = 0.8; c.stroke(); c.globalAlpha = 1; }
+      c.fillStyle = COL.flake; c.fill();
+    });
+    c.globalAlpha = 1;
     cost += (performance.now() - from - cost) * 0.05;
     if (cost > 4 && share > 0.3) { share /= 2; cost = 0; fit(); }
   }
@@ -630,13 +687,13 @@
     frame = 0;
     if (away()) return;
     if (document.querySelector("dialog[open]")) { release(); rest(400); return; }
-    var dt = Math.min(0.1, (now - last) / 1000), busy = play(Math.min(0.04, dt));
+    var dt = Math.min(0.1, (now - last) / 1000), busy = play(Math.min(0.04, dt)) || !calm.matches;
     last = now;
     if (calm.matches) { drawSky(0); }
-    else if ((skyDue += dt) > 0.045) { drawSky(skyDue); skyDue = 0; }
+    else if ((skyDue += dt) > 0.012) { drawSky(skyDue); skyDue = 0; }
     if ((slow += dt) > 0.5) { drifts.forEach(function (d) { if (d.moving) grow(d, slow); }); slow = 0; }
-    drifts.forEach(function (d) { if (d.dirty && d.w) paint(d); });
-    if (busy) wake(); else if (!calm.matches) rest(40);
+    drifts.forEach(function (d) { tread(d, dt); if (d.dirty && d.w) paint(d); });
+    if (busy) wake();
   }
   function measure() { if (!snowing) return; fit(); readLines(); drifts.forEach(size); wake(); }
 
@@ -720,6 +777,7 @@
     if (tongue !== root.lang) { tongue = root.lang; measure(); }
     if (snowing && root.classList.contains("dark") !== COL.dark) { colors(); wake(); }
   }).observe(root, { attributes: true, attributeFilter: ["class", "lang"] });
+  addEventListener("pointermove", onSwing, { passive: true });
   addEventListener("resize", measure);
   addEventListener("scroll", function () { if (calm.matches) wake(); }, { passive: true });
   document.addEventListener("visibilitychange", wake);

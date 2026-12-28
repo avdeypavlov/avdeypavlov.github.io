@@ -1,3 +1,4 @@
+// © 2026 Avdey Pavlov. All rights reserved.
 (function () {
   "use strict";
   var RU = {

@@ -1,3 +1,4 @@
+// © 2026 Avdey Pavlov. All rights reserved.
 (function () {
   if (!history.pushState || !window.fetch || !window.DOMParser || !document.body.replaceChildren) return;
 

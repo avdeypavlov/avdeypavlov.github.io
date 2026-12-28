@@ -1,3 +1,4 @@
+// © 2026 Avdey Pavlov. All rights reserved.
 (function () {
   "use strict";
 
@@ -30,7 +31,6 @@
     return navigator.clipboard.writeText(text).catch(byHand);
   }
 
-  var USE_SYNTH = false;
   var SOUND_FILES = { click: "assets/sounds/click.wav", open: "assets/sounds/open.wav", close: "assets/sounds/close.wav" };
   var isTouch =
     window.matchMedia("(max-width: 768px)").matches ||
@@ -46,7 +46,7 @@
       return raw[name];
     }
     function preload() {
-      if (USE_SYNTH || isTouch) return;
+      if (isTouch) return;
       var events = ["pointermove", "pointerdown", "wheel", "keydown"];
       function go() {
         events.forEach(function (type) { window.removeEventListener(type, go, true); });
@@ -75,60 +75,13 @@
       }).catch(function () {});
     }
 
-    function burst(when, freq, opts) {
-      opts = opts || {};
-      var duration = opts.duration != null ? opts.duration : 0.004;
-      var decay = opts.decay != null ? opts.decay : 20;
-      var length = Math.round(ctx.sampleRate * duration);
-      var buffer = ctx.createBuffer(1, length, ctx.sampleRate);
-      var data = buffer.getChannelData(0);
-      for (var i = 0; i < length; i++) {
-        data[i] = (2 * Math.random() - 1) * Math.exp(-i / decay);
-      }
-
-      var filter = ctx.createBiquadFilter();
-      filter.type = opts.filterType || "bandpass";
-      var randomization = opts.randomization != null ? opts.randomization : 0.1;
-      filter.frequency.value = freq * (1 + (Math.random() - 0.5) * randomization);
-      filter.Q.value = opts.filterQ != null ? opts.filterQ : 8;
-
-      var gain = ctx.createGain();
-      gain.gain.value = opts.gain != null ? opts.gain : 1;
-
-      var source = ctx.createBufferSource();
-      source.buffer = buffer;
-      source.connect(filter).connect(gain).connect(ctx.destination);
-      source.start(when);
-      source.onended = function () {
-        source.disconnect();
-        filter.disconnect();
-        gain.disconnect();
-      };
-    }
-
-    var presets = {
-      hover: function (t, n) {
-        burst(t, 2000, { duration: 0.003, decay: 15, filterQ: 4, gain: 0.4 * n });
-      },
-      click: function (t, n) {
-        burst(t, 4000, { decay: 25, gain: 3 * n });
-      },
-      select: function (t, n) {
-        burst(t, 2000, { duration: 0.006, decay: 30, filterQ: 5, gain: 1.2 * n });
-      },
-      toggle: function (t, n) {
-        burst(t, 3200, { duration: 0.004, decay: 18, filterQ: 7, gain: 1.8 * n });
-      },
-    };
-
     function play(name, volume) {
       var n = volume != null ? volume : 1;
       if (isTouch || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       try {
         ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
         if (ctx.state === "suspended") ctx.resume();
-        if (USE_SYNTH) { if (presets[name]) presets[name](ctx.currentTime, n); }
-        else if (SOUND_FILES[name]) playFile(name, n);
+        if (SOUND_FILES[name]) playFile(name, n);
       } catch (e) {}
     }
 
@@ -148,14 +101,13 @@
     }
 
     function isPageSound(el) {
-      return !USE_SYNTH && (el.dataset.uiSound === "open" || el.dataset.uiSound === "close");
+      return el.dataset.uiSound === "open" || el.dataset.uiSound === "close";
     }
 
     function sound(el) {
       if (isDisabled(el)) return;
       var kind = el.dataset.uiSound;
-      if (USE_SYNTH) UISound.play(kind === "toggle" ? "toggle" : "click");
-      else UISound.play(kind === "open" || kind === "close" ? kind : "click");
+      UISound.play(kind === "open" || kind === "close" ? kind : "click");
     }
     function onPress(e) {
       if (e.button === 0 && !isPageSound(e.currentTarget)) sound(e.currentTarget);

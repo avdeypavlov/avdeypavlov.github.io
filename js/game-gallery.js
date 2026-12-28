@@ -1,3 +1,4 @@
+// © 2026 Avdey Pavlov. All rights reserved.
 (function () {
   var card = document.querySelector(".game-strip");
   var dialog = document.querySelector(".game-gallery");

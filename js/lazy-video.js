@@ -1,3 +1,4 @@
+// © 2026 Avdey Pavlov. All rights reserved.
 (function () {
   var agent = navigator.userAgentData;
   var macChrome = agent && agent.platform === 'macOS' && agent.brands.some(function (brand) {
