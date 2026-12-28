@@ -89,7 +89,6 @@
     if (video.framed) return;
     if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(function () { if (!video.paused) hideStill(video); });
   }
-  function debugOptions() { return window.caseDebug || {}; }
   function setLoading(video, on) {
     if (on && video.loadingShown) return;
     video.loadingShown = on;
@@ -97,9 +96,9 @@
     clearTimeout(video.shimmerEnd);
     if (!on) { video.parentElement.classList.remove('is-loading'); return; }
     video.shimmerTimer = setTimeout(function () {
-      if (videoShown(video) && (video.readyState < 3 || video.debugWait || video.gated || video.turnTimer > 0)) video.parentElement.classList.add('is-loading');
+      if (videoShown(video) && (video.readyState < 3 || video.gated || video.turnTimer > 0)) video.parentElement.classList.add('is-loading');
     }, SHIMMER_DELAY);
-    if (!debugOptions().delay) video.shimmerEnd = setTimeout(function () { video.parentElement.classList.remove('is-loading'); }, SHIMMER_LIMIT);
+    video.shimmerEnd = setTimeout(function () { video.parentElement.classList.remove('is-loading'); }, SHIMMER_LIMIT);
   }
 
   var START_MIN = 2, START_SLOW = 3, START_MAX = 8, AMPLE = 12, FAST = 3;
@@ -209,25 +208,14 @@
   setInterval(unfreeze, 300);
   function syncVideo(video) {
     if (videoShown(video)) {
-      if (!video.paused || video.debugWait || video.gated) return;
-      var debug = debugOptions();
-      if (debug.blockAutoplay) { setLoading(video, false); return; }
+      if (!video.paused || video.gated) return;
       setLoading(video, true);
-      if (debug.delay) {
-        video.debugWait = setTimeout(function () {
-          video.debugWait = 0;
-          if (videoShown(video) && isFinite(debug.delay)) startVideo(video);
-        }, isFinite(debug.delay) ? debug.delay : 2147483647);
-        return;
-      }
       if (waitTurn(video)) return;
       gate(video);
     } else {
       video.gated = false;
       clearTimeout(video.turnTimer);
       video.turnTimer = 0;
-      clearTimeout(video.debugWait);
-      video.debugWait = 0;
       setLoading(video, false);
       if (!video.paused) video.pause();
     }
@@ -241,20 +229,6 @@
       if (held === on) return;
       held = on;
       lazyVideos.forEach(syncVideo);
-    },
-    reset: function () {
-      lazyVideos.forEach(function (video) {
-        clearTimeout(video.debugWait);
-        clearTimeout(video.turnTimer);
-        video.debugWait = video.turnTimer = 0;
-        video.gated = false;
-        setLoading(video, false);
-        video.pause();
-        showStill(video);
-        video.preload = 'none';
-        video.load();
-      });
-      lazyVideos.forEach(function (video) { if (video.inView) { video.preload = 'auto'; syncVideo(video); } });
     }
   };
   function showPoster(video) {
@@ -473,15 +447,4 @@
     fresh.forEach(watch);
   }
   add();
-
-  try {
-    var debugFlag = new URLSearchParams(location.search).get('debug');
-    if (debugFlag === 'off') localStorage.removeItem('caseDebug');
-    else if (debugFlag !== null) localStorage.setItem('caseDebug', '1');
-    if (localStorage.getItem('caseDebug')) {
-      var debugScript = document.createElement('script');
-      debugScript.src = 'js/debug.js?v=3';
-      document.body.appendChild(debugScript);
-    }
-  } catch (error) {}
 })();

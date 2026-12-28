@@ -200,12 +200,10 @@
 
     if (themeToggle) {
       themeToggle.addEventListener("click", function () {
-        document.documentElement.classList.toggle("dark");
+        var dark = document.documentElement.classList.toggle("dark");
         try {
-          localStorage.setItem(
-            "theme",
-            document.documentElement.classList.contains("dark") ? "dark" : "light"
-          );
+          if (dark === matchMedia("(prefers-color-scheme: dark)").matches) localStorage.removeItem("theme");
+          else localStorage.setItem("theme", dark ? "dark" : "light");
         } catch (e) {}
       });
     }

@@ -1194,7 +1194,7 @@ a.work-item[href]:focus-visible .work-caption-arrow {
   font-weight: 460;
   letter-spacing: 0;
   text-decoration: none;
-  transition: color 0.1s;
+  transition: color 0.35s ease;
 }
 
 .case-toc a:hover,
@@ -1203,36 +1203,11 @@ a.work-item[href]:focus-visible .work-caption-arrow {
 }
 
 @media (width >= 840px) {
-  .case-toc a {
-    position: relative;
-    width: fit-content;
-  }
+  .case-toc a { width: fit-content; }
+}
 
-  .case-toc li a::before,
-  .case-toc li a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -4px;
-    height: 2px;
-    border-radius: 1px;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-
-  .case-toc li a::before { background: var(--color-primary-10); }
-
-  .case-toc li a::after {
-    background: var(--color-primary-40);
-    transform: scaleX(var(--toc-progress, 0));
-    transform-origin: left;
-  }
-
-  .case-toc li[data-active="true"] a::before,
-  .case-toc li[data-active="true"] a::after {
-    opacity: 1;
-  }
+@media (hover: hover) and (pointer: fine) {
+  .case-toc a:hover { transition-duration: 0.1s; }
 }
 
 @media (width < 840px) {
@@ -2542,8 +2517,10 @@ html.dark .myplan-case .live-frame {
   object-fit: cover;
   mix-blend-mode: normal;
 }
-::view-transition-new(cover-myplan):not(:only-child) { animation: none; }
-::view-transition-old(cover-myplan):not(:only-child) { display: none; }
+::view-transition-new(cover-myplan) { animation: none; }
+::view-transition-old(cover-myplan) { display: none; }
+::view-transition-new(cover-myplan):only-child { animation: revert; }
+::view-transition-old(cover-myplan):only-child { display: block; }
 ::view-transition { background: var(--color-background); }
 ::view-transition-old(root) { animation: 140ms ease-out both cover-page-out; }
 ::view-transition-new(root) { animation: 280ms ease-out 120ms both cover-page-in; }
