@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>my.plan — Avdey Pavlov</title>
+  <link rel="icon" href="assets/icon-32.png?v=2" sizes="32x32">
+  <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <meta name="description" content="Mobile app for managing corporate SIM cards">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="my.plan — Avdey Pavlov">
+  <meta property="og:description" content="Mobile app for managing corporate SIM cards">
+  <meta property="og:image" content="https://avdeypavlov.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Avdey Pavlov. Product Designer is calling…">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/cases/myplan/cover-conveyor-v2-alpha-poster.webp?v=2" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="css/style.css?v=282">
+  <script src="js/i18n.js?v=21"></script>
+</head>
+<body>
+  <div class="case-top-fade" aria-hidden="true"></div>
+  <div class="case-shell">
+    <aside class="case-sidebar" id="case-sidebar">
+      <a href="./" class="case-back" aria-label="Index" data-ui-sound="close">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M5.5 4L1.5 8M1.5 8L5.5 12M1.5 8H10C11.3807 8 12.5 6.88071 12.5 5.5V5.5C12.5 4.11929 11.3807 3 10 3H8.5" stroke="currentColor"/>
+        </svg>
+        <span class="case-back-label">Index</span>
+      </a>
+      <button type="button" class="case-toc-toggle" aria-label="Sections" aria-controls="case-fold" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 6h12M2 10h12" stroke="currentColor" stroke-linecap="round"/>
+        </svg>
+        <span class="case-toc-now" aria-hidden="true"></span>
+      </button>
+      <nav class="case-toc" id="case-toc" aria-label="Case sections">
+        <a href="#top" class="case-toc-title" data-toc-title>my.plan</a>
+        <ul>
+          <li><a href="#about" data-toc-link>About</a></li>
+          <li><a href="#f1" data-toc-link>Navigation</a></li>
+          <li><a href="#service" data-toc-link>Service screen</a></li>
+          <li><a href="#esim" data-toc-link>eSIM swap</a></li>
+          <li><a href="#f2" data-toc-link>Bulk editing</a></li>
+          <li><a href="#f3" data-toc-link>Usage and charges</a></li>
+          <li><a href="#edge" data-toc-link>Edge cases</a></li>
+          <li><a href="#more" data-toc-link>Other screens</a></li>
+          <li><a href="#summary" data-toc-link>Summary</a></li>
+        </ul>
+      </nav>
+    </aside>
+    <nav class="case-fold" id="case-fold" aria-label="Case sections" hidden></nav>
+
+    <main class="case-article myplan-case" id="top">
+<header class="case-header">
+    <h1 class="case-title">
+      <span class="built-icon built-icon--outline">
+        <img class="built-logo" src="assets/icons/myplan-logo.png" alt="" width="128" height="128">
+      </span>
+      my.plan
+    </h1>
+    <p class="case-description">Mobile app for managing corporate SIM cards</p>
+    <div class="hero-demo">
+      <video class="cover-video" muted loop playsinline preload="none" data-lazy poster="assets/cases/myplan/cover-conveyor-v2-alpha-poster.webp?v=2" width="1080" height="1080" aria-label="My.Plan app overview">
+        <source src="assets/cases/myplan/cover-conveyor-v2-alpha.mov?v=2" type='video/quicktime; codecs="hvc1"'>
+        <source src="assets/cases/myplan/cover-conveyor-v2-alpha.webm" type="video/webm">
+      </video>
+    </div>
+    <dl class="meta">
+      <div><dt>Company</dt><dd>Ronas IT</dd></div>
+      <div><dt>Role</dt><dd>UX/UI Designer</dd></div>
+      <div><dt>Domain</dt><dd>B2B Telecom</dd></div>
+      <div><dt>Platform</dt><dd>Web → Mobile</dd></div>
+      <div><dt>Scale</dt><dd>11 sections, 350+ screens</dd></div>
+    </dl>
+  </header>
+
+  <section id="about">
+    <div class="case-heading-row"><h2 class="case-heading" data-toc-section>About</h2><span class="case-heading-line" aria-hidden="true"></span></div>
+    <p><a href="https://www.plan.com/"><span class="shine">my.plan</span></a> — a service for managing corporate mobile plans. Company managers use it to share data between employees, set limits and block access to certain categories of websites.</p>
+    <h3 class="case-subheading">Problem</h3>
+    <p>The client had no proper mobile app, and the web version was hard to use: tangled navigation, features hidden in unexpected sections. For a large and complex product this is critical, because users simply don't want to figure out something like that.</p>
+    <p>A web app like this couldn't be moved to mobile one-to-one, so the architecture had to be reworked.</p>
+    <h3 class="case-subheading">My role</h3>
+    <p>I was the only designer on the project and led it from concept to final designs. I used the web version as a content reference and designed the logic of the mobile app from scratch.</p>
+    <h3 class="case-subheading">How I worked</h3>
+    <p>I worked in cycles, section by section: broke down the requirements, looked for solutions on Mobbin and together with Claude and ChatGPT, sketched options on paper and only then moved to Figma. I defended the finished designs to the client through the project manager.</p>
+  </section>
+
+  <section id="f1" class="feature">
+    <div class="case-heading-row"><h2 class="case-heading" data-toc-section>Navigation</h2><span class="case-heading-line" aria-hidden="true"></span></div>
+    <p>The web app relied on dropdown menus, slide-out panels and segmented controls nested inside each other. You can live with that on desktop, but it doesn't work on a phone, so I rebuilt the navigation from scratch.</p>
+
+    <h3 class="case-subheading">Main sections</h3>
+    <p>On the web, sections opened from dropdown menus in the header. You hover over an item, wait for the menu and go one more level deep. That's inconvenient even on desktop, and on a phone there's simply nothing to hover with.</p>
+    <p>I moved the main sections into a tab bar: Home, Usage, Controls and Products. The support chat, which sat in the bottom-right corner on the web, moved there too.</p>
+    <p>Home now shows the list of services with their charges and alerts, and invoices can be reached right from there.</p>
+    <div class="cmp browser-comparison">
+      <div class="seg" role="tablist" aria-label="Mobile or web">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-view="mob" data-ui-sound="toggle">Mobile</button>
+        <button type="button" role="tab" aria-selected="false" data-view="web" data-ui-sound="toggle" tabindex="-1">Web</button>
+      </div>
+      <div class="frame">
+        <div class="view browser-preview" data-view="web" role="tabpanel" aria-hidden="true">
+          <div class="browser-window">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-address">plan.com</div>
+            </div>
+            <button type="button" class="browser-screen browser-screen-crop" aria-label="Open the full web screenshot" aria-haspopup="dialog"><img loading="lazy" src="assets/cases/myplan/usage-web.webp" alt="my.plan web: Usage dropdown menu over the service list and map" width="3808" height="2128"></button>
+          </div>
+        </div>
+        <div class="view is-active" data-view="mob" role="tabpanel"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/tabs-mobile-poster.webp" width="750" height="1624" aria-label="my.plan mobile: switching between the main sections in the tab bar"><source src="assets/cases/myplan/tabs-mobile.mp4" type="video/mp4"></video></div></div></div>
+      </div>
+    </div>
+
+    <h3 class="case-subheading">Map</h3>
+    <p>On the web, the map opened right away and took up most of the main screen. On a phone it would be cramped next to the service list, so I moved it to a separate screen that opens from Home and from the Controls tab.</p>
+    <div class="cmp browser-comparison">
+      <div class="seg" role="tablist" aria-label="Mobile or web">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-view="mob" data-ui-sound="toggle">Mobile</button>
+        <button type="button" role="tab" aria-selected="false" data-view="web" data-ui-sound="toggle" tabindex="-1">Web</button>
+      </div>
+      <div class="frame">
+        <div class="view browser-preview" data-view="web" role="tabpanel" aria-hidden="true">
+          <div class="browser-window">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-address">plan.com</div>
+            </div>
+            <button type="button" class="browser-screen" aria-label="Open the full web screenshot with the map" aria-haspopup="dialog"><img loading="lazy" src="assets/cases/myplan/map-web.webp" alt="my.plan web: service list on the left and a map across most of the screen" width="2000" height="1118"></button>
+          </div>
+        </div>
+        <div class="view is-active" data-view="mob" role="tabpanel"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/map-mobile-poster.webp" width="750" height="1624" aria-label="my.plan mobile: a separate map screen with the service list in a bottom sheet"><source src="assets/cases/myplan/map-mobile.mp4" type="video/mp4"></video></div></div></div>
+      </div>
+    </div>
+
+    <h3 class="case-subheading">Slide-out panels</h3>
+    <p>On the web, service details slid out as a panel over the list and the map. That pattern can't be repeated on mobile, so all such panels became separate screens.</p>
+    <div class="cmp browser-comparison">
+      <div class="seg" role="tablist" aria-label="Mobile or web">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-view="mob" data-ui-sound="toggle">Mobile</button>
+        <button type="button" role="tab" aria-selected="false" data-view="web" data-ui-sound="toggle" tabindex="-1">Web</button>
+      </div>
+      <div class="frame">
+        <div class="view browser-preview" data-view="web" role="tabpanel" aria-hidden="true">
+          <div class="browser-window">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-address">plan.com</div>
+            </div>
+            <button type="button" class="browser-screen" aria-label="Open the full web screenshot with the service panel" aria-haspopup="dialog"><img src="assets/cases/myplan/panel-web.webp" alt="my.plan web: the service panel slides out over the list and map" width="2000" height="1118" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
+        <div class="view is-active" data-view="mob" role="tabpanel"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/panel-mobile-poster.jpg" width="750" height="1624" aria-label="my.plan mobile: going from the list to a separate service screen"><source src="assets/cases/myplan/panel-mobile.mp4" type="video/mp4"></video></div></div></div>
+      </div>
+    </div>
+
+    <h3 class="case-subheading">Segmented controls</h3>
+    <p>In many sections, such as devices and personal services, moving between pages was done with segmented controls. You tap one, another one appears inside it, and so on. But a segmented control is meant to filter content or switch the view; it shouldn't change what the page is about.</p>
+    <p>I replaced them with nested screens. The parent screen opens from the tab bar and child screens open on tap, like in any familiar mobile app.</p>
+    <div class="cmp browser-comparison">
+      <div class="seg" role="tablist" aria-label="Mobile or web">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-view="mob" data-ui-sound="toggle">Mobile</button>
+        <button type="button" role="tab" aria-selected="false" data-view="web" data-ui-sound="toggle" tabindex="-1">Web</button>
+      </div>
+      <div class="frame">
+        <div class="view browser-preview" data-view="web" role="tabpanel" aria-hidden="true">
+          <div class="browser-window">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-address">plan.com</div>
+            </div>
+            <button type="button" class="browser-screen" aria-label="Open the web video with segmented controls full screen" aria-haspopup="dialog"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/segments-web-poster.jpg" width="1904" height="1064" aria-hidden="true"><source src="assets/cases/myplan/segments-web.mp4" type="video/mp4"></video></button>
+          </div>
+        </div>
+        <div class="view is-active" data-view="mob" role="tabpanel"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/segments-mobile-poster.jpg" width="750" height="1624" aria-label="my.plan mobile: going from the service screen into a nested section"><source src="assets/cases/myplan/segments-mobile.mp4?v=3" type="video/mp4"></video></div></div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section id="service" class="feature">
+    <div class="case-heading-row"><h2 class="case-heading" data-toc-section>Service screen</h2><span class="case-heading-line" aria-hidden="true"></span></div>
+    <p>Everything in my.plan is built around services. A service is a specific employee together with their number, SIM card and device.</p>
+    <p>On the web, everything about a service was scattered across tabs and nested levels. I gathered the essentials on one screen and left the details one level deeper, in the subsections each block leads to.</p>
+    <div class="cmp browser-comparison">
+      <div class="seg" role="tablist" aria-label="Mobile or web">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-view="mob" data-ui-sound="toggle">Mobile</button>
+        <button type="button" role="tab" aria-selected="false" data-view="web" data-ui-sound="toggle" tabindex="-1">Web</button>
+      </div>
+      <div class="frame">
+        <div class="view browser-preview" data-view="web" role="tabpanel" aria-hidden="true">
+          <div class="browser-window">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-address">plan.com</div>
+            </div>
+            <button type="button" class="browser-screen" aria-label="Open the web video of the service screen full screen" aria-haspopup="dialog"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/segments-web-poster.jpg" width="1904" height="1064" aria-hidden="true"><source src="assets/cases/myplan/segments-web.mp4" type="video/mp4"></video></button>
+          </div>
+        </div>
+        <div class="view is-active" data-view="mob" role="tabpanel"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/service-mobile.webp" alt="my.plan mobile: service screen with Data usage, Charges, Service level, Controls and Products blocks" width="750" height="1624"></div></div></div>
+      </div>
+    </div>
+    <p class="case-demo-caption">The service screen is the entry point to all of its settings</p>
+    <div class="scen">
+      <div class="row head"><div>Web</div><div>Mobile</div></div>
+      <div class="row"><div class="q"><span class="cell-label" aria-hidden="true">Web</span>The plan was shown as a banner on every page</div><div class="a"><span class="cell-label" aria-hidden="true">Mobile</span>A separate Service level block</div></div>
+      <div class="row"><div class="q"><span class="cell-label" aria-hidden="true">Web</span>Data and charges were in one Data Use tab, and you had to dig to get to them</div><div class="a"><span class="cell-label" aria-hidden="true">Mobile</span>Two blocks: gigabytes and money are visible right away</div></div>
+      <div class="row"><div class="q"><span class="cell-label" aria-hidden="true">Web</span>Products lived in a separate tab</div><div class="a"><span class="cell-label" aria-hidden="true">Mobile</span>You can see right away how many products are active</div></div>
+      <div class="row"><div class="q"><span class="cell-label" aria-hidden="true">Web</span>The activity history was hidden deep</div><div class="a"><span class="cell-label" aria-hidden="true">Mobile</span>An Activity block</div></div>
+    </div>
+
+    <h3 class="case-subheading">What's inside</h3>
+    <div class="screen-slider browser-comparison" aria-roledescription="carousel" aria-label="Service screen subsections">
+      <div class="frame slider-frame" tabindex="0">
+        <div class="slider-track">
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/usage-mobile-poster.jpg?v=2" width="750" height="1624" aria-label="my.plan mobile: Data screen — data usage by type, gigabytes and money for the period"><source src="assets/cases/myplan/usage-mobile.mp4?v=2" type="video/mp4"></video></div></div><figcaption><b>Usage</b>Data usage by traffic type and country</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/charges-mobile-poster.jpg" width="750" height="1624" aria-label="my.plan mobile: Usage and Charges screen — all service charges by category: rental, add-ons and data"><source src="assets/cases/myplan/charges-mobile.mp4" type="video/mp4"></video></div></div><figcaption><b>Charges</b>All service charges: data, SMS and add-ons</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/service-level-mobile-poster.jpg?v=2" width="750" height="1624" aria-label="my.plan mobile: going from the service screen to Service level and upgrading to a higher plan"><source src="assets/cases/myplan/service-level-mobile.mp4?v=2" type="video/mp4"></video></div></div><figcaption><b>Service Level</b>Upgrading to a higher plan</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/controls-mobile-poster.jpg" width="750" height="1624" aria-label="my.plan mobile: service settings in Controls — limits, bars, IMEI, SIM swap"><source src="assets/cases/myplan/controls-mobile.mp4" type="video/mp4"></video></div></div><figcaption><b>Controls</b>Limits, bars, IMEI, SIM swap</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/products-mobile-poster.jpg" width="750" height="1624" aria-label="my.plan mobile: adding extra bundles in Products"><source src="assets/cases/myplan/products-mobile.mp4" type="video/mp4"></video></div></div><figcaption><b>Products</b>Adding extra bundles</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/diagnostics-mobile-poster.jpg" width="750" height="1624" aria-label="my.plan mobile: diagnostics of the connection, SIM and restrictions"><source src="assets/cases/myplan/diagnostics-mobile.mp4" type="video/mp4"></video></div></div><figcaption><b>Diagnostics</b>Checking the connection, SIM and restrictions</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/activity-mobile-poster.jpg?v=2" width="750" height="1624" aria-label="my.plan mobile: the service's action history in the Activity block"><source src="assets/cases/myplan/activity-mobile.mp4?v=2" type="video/mp4"></video></div></div><figcaption><b>Activity</b>The service's action history</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/alerts-mobile.webp?v=2" alt="my.plan mobile: Alerts sheet with the service's notifications — roaming, data limit, bar, contract ending" width="750" height="1624"></div></div><figcaption><b>Alerts</b>All service notifications in one list</figcaption></figure>
+        </div>
+        <button type="button" class="slider-arrow" data-direction="previous" aria-label="Previous screen"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="slider-arrow" data-direction="next" aria-label="Next screen"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="slider-caption" aria-live="polite"></p>
+    </div>
+
+  </section>
+
+  <section id="esim" class="feature">
+    <div class="case-heading-row"><h2 class="case-heading" data-toc-section>Swapping to a new eSIM</h2><span class="case-heading-line" aria-hidden="true"></span></div>
+    <p>Sometimes an employee needs a new eSIM: they're moving from a physical SIM or have lost their phone. The swap is started from the service screen, in its settings. The manager orders an eSIM, the employee installs it on their phone, and the manager confirms the installation in their app.</p>
+
+    <h3 class="case-subheading">How it worked on the web</h3>
+    <p>Everything happened in one window. The manager showed the employee a QR code or sent it by SMS, and after the installation selected the “installed” radio button and pressed Submit. If something went wrong, they selected “cancel”.</p>
+    <div class="web-stage">
+      <div class="browser-window">
+        <div class="browser-bar">
+          <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="browser-address">plan.com</div>
+        </div>
+        <button type="button" class="browser-screen browser-screen-crop" style="--crop-x: 0.1055; --crop-ratio: 1.25" aria-label="Open the full screenshot of the web SIM swap" aria-haspopup="dialog"><img loading="lazy" src="assets/cases/myplan/sim-swap-web.webp?v=2" alt="my.plan web: SIM tab in Controls with the SIM Swap / Request window, a QR code, the Send SMS button and confirmation" width="2000" height="1118"></button>
+      </div>
+    </div>
+    <p class="case-demo-caption">SIM swap in the web version</p>
+
+    <h3 class="case-subheading">What I tried</h3>
+    <p>I wanted to simplify the logic, but both options ran into the platform.</p>
+    <div class="matrix" role="table" aria-label="What I tried and what blocked it">
+      <div class="mrow mhead" role="row"><div role="columnheader">Idea</div><div role="columnheader">Blocker</div></div>
+      <div class="mrow" role="row">
+        <div role="cell"><b>No manual confirmation.</b> The app detects on its own that the eSIM is installed, closes the banner and sends the manager a push notification</div>
+        <div role="cell"><span class="cell-label" aria-hidden="true">Blocker</span>The API doesn't tell the app that the eSIM is installed. The platform only checks the installation once the manager confirms the swap, and backend changes were out of the project's scope</div>
+      </div>
+      <div class="mrow" role="row">
+        <div role="cell"><b>No explicit cancel.</b> The request just waits until the employee installs the eSIM</div>
+        <div role="cell"><span class="cell-label" aria-hidden="true">Blocker</span>Abandoned requests would hang forever and load the backend. And while an old one is pending, a new eSIM can't be requested</div>
+      </div>
+    </div>
+    <p>So the core logic stayed the same: confirm or cancel. What I reworked is how it plays out over time, because in real life a swap doesn't always happen in one go.</p>
+
+    <h3 class="case-subheading">Situations and solutions</h3>
+    <div class="scen">
+      <div class="row head"><div>Situation</div><div>Solution</div></div>
+      <div class="row"><div class="q">The employee doesn't install the eSIM right away. For example, the link was sent in the evening and they're already asleep</div><div class="a">The manager can safely close the screen. A banner on the SIM screen (in the service settings) keeps the “awaiting installation” status and leads back to confirmation</div></div>
+      <div class="row"><div class="q">The installation failed</div><div class="a">The swap can be cancelled from the request screen or from the banner. After cancelling, you can see from what time a new one can be requested</div></div>
+      <div class="row"><div class="q">The manager confirmed too early</div><div class="a">An alert asks them to make sure the eSIM is installed. And if they still rushed it, the old SIM keeps working until the platform verifies the installation</div></div>
+      <div class="row"><div class="q">The employee isn't nearby</div><div class="a">The link can be sent via Share to any messenger or copied, not only sent by SMS</div></div>
+    </div>
+
+    <h3 class="case-subheading">Request screen</h3>
+    <p>QR, Share and Copy Link, plus separate buttons to confirm and cancel. An alert appears before confirming.</p>
+    <div class="step step-single">
+      <div class="chart-phone">
+        <div class="chart-screen">
+          <video class="phone-video" muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/esim-swap-poster.jpg?v=2" width="750" height="1624" aria-label="eSIM request: SIM Details, request sheet, confirmation alert, closing">
+            <source src="assets/cases/myplan/esim-swap.mp4?v=3" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="case-subheading">Statuses</h3>
+    <p>A banner on the SIM screen shows what stage the swap is at.</p>
+    <div class="step step-single">
+      <div class="status-banners">
+        <div class="status-deck" tabindex="0" role="region" aria-roledescription="carousel" aria-label="SIM swap status banners. Swipe, click or use the ← → arrows">
+          <img loading="lazy" class="status-banner" src="assets/cases/myplan/esim-banner-ready.webp?v=3" width="343" height="110" alt="eSIM ready to install: confirm once it’s installed on the device, or cancel the request" draggable="false">
+          <img loading="lazy" class="status-banner" src="assets/cases/myplan/esim-banner-progress.webp?v=2" width="343" height="130" alt="eSIM swap in progress: changes are paused until the swap completes, usually up to 15 min" draggable="false">
+          <img loading="lazy" class="status-banner" src="assets/cases/myplan/sim-banner-progress.webp?v=2" width="343" height="130" alt="SIM swap in progress: changes are paused until the swap completes, usually up to 24 hours" draggable="false">
+          <img loading="lazy" class="status-banner" src="assets/cases/myplan/esim-banner-cancelled.webp" width="343" height="110" alt="eSIM swap cancelled by you: a new swap can be requested after 6:25 pm" draggable="false">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="f2" class="feature">
+    <div class="case-heading-row"><h2 class="case-heading" data-toc-section>Bulk editing services</h2><span class="case-heading-line" aria-hidden="true"></span></div>
+    <p>On the web, the settings of all services were gathered in one big table, like in Excel. Services on the left, settings across the top, the value at the intersection. For bulk changes there was a Manage All Devices button that changed one setting for all services at once.</p>
+    <p>That can't be carried over to a phone, so one table turned into two flows. A single service is set up on its own screen, while in the Controls tab you can select any services and change several settings at once.</p>
+    <div class="cmp browser-comparison">
+      <div class="seg" role="tablist" aria-label="Mobile or web">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-view="mob" data-ui-sound="toggle">Mobile</button>
+        <button type="button" role="tab" aria-selected="false" data-view="web" data-ui-sound="toggle" tabindex="-1">Web</button>
+      </div>
+      <div class="frame">
+        <div class="view browser-preview" data-view="web" role="tabpanel" aria-hidden="true">
+          <div class="browser-window">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-address">plan.com</div>
+            </div>
+            <button type="button" class="browser-screen" aria-label="Open the full web screenshot with the Controls table" aria-haspopup="dialog"><img src="assets/cases/myplan/service-web.webp" alt="my.plan web: Controls tab — services on the left, settings in columns, values at the intersections" width="2000" height="1118" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
+        <div class="view is-active" data-view="mob" role="tabpanel"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img src="assets/cases/myplan/controls-dct-mobile.webp?v=2" alt="my.plan mobile: Data, Calls and Text sheet — Data, Calls and Text tabs and a list of restrictions with Blocked, Allowed and Mixed statuses" width="750" height="1624" loading="lazy" decoding="async"></div></div></div>
+      </div>
+    </div>
+
+    <h3 class="case-subheading">How it works</h3>
+    <div class="box browser-comparison"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/bulk-edit-mobile-poster.jpg" width="750" height="1624" aria-label="my.plan mobile: bulk editing — selecting services in Controls, Edit Selected, Data, Calls and Text settings for all selected services"><source src="assets/cases/myplan/bulk-edit-mobile.mp4" type="video/mp4"></video></div></div></div>
+    <p>If a setting is the same across the selected services, you see the value itself. If not, it shows Mixed, so the manager doesn't overwrite different settings blindly.</p>
+    <div class="box browser-comparison"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img src="assets/cases/myplan/devices-setup-mobile.webp?v=2" alt="my.plan mobile: Devices Setup sheet — Cost Centres Head Office, bars Off, other settings Mixed" width="750" height="1624" loading="lazy" decoding="async"></div></div></div>
+  </section>
+
+  <section id="f3" class="feature">
+    <div class="case-heading-row"><h2 class="case-heading" data-toc-section>Usage and charges</h2><span class="case-heading-line" aria-hidden="true"></span></div>
+    <p>The Usage tab shows how much the company spends on mobile and on what exactly. Spending is split into categories, categories have their own subcategories, and so on several levels deep.</p>
+    <p>On the web, all of this unfolded in accordions: you open one, there's another inside, and another inside that. On mobile, each level became a separate screen.</p>
+    <div class="cmp browser-comparison">
+      <div class="seg" role="tablist" aria-label="Mobile or web">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-view="mob" data-ui-sound="toggle">Mobile</button>
+        <button type="button" role="tab" aria-selected="false" data-view="web" data-ui-sound="toggle" tabindex="-1">Web</button>
+      </div>
+      <div class="frame">
+        <div class="view browser-preview" data-view="web" role="tabpanel" aria-hidden="true">
+          <div class="browser-window">
+            <div class="browser-bar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-address">plan.com</div>
+            </div>
+            <button type="button" class="browser-screen" aria-label="Open the full web Usage screenshot" aria-haspopup="dialog"><img src="assets/cases/myplan/usage-voice-web.jpg" alt="my.plan web: Usage tab — service list, an expandable table of charges by type and a daily Voice Usage chart" width="2000" height="1117" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
+        <div class="view is-active" data-view="mob" role="tabpanel"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img src="assets/cases/myplan/usage-donut-mobile.webp" alt="my.plan mobile: Usage and Charges screen — monthly total, a donut chart and a breakdown into rental, add-ons and data" width="750" height="1624" loading="lazy" decoding="async"></div></div></div>
+      </div>
+    </div>
+
+    <h3 class="case-subheading">Same logic at every level</h3>
+    <p>Every screen works the same way: the total and data usage for the period at the top, a breakdown by category below. The deeper you go, the more detail. For example, in data usage you can get down to how much employees spent on Netflix and who exactly.</p>
+    <div class="flow-route" aria-label="Path through the levels">Usage → Data → Streaming Media → Netflix</div>
+    <div class="box browser-comparison"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/usage-flow-mobile-poster.jpg" width="750" height="1624" aria-label="my.plan mobile: the path from total spending in Usage and Charges to usage by type and data broken down by category"><source src="assets/cases/myplan/usage-flow-mobile.mp4" type="video/mp4"></video></div></div></div>
+
+    <h3 class="case-subheading">Charts</h3>
+    <p>Bars show data usage, the line on top shows what it cost, and the chart rebuilds for the selected period. Drag your finger across the chart to see the values for a specific stretch at the top.</p>
+    <div class="cmp period-comparison">
+      <div class="seg" role="tablist" aria-label="Chart period">
+        <span class="pill" aria-hidden="true"></span>
+        <button type="button" role="tab" aria-selected="true" data-view="month" data-ui-sound="toggle">Month</button>
+        <button type="button" role="tab" aria-selected="false" data-view="quarter" data-ui-sound="toggle" tabindex="-1">3 months</button>
+        <button type="button" role="tab" aria-selected="false" data-view="half" data-ui-sound="toggle" tabindex="-1">6 months</button>
+      </div>
+      <div class="frame">
+        <div class="view is-active" data-view="month" role="tabpanel"><div class="chart-phone"><div class="chart-screen"><img class="phone-video" src="assets/cases/myplan/chart-month.webp" width="750" height="1624" alt="Data: monthly chart" loading="lazy" decoding="async"></div></div></div>
+        <div class="view" data-view="quarter" role="tabpanel" aria-hidden="true"><div class="chart-phone"><div class="chart-screen"><img class="phone-video" src="assets/cases/myplan/chart-quarter.webp" width="750" height="1624" alt="Data: 3-month chart" loading="lazy" decoding="async"></div></div></div>
+        <div class="view" data-view="half" role="tabpanel" aria-hidden="true"><div class="chart-phone"><div class="chart-screen"><img class="phone-video" src="assets/cases/myplan/chart-half.webp" width="750" height="1624" alt="Data: 6-month chart" loading="lazy" decoding="async"></div></div></div>
+      </div>
+      <p class="case-demo-caption" data-period-caption="month">4 weeks</p>
+      <p class="case-demo-caption" data-period-caption="quarter" hidden>12 weeks</p>
+      <p class="case-demo-caption" data-period-caption="half" hidden>By month</p>
+    </div>
+    <div class="box chart-demo">
+      <div class="chart-phone">
+        <div class="chart-screen">
+          <div class="chart-app">
+            <img loading="lazy" class="ca-status" src="assets/cases/myplan/status-bar.webp" alt="" width="375" height="46">
+            <div class="ca-sheet">
+              <svg class="ca-back" viewBox="0 0 12 20" aria-hidden="true"><path d="M9.5 2.5 3 10l6.5 7.5"/></svg>
+              <b class="ca-title">Data</b>
+              <span class="ca-close">Close</span>
+              <div class="ca-seg ca-plans"><span class="is-on">All</span><span>Platinum</span><span>Gold</span><span>Essential</span></div>
+              <div class="ca-total"><b data-chart-cost>£68.40</b><span data-chart-gb>32.3 gb</span></div>
+              <span class="ca-month"><span data-chart-date>Apr</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></span>
+              <svg class="ca-chart" viewBox="0 0 375 210" tabindex="0" role="slider" aria-label="Data usage and charges by day in April" aria-valuemin="1" aria-valuemax="30"></svg>
+              <div class="ca-legend"><span class="cost">Cost</span><span class="usage">Daily usage</span></div>
+              <div class="ca-seg ca-period"><span class="is-on">Month</span><span>3 Month</span><span>6 month</span></div>
+              <div class="ca-seg ca-type"><span><svg viewBox="28 28 243 243" aria-hidden="true"><path d="M126 62A100 100 0 1 0 238 182"/><path d="M180 130V40a90 90 0 0 1 90 90z"/></svg></span><span class="is-on"><svg viewBox="0 0 17 16" aria-hidden="true"><path d="M1.5 8v7M6.5 1v14M11.5 8v7M16.5 1v14"/></svg></span></div>
+              <ul class="ca-list">
+                <li>Streaming media <span>79.15 gb</span><b>£208.75</b></li>
+                <li>Web browsing <span>36.20 gb</span><b>£81.40</b></li>
+                <li>Messaging <span>3.10 gb</span><b>£10.99</b></li>
+                <li>Adult <span>4.95 gb</span><b>£21.05</b></li>
+                <li>Other <span>2.05 gb</span><b>£29.01</b></li>
+              </ul>
+            </div>
+            <span class="ca-home" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="case-demo-caption">Drag across the chart with your cursor or finger</p>
+
+    <div class="live-chart" aria-label="Live charges chart demo">
+      <div class="live-frame"><div class="live-card">
+        <div class="live-head">
+          <div class="live-total"><b data-live-cost>£0</b><span data-live-gb>0 gb</span></div>
+        </div>
+        <svg class="live-svg" tabindex="0" role="img" aria-label="Data usage and charges chart, updating in real time"></svg>
+      </div></div>
+    </div>
+
+  </section>
+
+  <section id="edge" class="feature">
+    <div class="case-heading-row"><h2 class="case-heading" data-toc-section>Edge cases</h2><span class="case-heading-line" aria-hidden="true"></span></div>
+    <p>Beyond the main flows, I worked out what happens when something goes wrong.</p>
+
+    <h3 class="case-subheading">When service settings can't be changed</h3>
+    <p>When bulk editing in Controls, some of the selected services may turn out to be uneditable. Some are locked by a group profile, others have a plan that doesn't support the setting. A “Won't apply to these n services” list appears right on the settings screen, with a reason for each service. If the plan is the issue, there's an Upgrade button next to it.</p>
+    <p>This way the manager knows in advance which services the changes won't apply to, and isn't surprised later that some of them stayed the same.</p>
+    <div class="box browser-comparison"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img src="assets/cases/myplan/wont-apply-mobile.webp" alt="my.plan mobile: Won’t Apply to These 4 Services sheet — services the change won't apply to: locked by a group profile, upgrade needed, not available on the service" width="750" height="1624" loading="lazy" decoding="async"></div></div></div>
+    <p>When you edit a single service, a locked setting is marked right on its screen. It also explains which profile controls it and where to change it.</p>
+    <div class="box browser-comparison"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img src="assets/cases/myplan/locked-profile-mobile.webp" alt="my.plan mobile: Data screen — Managed by a group profile, settings controlled by the £50 OFCOM Spend Cap profile, Write Message button" width="750" height="1624" loading="lazy" decoding="async"></div></div></div>
+
+    <h3 class="case-subheading">Other edge cases</h3>
+    <div class="box toast-box"><div class="toast-stage" role="img" aria-label="App notifications replace each other from smallest to largest: reconnecting, no internet, weak connection, couldn't save, spend limit set, data booster added, location turned off">
+      <div class="toast-scale"><div class="toast" aria-hidden="true">
+        <div class="toast-item" data-hold="2400" style="--w:208px">
+          <span class="spin-in"><svg class="toast-ico toast-spinner" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#e4e6e7" stroke-width="4"/><circle class="arc" cx="12" cy="12" r="10" stroke="#169bed" stroke-width="4" stroke-linecap="round"/></svg></span>
+          <span>Reconnecting<span style="margin-left:-2.4px;letter-spacing:-1.34px">...</span></span>
+        </div>
+        <div class="toast-item" data-hold="2200" style="--w:265px">
+          <svg class="toast-ico anim wiggle" viewBox="0 0 24 24" fill="none"><circle class="anim pop" cx="12" cy="12" r="11" fill="#f2182f"/><path class="anim drop" d="M12 7.2v5" stroke="#fff" stroke-width="2.35" stroke-linecap="round"/><circle class="anim dot-pop" style="--d:420ms" cx="12" cy="16.1" r="1.35" fill="#fff"/></svg>
+          <span>No internet connection</span>
+        </div>
+        <div class="toast-item" data-hold="2200" style="--w:288px">
+          <svg class="toast-ico" viewBox="0 0 24 24" fill="none"><path class="anim wf-out" d="M2.4 9.6A16.5 16.5 0 0 1 21.4 9.6" stroke="#feb62b" stroke-width="3" stroke-linecap="round" opacity="0"/><path class="anim wf-in" d="M6 13.2A11.7 11.7 0 0 1 17.9 13.2" stroke="#feb62b" stroke-width="3" stroke-linecap="round"/><circle class="anim wf-dot" cx="11.9" cy="18.3" r="2.6" fill="#feb62b"/></svg>
+          <span>Weak internet connection</span>
+        </div>
+        <div class="toast-item has-btn" data-hold="2400" style="--w:346px">
+          <svg class="toast-ico" viewBox="0 0 24 24" fill="none"><circle class="anim pop" cx="12" cy="12" r="12" fill="#f2182f"/><path class="draw" style="--d:300ms" pathLength="1" d="M8.6 8.6l6.8 6.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path class="draw" style="--d:420ms" pathLength="1" d="M15.4 8.6l-6.8 6.8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <span style="letter-spacing:-.1px">Couldn't save changes</span>
+          <span class="toast-btn btn-in">Retry</span>
+        </div>
+        <div class="toast-item has-btn" data-hold="2400" style="--w:359px">
+          <svg class="toast-ico" viewBox="0 0 24 24" fill="none"><circle class="anim pop" cx="12" cy="12" r="11" fill="#1fcc45"/><path class="draw" style="--d:320ms" pathLength="1" d="M8.1 12.3l2.9 2.7 5.6-5.6" stroke="#fff" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Spending cap set to £20</span>
+          <span class="toast-btn is-gray btn-in">Undo</span>
+        </div>
+        <div class="toast-item is-card has-avatar" data-hold="2800" style="--w:341px">
+          <img loading="lazy" class="toast-avatar pop" src="assets/cases/myplan/toast-avatar.jpg" width="44" height="44" alt="" decoding="async">
+          <span class="toast-text"><span>Data boost activated</span><span class="toast-sub">5 GB added to Jamie’s service</span></span>
+        </div>
+        <div class="toast-item is-card has-btn" data-hold="3000" style="--w:340px">
+          <svg class="toast-ico" viewBox="0 0 24 24" fill="none"><path class="anim pop" d="M21.4 2.6 1.4 11.1l7.8 3.9 3.9 7.8z" fill="#6a7173" stroke="#6a7173" stroke-width="1.4" stroke-linejoin="round"/><path class="draw" style="--d:380ms" pathLength="1" d="M2.1 1.9 22.1 21.9" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path class="draw" style="--d:380ms" pathLength="1" d="M2.1 1.9 22.1 21.9" stroke="#6a7173" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span class="toast-text"><span>Location is off</span><span class="toast-sub">Turn it on to see devices nearby</span><span class="toast-btn btn-in">Turn on</span></span>
+        </div>
+      </div></div>
+    </div></div>
+    <div class="screen-slider browser-comparison" aria-roledescription="carousel" aria-label="Edge cases">
+      <div class="frame slider-frame" tabindex="0">
+        <div class="slider-track">
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/edge-blocked-mobile.webp" alt="my.plan mobile: service screen with a Lost or Stolen banner — calls, data and SMS are disabled" width="750" height="1624"></div></div><figcaption><b>Service barred</b>A banner on the service screen</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/edge-no-data-mobile.webp" alt="my.plan mobile: Usage and Charges with no spending — an empty chart and a note that data will appear later" width="750" height="1624"></div></div><figcaption><b>No data</b>Empty charges screen</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/edge-no-location-mobile.webp" alt="my.plan mobile: device map without location access" width="750" height="1624"></div></div><figcaption><b>No location</b>Map without location access</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/edge-chat-error-mobile.webp" alt="my.plan mobile: support chat, a message failed to send — red error icon" width="750" height="1624"></div></div><figcaption><b>Chat</b>Message not sent</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/edge-leave-mobile.webp" alt="my.plan mobile: Spend Controls, Leave without saving dialog" width="750" height="1624"></div></div><figcaption><b>Leave without saving</b>Exit confirmation</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/edge-no-results-mobile.webp?v=3" alt="my.plan mobile: search with no results, keyboard open" width="750" height="1624"></div></div><figcaption><b>Nothing found</b>Empty search</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/edge-empty-mobile.webp" alt="my.plan mobile: empty Cost Centres screen — an explanation of the feature and a Create Cost Centre button" width="750" height="1624"></div></div><figcaption><b>Empty state</b>No Cost Centres yet</figcaption></figure>
+        </div>
+        <button type="button" class="slider-arrow" data-direction="previous" aria-label="Previous screen"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="slider-arrow" data-direction="next" aria-label="Next screen"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="slider-caption" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="more" class="feature">
+    <div class="case-heading-row"><h2 class="case-heading" data-toc-section>Other screens</h2><span class="case-heading-line" aria-hidden="true"></span></div>
+    <p>Sections that didn't make it into the case study but still needed some thinking.</p>
+    <div class="box acc browser-comparison" data-acc-root>
+      <nav class="acc-nav" aria-label="Your Account: sections">
+        <div class="acc-head"><button type="button" class="acc-item acc-root" data-acc="0" aria-pressed="true">Your Account</button></div>
+        <div class="acc-branch is-group"><button type="button" class="acc-item" data-acc="1" aria-pressed="false">Personal Details</button></div>
+        <div class="acc-branch is-group"><button type="button" class="acc-item" data-acc="2" aria-pressed="false">Direct Debit</button></div>
+        <div class="acc-branch"><button type="button" class="acc-item" data-acc="3" aria-pressed="false">Cost Centres</button></div>
+        <div class="acc-branch"><button type="button" class="acc-item" data-acc="4" aria-pressed="false">Invoice &amp; Payment History</button></div>
+        <div class="acc-branch is-group"><button type="button" class="acc-item" data-acc="5" aria-pressed="false">Users</button></div>
+        <div class="acc-branch"><button type="button" class="acc-item" data-acc="6" aria-pressed="false">Company Contacts</button></div>
+        <div class="acc-branch"><button type="button" class="acc-item" data-acc="7" aria-pressed="false">Company Information</button></div>
+        <div class="acc-branch"><button type="button" class="acc-item" data-acc="8" aria-pressed="false">Company Documents</button></div>
+        <div class="acc-branch is-group"><button type="button" class="acc-item" data-acc="9" aria-pressed="false">Reset Password</button></div>
+        <div class="acc-branch is-group"><button type="button" class="acc-item" data-acc="10" aria-pressed="false">About</button></div>
+        <div class="acc-branch"><button type="button" class="acc-item" data-acc="11" aria-pressed="false">Help</button></div>
+        <span class="acc-arrows" hidden><button type="button" class="acc-arrow" data-acc-step="-1" aria-label="Previous screen of the section"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 4 6 8 10 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="acc-arrow" data-acc-step="1" aria-label="Next screen of the section"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 4 10 8 6 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span>
+      </nav>
+      <div class="acc-stage" aria-live="polite">
+          <div class="ph phone-ph phone-shot is-active" data-acc-screen="0" data-acc-sub="0"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/account/hub-mobile.webp" alt="my.plan mobile: Your Account hub: profile, billing and invoices, company management" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="0" data-acc-sub="1"><div class="phone-screen"><img loading="lazy" src="assets/cases/myplan/account/hub-more-mobile.webp" alt="my.plan mobile: Your Account hub, scrolled: password, support, sign out" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="1" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/personal-mobile.webp" alt="my.plan mobile: user's personal details" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="2" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/dd-status-mobile.webp" alt="my.plan mobile: Direct Debit: status and bank details" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="2" data-acc-sub="1"><div class="phone-screen"><img data-src="assets/cases/myplan/account/dd-guarantee-mobile.webp" alt="my.plan mobile: Direct Debit: guarantee sheet" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="3" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/cost-centres-mobile.webp" alt="my.plan mobile: Cost Centres: list of departments" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="3" data-acc-sub="1"><div class="phone-screen"><img data-src="assets/cases/myplan/account/cost-centres-assign-mobile.webp" alt="my.plan mobile: Cost Centres: assigning services" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="4" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/invoices-empty-mobile.webp" alt="my.plan mobile: empty invoice history" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="4" data-acc-sub="1"><div class="phone-screen"><img data-src="assets/cases/myplan/account/invoice-details-mobile.webp" alt="my.plan mobile: invoice history with an invoice details sheet" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="5" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/users-mobile.webp" alt="my.plan mobile: list of users with statuses" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="5" data-acc-sub="1"><div class="phone-screen"><img data-src="assets/cases/myplan/account/user-details-mobile.webp" alt="my.plan mobile: user card" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="5" data-acc-sub="2"><div class="phone-screen"><img data-src="assets/cases/myplan/account/user-edit-mobile.webp" alt="my.plan mobile: editing user details" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="5" data-acc-sub="3"><div class="phone-screen"><img data-src="assets/cases/myplan/account/user-new-mobile.webp" alt="my.plan mobile: new user: empty form" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="5" data-acc-sub="4"><div class="phone-screen"><img data-src="assets/cases/myplan/account/user-permissions-mobile.webp" alt="my.plan mobile: new user permissions" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="5" data-acc-sub="5"><div class="phone-screen"><img data-src="assets/cases/myplan/account/user-link-mobile.webp" alt="my.plan mobile: sign-up link is ready" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="6" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/contacts-mobile.webp" alt="my.plan mobile: company contacts by role" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="6" data-acc-sub="1"><div class="phone-screen"><img data-src="assets/cases/myplan/account/contacts-primary-mobile.webp" alt="my.plan mobile: choosing the primary contact" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="7" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/company-mobile.webp" alt="my.plan mobile: company information" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="7" data-acc-sub="1"><div class="phone-screen"><img data-src="assets/cases/myplan/account/company-type-mobile.webp" alt="my.plan mobile: choosing the business type" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="7" data-acc-sub="2"><div class="phone-screen"><img data-src="assets/cases/myplan/account/company-name-mobile.webp" alt="my.plan mobile: changing the company name" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="7" data-acc-sub="3"><div class="phone-screen"><img data-src="assets/cases/myplan/account/third-party-mobile.webp" alt="my.plan mobile: third-party access" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="7" data-acc-sub="4"><div class="phone-screen"><img data-src="assets/cases/myplan/account/address-empty-mobile.webp" alt="my.plan mobile: no saved addresses" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="7" data-acc-sub="5"><div class="phone-screen"><img data-src="assets/cases/myplan/account/address-mobile.webp" alt="my.plan mobile: choosing a trading address" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="7" data-acc-sub="6"><div class="phone-screen"><img data-src="assets/cases/myplan/account/address-menu-mobile.webp" alt="my.plan mobile: address context menu" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="7" data-acc-sub="7"><div class="phone-screen"><img data-src="assets/cases/myplan/account/address-new-mobile.webp" alt="my.plan mobile: new address" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="7" data-acc-sub="8"><div class="phone-screen"><img data-src="assets/cases/myplan/account/company-pending-mobile.webp" alt="my.plan mobile: change under review" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="8" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/documents-mobile.webp" alt="my.plan mobile: company documents, upload in progress" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="9" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/reset-mobile.webp" alt="my.plan mobile: password reset" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="10" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/about-mobile.webp" alt="my.plan mobile: about the app" width="750" height="1624" decoding="async"></div></div>
+          <div class="ph phone-ph phone-shot" data-acc-screen="11" data-acc-sub="0"><div class="phone-screen"><img data-src="assets/cases/myplan/account/help-mobile.webp" alt="my.plan mobile: help and contacts" width="750" height="1624" decoding="async"></div></div>
+      </div>
+    </div>
+    <div class="screen-slider browser-comparison" aria-roledescription="carousel" aria-label="Other screens">
+      <div class="frame slider-frame" tabindex="0">
+        <div class="slider-track">
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/login-mobile-poster.jpg" width="750" height="1624" aria-label="my.plan mobile: sign-in screen"><source src="assets/cases/myplan/login-mobile.mp4" type="video/mp4"></video></div></div><figcaption><b>Sign in</b>Email and SSO sign-in</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img src="assets/cases/myplan/support-chat-mobile.webp" alt="my.plan mobile: support chat — the bot hands a SIM-blocking request over to a live agent" width="750" height="1624" loading="lazy" decoding="async"></div></div><figcaption><b>Live Support</b>Chat with support and a bot</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img src="assets/cases/myplan/search-mobile.webp" alt="my.plan mobile: service search with filter chips and results" width="750" height="1624" loading="lazy" decoding="async"></div></div><figcaption><b>Search and filters</b>Service search</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img src="assets/cases/myplan/notifications-mobile.webp" alt="my.plan mobile: notification center — invoices, Direct Debit, access request" width="750" height="1624" loading="lazy" decoding="async"></div></div><figcaption><b>Notifications</b>Notification center</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><img src="assets/cases/myplan/spend-cap-mobile.webp" alt="my.plan mobile: Ofcom Spend Cap setup" width="750" height="1624" loading="lazy" decoding="async"></div></div><figcaption><b>Spend limit</b>Ofcom Spend Cap and who to notify</figcaption></figure>
+          <figure class="slide"><div class="ph phone-ph phone-shot"><div class="phone-screen"><video muted loop playsinline preload="none" data-lazy data-poster="assets/cases/myplan/skeleton-mobile-poster.jpg" width="750" height="1624" aria-label="my.plan mobile: loading skeleton on Home"><source src="assets/cases/myplan/skeleton-mobile.mp4" type="video/mp4"></video></div></div><figcaption><b>Loading</b>Skeleton on Home</figcaption></figure>
+        </div>
+        <button type="button" class="slider-arrow" data-direction="previous" aria-label="Previous screen"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="slider-arrow" data-direction="next" aria-label="Next screen"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <p class="slider-caption" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="summary" class="feature">
+    <div class="case-heading-row"><h2 class="case-heading" data-toc-section>Summary</h2><span class="case-heading-line" aria-hidden="true"></span></div>
+    <ul class="plain">
+      <li>Designed a full mobile app for a complex B2B product from scratch, with its own logic and visual style</li>
+      <li>Completely rebuilt the information architecture and navigation: 11 sections, 350+ screens and states</li>
+      <li>Worked through flows with bulk operations, multi-step processes and platform constraints</li>
+      <li>Developed the product's visual language and built a design system for it</li>
+      <li>Did a UX writing pass on the interface across all sections</li>
+      <li>Argued for and defended decisions in front of an international client</li>
+    </ul>
+    <p>The client really liked both the design and working with our team. At the same time, they replied rarely and briefly, so I often had to figure out the product logic on my own :)</p>
+
+    <div class="case-heading-row"><h3 class="case-heading">How I'd measure success</h3><span class="case-heading-line" aria-hidden="true"></span></div>
+    <p>I don't have post-launch metrics, so here's what I'd look at:</p>
+    <ul class="plain">
+      <li>Retention: what share of managers come back to the app after a week and after a month</li>
+      <li>CSAT: a short in-app survey with a rating, plus a comment if the rating is low</li>
+      <li>CR: conversion to upgrading to a higher plan and adding bundles from the app</li>
+    </ul>
+    <h4 class="case-subheading">What data I'd collect for the next improvements:</h4>
+    <ul class="plain">
+      <li>Support request topics and the steps where users most often run into problems</li>
+      <li>Usability test results for key flows, such as bulk editing</li>
+    </ul>
+  </section>
+    </main>
+  </div>
+
+  <script src="js/script.js?v=27"></script>
+  <script>
+    (function () {
+      "use strict";
+      document.addEventListener("dragstart", function (event) { if (event.target.closest && event.target.closest(".myplan-case img, .myplan-case video")) event.preventDefault(); });
+      var sidebar = document.getElementById("case-sidebar");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { sidebar.dataset.ready = "true"; }); });
+      function updateNavMorph() {
+        if (!sidebar.isConnected) return;
+        var progress = Math.min(1, Math.max(0, window.scrollY / 48, foldShare));
+        sidebar.style.setProperty("--nav-morph", progress.toFixed(3));
+        sidebar.style.setProperty("--nav-drop", Math.round(20 * (1 - Math.min(1, Math.max(0, window.scrollY / 20, foldShare)))) + "px");
+      }
+      function pushHash(hash) { if (window.siteViews) window.siteViews.push(hash); else history.pushState(null, "", hash); }
+      document.addEventListener("viewleave", function () { if (sidebar.isConnected) fold.reset(); });
+      document.addEventListener("viewenter", function () { nowHold = null; updateNavMorph(); updateScrolled(); updateActiveSection(); });
+      var foldShare = 0;
+      updateNavMorph();
+      window.addEventListener("scroll", updateNavMorph, { passive: true });
+      var toc = document.getElementById("case-toc");
+      var tocToggle = sidebar.querySelector(".case-toc-toggle");
+      var compactToc = window.matchMedia("(width < 840px)");
+
+      compactToc.addEventListener("change", function () { fold.reset(); nowIndex = -2; updateActiveSection(); });
+
+      var tocTitle = toc.querySelector("[data-toc-title]");
+      function updateScrolled() { if (sidebar.isConnected) toc.dataset.scrolled = window.scrollY > 24 ? "true" : "false"; }
+      updateScrolled(); window.addEventListener("scroll", updateScrolled, { passive: true });
+      var sections = Array.prototype.slice.call(document.querySelectorAll("[data-toc-section]"));
+      var links = Array.prototype.slice.call(toc.querySelectorAll("[data-toc-link]"));
+      var tocNow = tocToggle.querySelector(".case-toc-now");
+      var nowMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var CLOSE = 99;
+      var nowIndex = -1, nowWidth;
+      function setNow(index) {
+        if (index === nowIndex) return;
+        var dir = index > nowIndex ? 1 : -1, still = nowMotion.matches || !compactToc.matches;
+        var from = tocToggle.getBoundingClientRect().width;
+        nowIndex = index;
+        Array.prototype.forEach.call(tocNow.children, function (old) {
+          if (old.classList.contains("is-leaving")) return;
+          old.classList.add("is-leaving");
+          if (still) { old.remove(); return; }
+          old.animate([{ opacity: 1, filter: "blur(0)", transform: "none" },
+                       { opacity: 0, filter: "blur(4px)", transform: "translateY(" + (-6 * dir) + "px) scale(0.9)" }],
+                      { duration: 160, easing: "ease-in", fill: "forwards" }).onfinish = function () { old.remove(); };
+        });
+        var name = index === CLOSE ? window.I18N.t("Close") : index >= 0 ? links[index].textContent : "";
+        tocToggle.classList.toggle("has-now", !!name);
+        if (nowWidth) { nowWidth.cancel(); nowWidth = null; }
+        if (name) {
+          var text = document.createElement("span");
+          text.className = "case-toc-now-text";
+          text.textContent = name;
+          tocNow.appendChild(text);
+          if (!still) text.animate([{ opacity: 0, filter: "blur(4px)", transform: "translateY(" + (6 * dir) + "px) scale(0.9)" },
+                                    { opacity: 1, filter: "blur(0)", transform: "none" }],
+                                   { duration: 260, delay: 40, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" });
+        }
+        tocToggle.style.width = "";
+        if (!compactToc.matches) return;
+        var to = Math.ceil(tocToggle.getBoundingClientRect().width);
+        if (name) tocToggle.style.width = to + "px";
+        if (still) return;
+        if (from !== to) nowWidth = tocToggle.animate([{ width: from + "px" }, { width: to + "px" }],
+                                                      { duration: 260, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+      }
+      if (document.fonts) document.fonts.ready.then(function () {
+        if (nowIndex < 0 || !compactToc.matches || nowWidth) return;
+        tocToggle.style.width = "";
+        tocToggle.style.width = Math.ceil(tocToggle.getBoundingClientRect().width) + "px";
+      });
+      var nowHold = null;
+      function holdNow(index) { nowHold = index; setNow(index); }
+      window.addEventListener("scroll", function () {
+        if (nowHold !== null && sidebar.isConnected && !fold.busy() && Math.abs(window.scrollY - fold.at()) > 24) { nowHold = null; updateActiveSection(); }
+      }, { passive: true });
+      var fold = (function () {
+        var box = document.getElementById("case-fold"), main = document.querySelector(".case-article"), header = main.querySelector(".case-header");
+        var SIZE = 14, N = sections.length;
+        var blocks = sections.map(function (heading) { return heading.closest("section"); });
+        var springs = sections.map(function () { return { x: 0, v: 0, t: 0, wait: 0 }; });
+        var rows = sections.map(function (heading, i) {
+          var a = document.createElement("a"), name = document.createElement("span"), line = document.createElement("i");
+          a.className = "case-fold-row"; a.href = links[i].hash; a.append(name, line); box.append(a);
+          a.addEventListener("click", function (event) { event.preventDefault(); event.stopPropagation(); pick(i); });
+          return { a: a, name: name, line: line, c: 0, t: 0, y: 0 };
+        });
+        var open = false, frame = 0, current = -1, scrollAt = window.scrollY, shown = [], small = 1, height = 0, fadeFrom = 1, settle = 0;
+
+        function measurePage() {
+          scrollAt = window.scrollY; height = window.innerHeight;
+          rows.forEach(function (row, i) {
+            var y = sections[i].getBoundingClientRect().top;
+            row.c = y < -60 ? -60 - (current - i) * 30 : y > height + 20 ? height + 20 + Math.max(0, i - current - 1) * 50 : y;
+          });
+          shown.forEach(function (part) { part.el.removeAttribute("style"); });
+          shown = [];
+          [header].concat(blocks).forEach(function (el, at) {
+            var rect = el.getBoundingClientRect();
+            if (rect.bottom < -40 || rect.top > height + 40) return;
+            var i = at - 1, top = i < 0 ? rect.top : sections[i].parentNode.getBoundingClientRect().bottom;
+            shown.push({ el: el, i: i, box: rect.top, top: top, bottom: rect.bottom });
+            el.style.willChange = "opacity, clip-path";
+          });
+        }
+        function measureList() {
+          height = window.innerHeight;
+          var step = Math.min(50, Math.floor((height - 130) / N)), first = Math.round((height - step * N) / 2) + 12;
+          var rect = sections[0].parentNode.getBoundingClientRect();
+          box.style.setProperty("--fold-step", step + "px");
+          rows.forEach(function (row, i) {
+            row.t = first + i * step + Math.round((step - 20) / 2);
+            row.name.textContent = sections[i].textContent;
+            row.a.style.left = rect.left + "px"; row.a.style.width = rect.width + "px";
+          });
+          box.style.setProperty("--fold-size", SIZE + "px");
+          var widths = rows.map(function (row) { return row.name.offsetWidth; });
+          var size = Math.max(SIZE, Math.min(22, step - 6, Math.floor(SIZE * rect.width / Math.max.apply(null, widths))));
+          small = SIZE / size;
+          box.style.setProperty("--fold-size", size + "px");
+          rows.forEach(function (row, i) { row.line.style.left = widths[i] + 12 + "px"; });
+        }
+        function place(row, i) { return row.c + (row.t - row.c) * springs[i].x; }
+        function snapshot() { return rows.map(function (row, i) { return { y: place(row, i), v: (row.t - row.c) * springs[i].v }; }); }
+        function bend(was, opening) {
+          rows.forEach(function (row, i) {
+            var s = springs[i], x = s.x;
+            if (opening) { if (x > 0.95) return; row.c = (was[i].y - row.t * x) / (1 - x); }
+            else { if (x < 0.02) { s.v = 0; return; } row.t = row.c + (was[i].y - row.c) / x; }
+            var span = row.t - row.c;
+            s.v = Math.abs(span) < 1 ? 0 : Math.max(-20, Math.min(20, was[i].v / span));
+          });
+        }
+
+        function unit(x) { return Math.min(1, Math.max(0, x)); }
+        function rowLook(row, x) { return { transform: "translateY(" + (row.c + (row.t - row.c) * x).toFixed(2) + "px)" }; }
+        function nameLook(i, x) { return { transform: "scale(" + (small + (1 - small) * x).toFixed(4) + ")", opacity: current < 0 || i === current ? 1 : 1 - 0.55 * unit(x) }; }
+        function lineLook(x) { return { transform: "scaleX(" + (1 - unit(x)).toFixed(4) + ")", opacity: 1 - unit(x) }; }
+        function partLook(x) { return { opacity: +unit(1 - unit(x) / fadeFrom * 1.15).toFixed(3) }; }
+        function draw() {
+          rows.forEach(function (row, i) {
+            var x = springs[i].x;
+            Object.assign(row.a.style, rowLook(row, x));
+            Object.assign(row.name.style, nameLook(i, x));
+            Object.assign(row.line.style, lineLook(x));
+          });
+          shown.forEach(function (part) { Object.assign(part.el.style, partLook(springs[Math.max(0, part.i)].x)); });
+          drawClip();
+        }
+        function drawClip() {
+          var at = rows.map(place);
+          shown.forEach(function (part) {
+            var i = part.i, k = unit(springs[Math.max(0, i)].x), tall = part.bottom - part.top;
+            var next = i + 1 < N ? at[i + 1] - 12 : height + 40 + (at[i] + 48 - height - 40) * k;
+            var above = i < 0 ? 0 : Math.min(tall, Math.max(0, at[i] + 44 - part.top)), below = Math.min(tall, Math.max(0, part.bottom - next));
+            part.el.style.clipPath = "inset(" + (part.top - part.box + above).toFixed(1) + "px -100px " + below.toFixed(1) + "px)";
+          });
+          foldShare = Math.min(1, Math.max(0, springs[Math.max(0, current)].x));
+          updateNavMorph();
+        }
+
+        var STEP = 1 / 60, ways = [], moves = [];
+        var focusOn = null;
+        function plan(s) {
+          var x = s.x, v = s.v, wait = s.wait / 1000, way = [{ x: x, v: v }];
+          for (var at = 0; at < 2; at += STEP) {
+            var dt = STEP;
+            if (wait > 0) { dt = Math.max(0, STEP - wait); wait -= STEP; }
+            for (var n = 0; n < 4; n++) { v += ((s.t - x) * 190 - v * 25) * dt / 4; x += v * dt / 4; }
+            if (dt && Math.abs(s.t - x) < 0.0005 && Math.abs(v) < 0.005) break;
+            way.push({ x: x, v: v });
+          }
+          way.push({ x: s.t, v: 0 });
+          return way;
+        }
+        function move(el, way, look) {
+          moves.push(el.animate(way.map(function (point) { return look(point.x); }), { duration: (way.length - 1) * STEP * 1000, fill: "forwards" }));
+        }
+        function sync() {
+          if (!moves.length) return false;
+          var at = (moves[0].currentTime || 0) / 1000 / STEP + 0.01, moving = false;
+          springs.forEach(function (s, i) {
+            var way = ways[i], n = Math.min(way.length - 1, Math.floor(at)), next = way[Math.min(way.length - 1, n + 1)], part = Math.min(1, at - n);
+            s.x = way[n].x + (next.x - way[n].x) * part;
+            s.v = way[n].v + (next.v - way[n].v) * part;
+            if (n < way.length - 1) moving = true;
+          });
+          return moving;
+        }
+        function halt() {
+          cancelAnimationFrame(frame); frame = 0;
+          moves.forEach(function (animation) { animation.cancel(); });
+          moves = [];
+        }
+        function tick() {
+          var moving = sync();
+          if (moving) { drawClip(); frame = requestAnimationFrame(tick); return; }
+          draw(); halt();
+          if (open) main.inert = true;
+          else clear();
+        }
+        function run(to, from, gap) {
+          springs.forEach(function (s, i) { s.t = to; s.wait = Math.abs(i - Math.max(0, from)) * gap; });
+          if (nowMotion.matches) {
+            springs.forEach(function (s) { s.x = to; s.v = s.wait = 0; });
+            halt(); draw(); if (open) main.inert = true; else clear(); return;
+          }
+          halt(); draw();
+          ways = springs.map(plan);
+          var longest = Math.max.apply(null, ways.map(function (way) { return way.length; }));
+          ways.forEach(function (way) { while (way.length < longest) way.push(way[way.length - 1]); });
+          rows.forEach(function (row, i) {
+            move(row.a, ways[i], function (x) { return rowLook(row, x); });
+            move(row.name, ways[i], function (x) { return nameLook(i, x); });
+            move(row.line, ways[i], lineLook);
+          });
+          shown.forEach(function (part) { move(part.el, ways[Math.max(0, part.i)], partLook); });
+          frame = requestAnimationFrame(tick);
+        }
+        function clear() {
+          halt(); cancelAnimationFrame(settle); settle = 0; open = false; fadeFrom = 1; foldShare = 0;
+          springs.forEach(function (s) { s.x = s.v = s.t = s.wait = 0; });
+          shown.forEach(function (part) { part.el.removeAttribute("style"); });
+          shown = []; box.hidden = true; main.inert = false;
+          setState(false); updateNavMorph(); holdVideos(false);
+          if (focusOn) { focusOn.setAttribute("tabindex", "-1"); focusOn.focus({ preventScroll: true }); focusOn = null; }
+        }
+        function holdVideos(on) { if (window.caseVideos) window.caseVideos.hold(on); }
+        function holdWheel(event) { event.preventDefault(); }
+        function setState(on) {
+          open = on;
+          document[on ? "addEventListener" : "removeEventListener"]("wheel", holdWheel, { passive: false });
+          tocToggle.setAttribute("aria-expanded", String(on));
+          sidebar.dataset.folded = box.dataset.open = String(on);
+        }
+
+        function doOpen() {
+          if (open || !compactToc.matches) return;
+          cancelAnimationFrame(settle);
+          sync(); holdVideos(true);
+          var was = box.hidden ? null : snapshot();
+          if (!was) {
+            current = nowHold !== null ? nowHold : links.findIndex(function (link) { return link.hasAttribute("aria-current"); });
+            box.hidden = false; measurePage();
+          }
+          measureList();
+          if (was) bend(was, true);
+          fadeFrom = 1; focusOn = null; setState(true); holdNow(CLOSE);
+          draw(); run(1, current, 22);
+        }
+        function doClose() {
+          if (!open) return;
+          sync();
+          var was = snapshot();
+          setState(false); holdNow(current);
+          measurePage(); bend(was, false); run(0, current, 0);
+        }
+        function pick(i) {
+          if (!open) return;
+          sync();
+          var was = snapshot();
+          setState(false); current = i; holdNow(i);
+          fadeFrom = Math.min(1, Math.max(0.05, springs[i].x));
+          pushHash(links[i].hash);
+          window.scrollTo({ top: Math.max(0, sections[i].getBoundingClientRect().top + window.scrollY - 72), behavior: "instant" });
+          focusOn = sections[i];
+          measurePage();
+          bend(was, false); halt(); draw();
+          settle = requestAnimationFrame(function () { settle = requestAnimationFrame(function () { settle = 0; run(0, i, 0); }); });
+        }
+
+        tocToggle.addEventListener("click", function () { if (open) doClose(); else doOpen(); });
+        box.addEventListener("click", doClose);
+        document.addEventListener("keydown", function (event) {
+          if (!open) return;
+          if (event.key === "Escape") { event.preventDefault(); doClose(); tocToggle.focus(); }
+          else if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End)$/.test(event.key)) event.preventDefault();
+        });
+        window.addEventListener("resize", function () {
+          if (box.hidden) return;
+          if (!open) { clear(); return; }
+          halt(); springs.forEach(function (s) { s.x = 1; s.v = 0; });
+          measurePage(); measureList(); draw();
+        });
+        return { reset: function () { focusOn = null; clear(); }, busy: function () { return !box.hidden; }, at: function () { return scrollAt; } };
+      })();
+      function setActive(id) {
+        tocTitle.dataset.active = String(!id);
+        if (nowHold === null) setNow(links.findIndex(function (link) { return link.hash === "#" + id; }));
+        links.forEach(function (link) {
+          var active = link.hash === "#" + id;
+          link.closest("li").dataset.active = String(active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }
+      function updateActiveSection() {
+        if (!sidebar.isConnected) return;
+        var line = window.scrollY + 160, active = null, at = -1;
+        var tops = sections.map(function (heading) { return heading.getBoundingClientRect().top + window.scrollY; });
+        tops.forEach(function (top, i) { if (top <= line) { active = sections[i].closest("section").id; at = i; } });
+        setActive(active);
+        links.forEach(function (link, i) { link.closest("li").dataset.read = String(i < at); });
+        if (at < 0) return;
+        var end = at + 1 < tops.length ? tops[at + 1] : document.documentElement.scrollHeight - window.innerHeight + 160;
+        var done = Math.min(1, Math.max(0, (line - tops[at]) / Math.max(1, end - tops[at])));
+        var li = links[at] && links[at].closest("li");
+        if (li) li.style.setProperty("--toc-progress", done.toFixed(4));
+      }
+      updateActiveSection(); window.addEventListener("scroll", updateActiveSection, { passive: true }); window.addEventListener("resize", updateActiveSection);
+      toc.querySelectorAll('a[href^="#"]').forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          var target = document.getElementById(link.hash.slice(1));
+          if (!target) return;
+          event.preventDefault();
+
+          pushHash(link.hash);
+          window.scrollTo({ top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - 80), behavior: "smooth" });
+        });
+      });
+      var demos = Array.prototype.slice.call(document.querySelectorAll(".case-demo"));
+      var observer = new IntersectionObserver(function (entries) { entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add("is-visible"); observer.unobserve(entry.target); } }); }, { rootMargin: "0px 0px -10% 0px" });
+      demos.forEach(function (demo) { observer.observe(demo); });
+    })();
+  </script>
+<script>
+    document.querySelectorAll(".myplan-case .cmp").forEach(function (comparison, index) {
+      var tabs = Array.prototype.slice.call(comparison.querySelectorAll('[role="tab"]'));
+      var panels = Array.prototype.slice.call(comparison.querySelectorAll('[role="tabpanel"]'));
+      var indicator = comparison.querySelector(".pill");
+      tabs.forEach(function (tab, tabIndex) {
+        var panel = panels.find(function (item) { return item.dataset.view === tab.dataset.view; });
+        var id = "comparison-" + index + "-tab-" + tabIndex;
+        tab.id = id;
+        tab.setAttribute("aria-controls", "comparison-" + index + "-panel-" + tabIndex);
+        panel.id = "comparison-" + index + "-panel-" + tabIndex;
+        panel.setAttribute("aria-labelledby", id);
+      });
+      function activate(tab, focus) {
+        tabs.forEach(function (item) {
+          var active = item === tab;
+          item.setAttribute("aria-selected", String(active));
+          item.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach(function (panel) {
+          var active = panel.dataset.view === tab.dataset.view;
+          panel.classList.toggle("is-active", active);
+          panel.setAttribute("aria-hidden", String(!active));
+          panel.inert = !active;
+        });
+        comparison.querySelectorAll('[data-period-caption]').forEach(function (caption) {
+          caption.hidden = caption.dataset.periodCaption !== tab.dataset.view;
+        });
+        indicator.style.width = tab.offsetWidth + "px";
+        indicator.style.transform = "translateX(" + (tab.offsetLeft - 3) + "px)";
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (tab, tabIndex) {
+        tab.addEventListener("click", function () { activate(tab, false); });
+        tab.addEventListener("keydown", function (event) {
+          if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+          event.preventDefault();
+          activate(tabs[(tabIndex + (event.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length], true);
+        });
+      });
+      activate(tabs.find(function (tab) { return tab.getAttribute("aria-selected") === "true"; }), false);
+      window.addEventListener("resize", function () {
+        activate(tabs.find(function (tab) { return tab.getAttribute("aria-selected") === "true"; }), false);
+      });
+    });
+  </script>
+  <script>
+    (function () {
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var sideways = window.matchMedia('(hover: none) and (orientation: portrait) and (max-width: 600px)');
+      function animate(target, states) {
+        return target.animate(states, { duration: reducedMotion.matches ? 0 : 320, easing: 'cubic-bezier(.22, 1, .36, 1)', fill: 'forwards' });
+      }
+      function setupZoom(trigger, dialog, target, sourceRect, previewClip, fullClip) {
+        if (!trigger || !dialog || !target) return;
+        var animation;
+        var backgroundAnimation;
+        var closing = false;
+        function previewState() {
+          var source = sourceRect();
+          var rect = target.getBoundingClientRect();
+          var x = source.left + source.width / 2 - rect.left - rect.width / 2;
+          var y = source.top + source.height / 2 - rect.top - rect.height / 2;
+          var state = { transform: 'translate(' + x + 'px, ' + y + 'px) rotate(0deg) scale(' + source.width / rect.width + ')' };
+          if (previewClip) state.clipPath = previewClip(source);
+          return state;
+        }
+        function fullState() {
+          var state = { transform: 'translate(0px, 0px) rotate(' + (sideways.matches ? 90 : 0) + 'deg) scale(1)' };
+          if (fullClip) state.clipPath = fullClip;
+          return state;
+        }
+        function open() {
+          dialog.showModal();
+          closing = false;
+          animation = animate(target, [previewState(), fullState()]);
+          backgroundAnimation = animate(dialog, [{ backgroundColor: 'rgba(0,0,0,0)' }, { backgroundColor: 'rgba(0,0,0,.6)' }]);
+        }
+        function close() {
+          if (closing || !dialog.open) return;
+          closing = true;
+          var current = getComputedStyle(target);
+          var state = { transform: current.transform };
+          if (fullClip) state.clipPath = current.clipPath;
+          var background = getComputedStyle(dialog).backgroundColor;
+          if (animation) animation.cancel();
+          if (backgroundAnimation) backgroundAnimation.cancel();
+          target.style.transform = target.style.clipPath = dialog.style.backgroundColor = '';
+          animation = animate(target, [state, previewState()]);
+          backgroundAnimation = animate(dialog, [{ backgroundColor: background }, { backgroundColor: 'rgba(0,0,0,0)' }]);
+          Promise.all([animation.finished, backgroundAnimation.finished]).then(function () {
+            dialog.dispatchEvent(new Event('zoomclosed'));
+            dialog.close();
+            animation.cancel();
+            backgroundAnimation.cancel();
+            closing = false;
+          });
+        }
+        sideways.addEventListener('change', function () {
+          if (!dialog.open || closing) return;
+          swipe = null;
+          target.style.transform = target.style.clipPath = dialog.style.backgroundColor = '';
+          backgroundAnimation.cancel();
+          animation.cancel();
+          animation = target.animate([fullState(), fullState()], { duration: 0, fill: 'forwards' });
+        });
+        trigger.addEventListener('click', open);
+        if (trigger.tagName !== 'BUTTON') {
+          trigger.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); }
+          });
+        }
+        var PULL_FAR = 96, PULL_FAST = 500;
+        var swipe = null, swipedAt = -1000;
+        function zoomed() { return window.visualViewport && window.visualViewport.scale > 1.01; }
+        function pull(x, y) {
+          var part = Math.min(1, Math.hypot(x, y) / 400), full = fullState();
+          target.style.transform = 'translate(' + x + 'px, ' + y + 'px) ' + full.transform.replace(/^translate\([^)]*\) /, '').replace('scale(1)', 'scale(' + (1 - 0.16 * part) + ')');
+          if (full.clipPath) target.style.clipPath = full.clipPath;
+          dialog.style.backgroundColor = 'rgba(0,0,0,' + 0.6 * (1 - 0.6 * part) + ')';
+        }
+        function pullBack() {
+          var from = target.style.transform, background = dialog.style.backgroundColor;
+          target.style.transform = target.style.clipPath = dialog.style.backgroundColor = '';
+          var full = fullState(), state = { transform: from };
+          if (full.clipPath) state.clipPath = full.clipPath;
+          animation = animate(target, [state, full]);
+          backgroundAnimation = animate(dialog, [{ backgroundColor: background }, { backgroundColor: 'rgba(0,0,0,.6)' }]);
+        }
+        function endSwipe(released, time) {
+          var done = swipe;
+          swipe = null;
+          if (!done || !done.on || closing || !dialog.open) return;
+          swipedAt = performance.now();
+          var first = done.trail[0], last = done.trail[done.trail.length - 1], far = Math.hypot(last.x, last.y);
+          var speed = !released || !far || time - last.t > 80 ? 0
+            : ((last.x - first.x) * last.x + (last.y - first.y) * last.y) / far / Math.max(8, last.t - first.t) * 1000;
+          if (released && (far > PULL_FAR ? speed > -200 : speed > PULL_FAST)) close();
+          else pullBack();
+        }
+        dialog.addEventListener('pointerdown', function (event) {
+          if (event.pointerType === 'mouse') return;
+          if (swipe) { endSwipe(false); return; }
+          if (!event.isPrimary || closing || zoomed() || !animation || animation.playState !== 'finished') return;
+          swipe = { id: event.pointerId, x: event.clientX, y: event.clientY, on: false, trail: [] };
+        });
+        dialog.addEventListener('pointermove', function (event) {
+          if (!swipe || event.pointerId !== swipe.id) return;
+          if (closing || !dialog.open) { swipe = null; return; }
+          var x = event.clientX - swipe.x, y = event.clientY - swipe.y;
+          if (!swipe.on) {
+            if (Math.hypot(x, y) < 8) return;
+            swipe.on = true;
+            swipe.x = event.clientX;
+            swipe.y = event.clientY;
+            x = y = 0;
+            pull(0, 0);
+            animation.cancel();
+            backgroundAnimation.cancel();
+            dialog.setPointerCapture(event.pointerId);
+          }
+          swipe.trail.push({ x: x, y: y, t: event.timeStamp });
+          while (swipe.trail.length > 2 && event.timeStamp - swipe.trail[0].t > 80) swipe.trail.shift();
+          pull(x, y);
+        });
+        dialog.addEventListener('pointerup', function (event) { if (swipe && event.pointerId === swipe.id) endSwipe(true, event.timeStamp); });
+        dialog.addEventListener('pointercancel', function (event) { if (swipe && event.pointerId === swipe.id) endSwipe(false); });
+        if (window.visualViewport) window.visualViewport.addEventListener('resize', function () {
+          dialog.style.touchAction = dialog.open && zoomed() ? 'manipulation' : '';
+        });
+        dialog.addEventListener('click', function () { if (performance.now() - swipedAt > 300) close(); });
+        dialog.addEventListener('cancel', function (event) { event.preventDefault(); close(); });
+      }
+
+      function drawFrame(canvas, source, widest) {
+        var still = source.still;
+        if (source.tagName === 'VIDEO' && (!source.framed || source.readyState < 2)) source = still && still.complete ? still : null;
+        var width = source && (source.videoWidth || source.naturalWidth), height = source && (source.videoHeight || source.naturalHeight);
+        if (!width) return;
+        canvas.width = Math.min(widest, width);
+        canvas.height = Math.round(canvas.width * height / width);
+        canvas.getContext('2d').drawImage(source, 0, 0, canvas.width, canvas.height);
+      }
+      function clearFrame(canvas) { canvas.width = canvas.height = 0; }
+      function frameCanvas() {
+        var canvas = document.createElement('canvas');
+        canvas.className = 'zoom-frame';
+        canvas.setAttribute('aria-hidden', 'true');
+        clearFrame(canvas);
+        return canvas;
+      }
+      function zoomImage(source) {
+        var image = document.createElement('img');
+        ['alt', 'width', 'height'].forEach(function (name) { image.setAttribute(name, source.getAttribute(name) || ''); });
+        return image;
+      }
+      function createDialog(className, label, content) {
+        var dialog = document.createElement('dialog');
+        dialog.className = className;
+        dialog.setAttribute('aria-label', label);
+        content.tabIndex = -1;
+        content.autofocus = true;
+        dialog.appendChild(content);
+        document.body.appendChild(dialog);
+        return dialog;
+      }
+
+      document.querySelectorAll('.browser-screen[aria-haspopup="dialog"]').forEach(function (trigger) {
+        var source = trigger.querySelector('img, video');
+        var isVideo = source.tagName === 'VIDEO';
+        var image = document.createElement('div');
+        var flying = frameCanvas();
+        image.className = 'web-zoom';
+        image.appendChild(flying);
+        image.style.setProperty('--ratio', source.getAttribute('width') / source.getAttribute('height'));
+        var dialog = createDialog('web-screen-dialog', I18N.t(isVideo ? 'my.plan web video' : 'Full screenshot of the my.plan web version'), image);
+        var place = trigger;
+        if (isVideo) {
+          var left = frameCanvas();
+          trigger.appendChild(left);
+          trigger.addEventListener('click', function () {
+            drawFrame(flying, source, 1920);
+            drawFrame(left, source, 1200);
+            trigger.classList.remove('is-loading');
+            image.appendChild(source);
+          }, true);
+          function bringBack() {
+            if (source.parentElement !== image) return;
+            drawFrame(left, source, 1200);
+            if (source.still && source.still.parentElement === image) trigger.insertBefore(source.still, trigger.firstChild);
+            trigger.insertBefore(source, trigger.firstChild);
+            clearFrame(flying);
+          }
+          dialog.addEventListener('zoomclosed', bringBack);
+          dialog.addEventListener('close', bringBack);
+        } else {
+          var sharp = zoomImage(source);
+          image.appendChild(sharp);
+          trigger.addEventListener('click', function () {
+            drawFrame(flying, source, 1920);
+            if (!sharp.src) sharp.src = source.currentSrc || source.src;
+          }, true);
+          dialog.addEventListener('zoomclosed', function () { clearFrame(flying); });
+        }
+        setupZoom(trigger, dialog, image,
+          function () { return (isVideo ? place : source).getBoundingClientRect(); },
+          function (rect) {
+            var crop = trigger.getBoundingClientRect();
+            function side(outside, size) { return Math.max(0, outside / size * 100) + '%'; }
+            return 'inset(' + [side(crop.top - rect.top, rect.height), side(rect.right - crop.right, rect.width), side(rect.bottom - crop.bottom, rect.height), side(crop.left - rect.left, rect.width)].join(' ') + ' round 8px)';
+          },
+          'inset(0 round 8px)');
+      });
+
+      document.querySelectorAll('.screen-slider').forEach(function (slider) {
+        var frame = slider.querySelector('.slider-frame');
+        var track = slider.querySelector('.slider-track');
+        var slides = Array.prototype.slice.call(track.children);
+        var caption = slider.querySelector('.slider-caption');
+        var previous = slider.querySelector('[data-direction="previous"]');
+        var next = slider.querySelector('[data-direction="next"]');
+        var index = 0;
+        if ('IntersectionObserver' in window) {
+          var near = new IntersectionObserver(function (entries) {
+            if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+            near.disconnect();
+            track.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; });
+          }, { rootMargin: '100% 0px' });
+          near.observe(slider);
+        }
+        var count = document.createElement('span');
+        count.className = 'slider-count';
+        count.setAttribute('aria-hidden', 'true');
+        frame.appendChild(count);
+        function show(target) {
+          index = Math.max(0, Math.min(slides.length - 1, target));
+          track.style.transform = 'translateX(' + (-index * 100) + '%)';
+          slides.forEach(function (slide, i) {
+            slide.inert = i !== index;
+            slide.setAttribute('aria-label', (i + 1) + ' ' + I18N.t('of') + ' ' + slides.length);
+          });
+          previous.disabled = index === 0;
+          next.disabled = index === slides.length - 1;
+          count.textContent = (index + 1) + '\u2009/\u2009' + slides.length;
+          caption.innerHTML = slides[index].querySelector('figcaption').innerHTML;
+          if (!reducedMotion.matches) caption.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+        }
+        previous.addEventListener('click', function () { show(index - 1); });
+        next.addEventListener('click', function () { show(index + 1); });
+        frame.addEventListener('keydown', function (event) {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          show(index + (event.key === 'ArrowRight' ? 1 : -1));
+        });
+        var startX = null;
+        frame.addEventListener('pointerdown', function (event) {
+          if (event.target.closest('.slider-arrow')) return;
+          startX = event.clientX;
+        });
+        frame.addEventListener('pointerup', function (event) {
+          if (startX === null) return;
+          var delta = event.clientX - startX;
+          startX = null;
+          if (Math.abs(delta) > 40) show(index + (delta < 0 ? 1 : -1));
+        });
+        frame.addEventListener('pointercancel', function () { startX = null; });
+        var wheelSum = 0, wheelLocked = false, wheelQuiet = 0, wheelDir = 0, wheelLow = Infinity, wheelAt = 0;
+        frame.addEventListener('wheel', function (event) {
+          var dx = event.deltaX, size = Math.abs(dx);
+          if (size <= Math.abs(event.deltaY)) return;
+          event.preventDefault();
+          clearTimeout(wheelQuiet);
+          wheelQuiet = setTimeout(function () { wheelLocked = false; wheelSum = 0; }, 120);
+          if (wheelLocked) {
+            var cooled = performance.now() - wheelAt > 420;
+            var turned = Math.sign(dx) !== wheelDir && size > 4;
+            var rising = size > 18 && size > wheelLow * 3 + 6;
+            wheelLow = Math.min(wheelLow, size);
+            if (!cooled || (!turned && !rising)) return;
+            wheelLocked = false;
+            wheelSum = 0;
+          }
+          wheelSum += dx;
+          if (Math.abs(wheelSum) < 24) return;
+          show(index + (wheelSum > 0 ? 1 : -1));
+          wheelLocked = true;
+          wheelDir = Math.sign(wheelSum);
+          wheelLow = size;
+          wheelAt = performance.now();
+          wheelSum = 0;
+        }, { passive: false });
+        show(0);
+      });
+    })();
+  </script>
+<script>
+  (function () {
+    var chart = document.querySelector('.ca-chart');
+    if (!chart) return;
+    var app = document.querySelector('.chart-app');
+    var screen = app.parentNode;
+    var NS = 'http://www.w3.org/2000/svg';
+    var gb = [24,22,25,23,26,24,25,23,24,26,82,80,115,113,50,48,94,96,93,95,97,94,105,104,106,95,70,68,71,69];
+    var cost = [6,70,98,72,46,74,205,330,342,268,150,96,82,142,214,282,300,338,398,428,418,424,372,440,498,504,516,522,488,404];
+    var top = 16, bottom = 175, left = 61, right = 320, step = (right - left) / (gb.length - 1);
+    function el(name, attrs, parent) {
+      var node = document.createElementNS(NS, name);
+      for (var key in attrs) node.setAttribute(key, attrs[key]);
+      return (parent || chart).appendChild(node);
+    }
+    function y(value, max) { return bottom - value / max * (bottom - top); }
+    [['30gb', '£60'], ['20gb', '£40'], ['10gb', '£20'], ['0gb', '£0']].forEach(function (label, i) {
+      var ly = top + i * (bottom - top) / 3;
+      el('line', { x1: 56, x2: 324, y1: ly, y2: ly, class: 'ca-grid' });
+      el('text', { x: 16.5, y: ly + 4.5, class: 'ca-axis' }).textContent = label[0];
+      el('text', { x: 328, y: ly + 4.5, class: 'ca-axis' }).textContent = label[1];
+    });
+    [['1-5', 86.5], ['6-12', 138.5], ['13-19', 190.5], ['20-26', 242.5], ['27-30', 294.5]].forEach(function (label) {
+      el('text', { x: label[1], y: 203.5, class: 'ca-axis ca-x', 'text-anchor': 'middle' }).textContent = label[0];
+    });
+    var bars = gb.map(function (value, i) {
+      var x = left + i * step;
+      return el('line', { x1: x, x2: x, y1: bottom, y2: y(value, 120), class: 'ca-bar' });
+    });
+    var points = cost.map(function (value, i) { return [left + i * step, y(value, 600)]; });
+    var d = 'M' + points[0];
+    for (var i = 0; i < points.length - 1; i++) {
+      var p0 = points[i - 1] || points[i], p1 = points[i], p2 = points[i + 1], p3 = points[i + 2] || p2;
+      d += 'C' + [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]].join(' ');
+    }
+    el('path', { d: d, class: 'ca-line' });
+    var dot = el('circle', { r: 5, class: 'ca-dot' });
+    var costLabel = document.querySelector('[data-chart-cost]');
+    var gbLabel = document.querySelector('[data-chart-gb]');
+    var dateLabel = document.querySelector('[data-chart-date]');
+    var current = -1;
+    function select(index) {
+      index = Math.max(0, Math.min(gb.length - 1, index));
+      if (index === current) return;
+      if (current >= 0) bars[current].classList.remove('is-on');
+      current = index;
+      bars[index].classList.add('is-on');
+      dot.setAttribute('cx', points[index][0]);
+      dot.setAttribute('cy', points[index][1]);
+      var money = '£' + (cost[index] / 10).toFixed(2);
+      costLabel.textContent = money;
+      gbLabel.textContent = (gb[index] / 4).toFixed(1) + ' gb';
+      dateLabel.textContent = 'Apr ' + (index + 1);
+      chart.setAttribute('aria-valuenow', index + 1);
+      chart.setAttribute('aria-valuetext', (I18N.lang === 'ru' ? (index + 1) + ' апреля: ' : 'April ' + (index + 1) + ': ') + money + ', ' + (gb[index] / 4).toFixed(1) + ' GB');
+    }
+    function fromPointer(event) {
+      var rect = chart.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width * 375;
+      select(Math.round((x - left) / step));
+    }
+    chart.addEventListener('pointerdown', function (event) {
+      fromPointer(event);
+      if (event.pointerType === 'mouse') chart.setPointerCapture(event.pointerId);
+    });
+    chart.addEventListener('pointermove', fromPointer);
+    chart.addEventListener('keydown', function (event) {
+      var delta = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[event.key];
+      if (event.key === 'Home') select(0);
+      else if (event.key === 'End') select(gb.length - 1);
+      else if (delta) select(current + delta);
+      else return;
+      event.preventDefault();
+    });
+    select(12);
+    function fit() { app.style.setProperty('--s', screen.clientWidth / 375); }
+    fit();
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(screen);
+  })();
+  </script>
+<script>
+  (function () {
+    var root = document.querySelector('.live-chart');
+    if (!root) return;
+    var svg = root.querySelector('.live-svg');
+    var NS = 'http://www.w3.org/2000/svg';
+    var costLabel = root.querySelector('[data-live-cost]');
+    var gbLabel = root.querySelector('[data-live-gb]');
+    var phase = 'in', switchAt = 0, lastPoints = [], morph = null;
+    var ORDER = ['month', 'quarter', 'half'];
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var MODES = {
+      month: { count: 30, period: 850, mean: 14, sd: 4.5, rate: 2.45, thin: true },
+      quarter: { count: 13, period: 1300, mean: 95, sd: 22, rate: 2.5 },
+      half: { count: 6, period: 2000, mean: 400, sd: 80, rate: 2.5 }
+    };
+    var mode, data, serial, progress = 0, last = 0, hover = -1, paused = false, visible = true;
+    var pointerX = null, resumeTimer, enter = 1, maxGb = 1, maxCost = 1, width = 0, height = 240;
+    var periodCost = 0, periodGb = 0;
+    var tween = { cost: 0, gb: 0, fromCost: 0, fromGb: 0, toCost: null, toGb: null, start: 0 };
+    function show(cost, gbValue) {
+      if (cost !== tween.toCost || gbValue !== tween.toGb) {
+        tween.fromCost = tween.cost; tween.fromGb = tween.gb;
+        tween.toCost = cost; tween.toGb = gbValue; tween.start = performance.now();
+      }
+      var t = reduced.matches ? 1 : Math.min(1, (performance.now() - tween.start) / 320);
+      var k = 1 - Math.pow(1 - t, 3);
+      tween.cost = tween.fromCost + (tween.toCost - tween.fromCost) * k;
+      tween.gb = tween.fromGb + (tween.toGb - tween.fromGb) * k;
+      costLabel.textContent = money(tween.cost);
+      gbLabel.textContent = gb(tween.gb);
+    }
+    var plot = { left: 0, right: 0, top: 4, bottom: 0 }, hoverAt = null;
+
+    function el(name, attrs, parent) {
+      var node = document.createElementNS(NS, name);
+      for (var key in attrs) node.setAttribute(key, attrs[key]);
+      return (parent || svg).appendChild(node);
+    }
+    function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) * 1.6; }
+    function next(prev, cfg) {
+      var gbValue = prev ? prev.gb + (cfg.mean - prev.gb) * 0.3 + gauss() * cfg.sd : cfg.mean;
+      if (Math.random() < 0.08) gbValue *= 1.45;
+      gbValue = Math.max(cfg.mean * 0.2, gbValue);
+      var mean = cfg.mean * cfg.rate;
+      var cost = prev ? prev.cost + (mean - prev.cost) * 0.25 + gauss() * mean * 0.28 : mean;
+      cost = Math.max(mean * 0.25, cost);
+      serial += 1;
+      return { gb: gbValue, cost: cost, n: serial };
+    }
+    function day(point) { return new Date(2026, 2, point.n + 8); }
+    function label(point) {
+      if (mode === 'month') { var d = day(point); return MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+      if (mode === 'quarter') return 'W' + point.n;
+      return MONTHS[(point.n + 9) % 12];
+    }
+    function money(value) { return '£' + value.toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function gb(value) { return value.toLocaleString('en-GB', { minimumFractionDigits: value < 100 ? 2 : 1, maximumFractionDigits: value < 100 ? 2 : 1 }) + ' gb'; }
+
+    var defs = el('defs', {});
+    var clip = el('clipPath', { id: 'live-clip' }, defs);
+    var clipRect = el('rect', {}, clip);
+    var fade = el('linearGradient', { id: 'live-fade', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+    function smoother(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
+    var fadeStops = [];
+    for (var f = 0; f <= 12; f++) fadeStops.push([f / 12 * 0.14, smoother(f / 12)]);
+    for (var f = 12; f >= 0; f--) fadeStops.push([1 - f / 12 * 0.06, smoother(f / 12)]);
+    fadeStops.forEach(function (stop) { el('stop', { offset: stop[0], 'stop-color': '#fff', 'stop-opacity': stop[1] }, fade); });
+    var mask = el('mask', { id: 'live-mask', maskUnits: 'userSpaceOnUse' }, defs);
+    var maskRect = el('rect', { fill: 'url(#live-fade)' }, mask);
+    var faded = el('g', { mask: 'url(#live-mask)' });
+    var grid = el('g', { class: 'live-grid' }, faded);
+    var stage = el('g', { 'clip-path': 'url(#live-clip)' }, faded);
+    var barsGroup = el('g', {}, stage);
+    var morphGroup = el('g', {}, stage);
+    var linePath = el('path', { class: 'live-line' }, stage);
+    var xLabels = el('g', { class: 'live-axis live-x' }, stage);
+    var cursor = el('line', { class: 'live-cursor' });
+    var dot = el('circle', { class: 'live-dot', r: 5 });
+    var gridLines = [], bars = [], ticks = [];
+    for (var i = 0; i < 3; i++) gridLines.push(el('line', {}, grid));
+
+    function resize() {
+      width = svg.clientWidth || 500;
+      height = svg.clientHeight || 240;
+      plot.bottom = height - 32;
+      plot.right = width;
+      svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+      clipRect.setAttribute('x', plot.left); clipRect.setAttribute('y', 0);
+      clipRect.setAttribute('width', plot.right - plot.left); clipRect.setAttribute('height', height);
+      maskRect.setAttribute('x', plot.left); maskRect.setAttribute('y', 0);
+      maskRect.setAttribute('width', plot.right - plot.left); maskRect.setAttribute('height', height);
+      gridLines.forEach(function (line) { line.setAttribute('x1', plot.left); line.setAttribute('x2', plot.right); });
+      draw();
+    }
+    function nice(value) {
+      var step = Math.pow(10, Math.floor(Math.log10(value / 3)));
+      var unit = [1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10].map(function (k) { return k * step; }).find(function (k) { return k * 3 >= value; });
+      return unit * 3;
+    }
+    function setMode(name) {
+      mode = name;
+      var cfg = MODES[name];
+      serial = 0;
+      data = [];
+      for (var i = 0; i < cfg.count + 3; i++) data.push(next(data[i - 1], cfg));
+      while (bars.length) barsGroup.removeChild(bars.pop());
+      while (ticks.length) xLabels.removeChild(ticks.pop());
+      data.forEach(function () {
+        bars.push(el('rect', { class: 'live-bar' }, barsGroup));
+        ticks.push(el('text', { 'text-anchor': 'middle' }, xLabels));
+      });
+      root.dataset.mode = name;
+      progress = 0;
+      hover = -1;
+      enter = reduced.matches ? 1 : 0;
+      var target = targets();
+      maxGb = target[0]; maxCost = target[1];
+      var sum = totals();
+      periodCost = sum[0]; periodGb = sum[1];
+      draw();
+    }
+    function targets() {
+      var shown = data.slice(1, MODES[mode].count + 2);
+      return [nice(Math.max.apply(null, shown.map(function (d) { return d.gb; })) * 1.12),
+              nice(Math.max.apply(null, shown.map(function (d) { return d.cost; })) * 1.12)];
+    }
+    function slot() { return (plot.right - plot.left) / (MODES[mode].count + 1); }
+    function xAt(i) { return plot.left + (i - 0.5 - progress) * slot(); }
+    function ease(t) { return 1 - Math.pow(1 - t, 3); }
+    function totals() {
+      var shown = data.slice(1, MODES[mode].count + 1);
+      return [shown.reduce(function (sum, p) { return sum + p.cost; }, 0), shown.reduce(function (sum, p) { return sum + p.gb; }, 0)];
+    }
+
+    function curve(points, stopAt) {
+      var end = stopAt === undefined ? points.length - 1 : Math.min(points.length - 1, stopAt);
+      var d = 'M' + points[0][0] + ' ' + points[0][1];
+      for (var k = 0; k < end; k++) {
+        var p0 = points[k - 1] || points[k], p1 = points[k], p2 = points[k + 1], p3 = points[k + 2] || p2;
+        var c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        var t = Math.min(1, end - k);
+        if (t < 1) {
+          function mix(a, b) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }
+          var a1 = mix(p1, c1), b1 = mix(c1, c2), c3 = mix(c2, p2), a2 = mix(a1, b1), b2 = mix(b1, c3), tip = mix(a2, b2);
+          c1 = a1; c2 = a2; p2 = tip;
+        }
+        d += 'C' + [c1[0], c1[1], c2[0], c2[1], p2[0], p2[1]].join(' ');
+      }
+      return d;
+    }
+    function gap() { return Math.max(3, width * 0.0145); }
+    function radius(bw) { return Math.min(bw / 2, width * 0.022); }
+    function barWidthFor(cfg, slotWidth) { return Math.max(2, slotWidth - gap()); }
+    function snapshot() {
+      var cfg = MODES[mode], s = slot();
+      return { data: data.slice(), cfg: cfg, maxGb: maxGb, maxCost: maxCost, p: progress, s: s, bw: barWidthFor(cfg, s) };
+    }
+    function startMorph(nextMode) {
+      var from = snapshot();
+      setMode(nextMode);
+      enter = 1;
+      var to = snapshot();
+      var count = Math.max(from.cfg.count, to.cfg.count) + 2;
+      while (morphGroup.firstChild) morphGroup.removeChild(morphGroup.firstChild);
+      var rects = [];
+      for (var r = 0; r < count; r++) rects.push(el('rect', { class: 'live-bar is-on' }, morphGroup));
+      morph = { t: 0, e: 0, from: from, to: to, rects: rects, incoming: el('rect', { class: 'live-bar is-on' }, morphGroup) };
+      barsGroup.style.opacity = 0;
+    }
+    function renderMorph() {
+      var t = morph.t, k = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      var a = morph.from, b = morph.to, span = plot.bottom - plot.top;
+      var pa = Math.min(0.999, a.p + morph.e / a.cfg.period), pb = progress;
+      var s = a.s + (b.s - a.s) * k, bw = a.bw + (b.bw - a.bw) * k, off = pa * (1 - k) + pb * k;
+      var grow = ease(pa) * (1 - k) + ease(pb) * k;
+      function value(state, r, key) {
+        var point = state.data[state.cfg.count - r];
+        return point ? point[key] / (key === 'gb' ? state.maxGb : state.maxCost) : null;
+      }
+      var points = [];
+      for (var r = -2; r < morph.rects.length; r++) {
+        var x = plot.right - (r + 1.5 + off) * s;
+        var ga = value(a, r, 'gb'), gbb = value(b, r, 'gb');
+        var ca = value(a, r, 'cost'), cb = value(b, r, 'cost');
+        if (ga === null && gbb === null) { morph.rects[r] && morph.rects[r].setAttribute('height', 0); continue; }
+        if (ga === null) ga = gbb; if (gbb === null) gbb = ga;
+        if (ca === null) ca = cb; if (cb === null) cb = ca;
+        points.unshift([x, plot.bottom - 10 - (ca + (cb - ca) * k) * (span - 16)]);
+        if (r < -1) continue;
+        var h = Math.max(bw, (ga + (gbb - ga) * k) * span) * (r < 0 ? grow : 1);
+        var rect = r < 0 ? morph.incoming : morph.rects[r];
+        rect.setAttribute('x', x - bw / 2); rect.setAttribute('width', bw);
+        rect.setAttribute('y', plot.bottom - h); rect.setAttribute('height', h);
+        rect.setAttribute('rx', radius(bw));
+      }
+      linePath.setAttribute('d', curve(points, points.length - 3 + off));
+    }
+
+    function draw(dt) {
+      if (!data || !width) return;
+      var cfg = MODES[mode], s = slot(), span = plot.bottom - plot.top, n = data.length;
+      function grown(i) { return ease(Math.max(0, Math.min(1, enter * 1.4 - i / n * 0.4))); }
+      xLabels.style.opacity = morph ? ease(Math.max(0, morph.t * 2 - 1)) : ease(enter);
+      for (var g = 0; g < 3; g++) {
+        var y = plot.bottom - g * span / 3;
+        gridLines[g].setAttribute('y1', y); gridLines[g].setAttribute('y2', y);
+      }
+      var barWidth = barWidthFor(cfg, s);
+      var every = mode === 'month' ? 7 : mode === 'quarter' ? 3 : 1;
+      var points = data.map(function (point, i) {
+        var x = xAt(i);
+        var growIn = i === cfg.count + 1 ? ease(progress) : i > cfg.count + 1 ? 0 : 1;
+        var h = Math.max(barWidth, point.gb / maxGb * span) * grown(i) * growIn;
+        var bar = bars[i];
+        bar.setAttribute('x', x - barWidth / 2);
+        bar.setAttribute('width', barWidth);
+        bar.setAttribute('y', plot.bottom - h);
+        bar.setAttribute('height', h);
+        bar.setAttribute('rx', radius(barWidth));
+        var active = hover < 0 || i === hover;
+        bar.classList.toggle('is-on', active);
+        bar.classList.toggle('is-dim', hover >= 0 && !active);
+        ticks[i].setAttribute('x', x);
+        ticks[i].setAttribute('y', plot.bottom + 24);
+        ticks[i].textContent = point.n % every === 0 ? label(point) : '';
+        return [x, plot.bottom - 10 - point.cost / maxCost * (span - 16) * grown(i)];
+      });
+      lastPoints = points;
+      if (morph) renderMorph();
+      else {
+        linePath.setAttribute('d', curve(points, cfg.count + progress));
+      }
+
+      if (hover >= 0) {
+        var hp = points[hover], glide = reduced.matches || !hoverAt ? 1 : 1 - Math.exp(-(dt || 16) / 50);
+        if (!hoverAt) hoverAt = [hp[0], hp[1]];
+        hoverAt[0] += (hp[0] - hoverAt[0]) * glide; hoverAt[1] += (hp[1] - hoverAt[1]) * glide;
+        cursor.style.display = dot.style.display = '';
+        cursor.setAttribute('x1', hoverAt[0]); cursor.setAttribute('x2', hoverAt[0]);
+        cursor.setAttribute('y1', plot.top - 6); cursor.setAttribute('y2', plot.bottom);
+        dot.setAttribute('cx', hoverAt[0]); dot.setAttribute('cy', hoverAt[1]);
+        show(data[hover].cost, data[hover].gb);
+        root.classList.add('is-reading');
+      } else {
+        cursor.style.display = dot.style.display = 'none';
+        hoverAt = null;
+        root.classList.remove('is-reading');
+      }
+    }
+
+    var loop = 0;
+    function wake() {
+      if (!loop && visible && !paused) { last = 0; loop = requestAnimationFrame(frame); }
+    }
+    function rest() {
+      cancelAnimationFrame(loop);
+      loop = 0;
+      if (phase === 'in') { enter = 1; phase = 'idle'; switchAt = performance.now() + 9000; draw(0); }
+    }
+    function frame(now) {
+      var dt = Math.min(64, now - (last || now));
+      last = now;
+      if (phase === 'in' && enter < 1) {
+        enter = Math.min(1, enter + dt / 900);
+        if (enter === 1) { phase = 'idle'; switchAt = now + 9000; }
+      } else if (phase === 'idle' && now > switchAt && progress < 0.04 && hover < 0 && pointerX === null && visible && !paused && !reduced.matches) {
+        startMorph(ORDER[(ORDER.indexOf(mode) + 1) % ORDER.length]);
+        phase = 'morph';
+      } else if (phase === 'morph') {
+        morph.t = Math.min(1, morph.t + dt / 750);
+        morph.e += dt;
+        if (morph.t === 1) {
+          morph = null;
+          while (morphGroup.firstChild) morphGroup.removeChild(morphGroup.firstChild);
+          barsGroup.style.opacity = '';
+          phase = 'idle';
+          switchAt = now + 9000;
+        }
+      }
+      if (!paused && visible && !reduced.matches) {
+        progress += dt / MODES[mode].period;
+        if (phase === 'morph') progress = Math.min(0.999, progress);
+        if (progress >= 1) {
+          progress -= 1;
+          data.shift();
+          data.push(next(data[data.length - 1], MODES[mode]));
+          bars.push(bars.shift());
+          ticks.push(ticks.shift());
+          if (hover > 0 && pointerX === null) hover -= 1;
+        }
+      }
+      if (pointerX !== null) hover = indexAt(pointerX);
+      var target = targets(), ease2 = phase === 'morph' ? 0 : Math.min(1, dt / 600);
+      maxGb += (target[0] - maxGb) * ease2;
+      maxCost += (target[1] - maxCost) * ease2;
+      draw(dt);
+      loop = requestAnimationFrame(frame);
+    }
+
+    function indexAt(x) {
+      var count = MODES[mode].count;
+      var i = Math.round((x - plot.left) / slot() + 0.5 + progress);
+      return Math.max(progress > 0.5 ? 2 : 1, Math.min(count, i));
+    }
+    function pick(event) {
+      var rect = svg.getBoundingClientRect();
+      var x = (event.clientX - rect.left) / rect.width * width;
+      if (x < plot.left - 10 || x > plot.right + 10) { pointerX = null; hover = -1; return; }
+      pointerX = x;
+      hover = indexAt(x);
+    }
+    svg.addEventListener('pointermove', function (event) { clearTimeout(resumeTimer); pick(event); });
+    svg.addEventListener('pointerdown', function (event) { clearTimeout(resumeTimer); pick(event); });
+    function release(event) {
+      if (event.pointerType === 'mouse' && event.type !== 'pointerleave') return;
+      clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(function () { pointerX = null; hover = -1; }, event.pointerType === 'mouse' ? 0 : 1400);
+    }
+    svg.addEventListener('pointerleave', release);
+    svg.addEventListener('pointerup', release);
+    svg.addEventListener('pointercancel', release);
+    svg.addEventListener('keydown', function (event) {
+      var count = MODES[mode].count, delta = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+      if (event.key === 'Escape') hover = -1;
+      else if (delta) hover = Math.max(1, Math.min(count, (hover < 0 ? count : hover) + delta));
+      else return;
+      event.preventDefault();
+    });
+    svg.addEventListener('blur', function () { if (pointerX === null) hover = -1; });
+
+    if (window.IntersectionObserver) new IntersectionObserver(function (entries) {
+      visible = entries[entries.length - 1].isIntersecting;
+      if (visible) wake(); else rest();
+    }, { rootMargin: '100px 0px' }).observe(svg);
+    document.addEventListener('visibilitychange', function () { paused = document.hidden; if (paused) rest(); else wake(); });
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(svg);
+    setMode('month');
+    resize();
+    wake();
+  })();
+  </script>
+  <script>
+  (function () {
+    var deck = document.querySelector('.status-deck');
+    if (!deck) return;
+    var cards = Array.prototype.slice.call(deck.querySelectorAll('.status-banner'));
+    var n = cards.length, index = 0;
+    function slotOf(i) { return (i - index + n) % n; }
+    function setPose(card, pose, instant) {
+      if (instant) { card.classList.add('no-anim'); card.dataset.pose = pose; void card.offsetWidth; card.classList.remove('no-anim'); }
+      else card.dataset.pose = pose;
+    }
+    function layout() {
+      cards.forEach(function (card, i) {
+        var slot = slotOf(i);
+        if (slot === n - 1 && card.dataset.pose === 'gone') return card.setAttribute('aria-hidden', 'true');
+        if (slot === 0 || slot === 1) {
+          if (card.style.transform) { card.style.transform = ''; if (card.dataset.pose === 'gone') setPose(card, 'back', true); }
+          setPose(card, String(slot));
+        } else if (card.dataset.pose === 'gone') { card.style.transform = ''; setPose(card, 'back', true); }
+        else setPose(card, 'back');
+        card.setAttribute('aria-hidden', slot === 0 ? 'false' : 'true');
+      });
+    }
+    function step(dir) {
+      if (dir > 0) {
+        var leaving = cards[index];
+        index = (index + 1) % n;
+        leaving.dataset.pose = 'gone';
+      } else {
+        index = (index - 1 + n) % n;
+        cards[index].style.transform = '';
+        setPose(cards[index], 'gone', true);
+      }
+      layout();
+    }
+    cards.forEach(function (card, i) { card.dataset.pose = i === 0 ? '0' : i === 1 ? '1' : 'back'; });
+    layout();
+
+    var timer = null, visible = false;
+    function tick() { if (!start) step(1); }
+    function update() {
+      var on = visible && !document.hidden;
+      if (on && !timer) timer = setInterval(tick, 2600);
+      if (!on && timer) { clearInterval(timer); timer = null; }
+    }
+    function hold() { if (timer) { clearInterval(timer); timer = null; } update(); }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; update(); }, { threshold: 0.3 }).observe(deck);
+    } else { visible = true; update(); }
+    document.addEventListener('visibilitychange', update);
+
+    var start = null, moved = false;
+    deck.addEventListener('pointerdown', function (event) {
+      if (event.button !== 0) return;
+      start = { x: event.clientX, y: event.clientY, id: event.pointerId };
+      moved = false;
+    });
+    deck.addEventListener('pointermove', function (event) {
+      if (!start || event.pointerId !== start.id) return;
+      var dx = event.clientX - start.x, dy = event.clientY - start.y;
+      if (!moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+      if (!moved) { moved = true; deck.classList.add('is-dragging'); try { deck.setPointerCapture(start.id); } catch (e) {} }
+      function pull(d) { return (d < 0 ? -1 : 1) * 64 * (1 - Math.exp(-Math.abs(d) / 160)); }
+      cards[index].style.transform = 'translate(' + pull(dx) + 'px,' + pull(dy) + 'px)';
+    });
+    function release(event) {
+      if (!start || event.pointerId !== start.id) return;
+      var dx = event.clientX - start.x, dy = event.clientY - start.y;
+      var wasMoved = moved;
+      start = null; moved = false;
+      deck.classList.remove('is-dragging');
+      var front = cards[index];
+      front.style.transform = '';
+      hold();
+      if (event.type === 'pointercancel') return;
+      if (!wasMoved) { step(1); return; }
+      var dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist <= 30) return;
+      front.style.transform = 'translate(' + dx / dist * 90 + 'px,' + dy / dist * 90 + 'px)';
+      step(1);
+    }
+    deck.addEventListener('pointerup', release);
+    deck.addEventListener('pointercancel', release);
+    deck.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); hold(); step(1); }
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); hold(); step(-1); }
+    });
+  })();
+  </script>
+  <script>
+  (function () {
+    var root = document.querySelector('[data-acc-root]');
+    if (!root) return;
+    var items = Array.prototype.slice.call(root.querySelectorAll('[data-acc]'));
+    var screens = Array.prototype.slice.call(root.querySelectorAll('[data-acc-screen]'));
+    var arrows = root.querySelector('.acc-arrows');
+    var prev = arrows.querySelector('[data-acc-step="-1"]');
+    var next = arrows.querySelector('[data-acc-step="1"]');
+    var counts = {};
+    screens.forEach(function (s) { counts[s.dataset.accScreen] = (counts[s.dataset.accScreen] || 0) + 1; });
+    var cur = 0, sub = 0, pickedAt = 0;
+    function load(i) {
+      screens.forEach(function (s) {
+        if (s.dataset.accScreen !== String(i)) return;
+        var img = s.querySelector('img[data-src]');
+        if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+      });
+    }
+    var stage = root.querySelector('.acc-stage');
+    var nav = root.querySelector('.acc-nav');
+    var progress = document.createElement('span');
+    progress.className = 'acc-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    function indexOf(i, j) {
+      for (var k = 0; k < screens.length; k++) if (screens[k].dataset.accScreen === String(i) && Number(screens[k].dataset.accSub) === j) return k;
+      return 0;
+    }
+    var at = 0;
+    function show() {
+      at = indexOf(cur, sub);
+      load(cur);
+      screens.forEach(function (s, k) {
+        var off = k - at;
+        s.classList.toggle('is-active', off === 0);
+        s.classList.toggle('is-near', Math.abs(off) === 1);
+        if (Math.abs(off) === 1) load(s.dataset.accScreen);
+        s.style.setProperty('--off', Math.max(-2, Math.min(2, off)));
+      });
+      items.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.acc === String(cur) ? 'true' : 'false'); });
+      var n = counts[cur] || 1;
+      if (progress.parentElement !== items[cur]) items[cur].insertBefore(progress, items[cur].firstChild);
+      progress.style.setProperty('--fill', n > 1 ? Math.round((sub + 1) / n * 100) + '%' : '0%');
+      if (n > 1) {
+        var branch = items[cur].parentElement;
+        if (arrows.parentElement !== branch) branch.appendChild(arrows);
+        arrows.hidden = false;
+        prev.disabled = sub === 0;
+        next.disabled = sub === n - 1;
+      } else {
+        arrows.hidden = true;
+      }
+    }
+    var phone = window.matchMedia('(max-width: 768px)');
+    function reveal() {
+      if (!phone.matches) return;
+      var c = items[cur].getBoundingClientRect(), r = nav.getBoundingClientRect();
+      if (c.left < r.left + 24 || c.right > r.right - 24)
+        nav.scrollTo({ left: nav.scrollLeft + c.left - r.left - (r.width - c.width) / 2, behavior: 'smooth' });
+    }
+    function go(k) {
+      k = Math.max(0, Math.min(screens.length - 1, k));
+      if (k === at) return;
+      var dir = k > at ? 1 : -1;
+      if (Math.abs(k - at) > 1) {
+        stage.classList.add('is-jumping');
+        for (var j = Math.max(0, k - 1); j <= Math.min(screens.length - 1, k + 1); j++)
+          if (Math.abs(j - at) > 1) screens[j].style.setProperty('--off', Math.max(-2, Math.min(2, j - k + dir)));
+        void stage.offsetWidth;
+        stage.classList.remove('is-jumping');
+      }
+      var to = screens[k], was = cur;
+      cur = Number(to.dataset.accScreen); sub = Number(to.dataset.accSub);
+      if (cur !== was) pickedAt = Date.now();
+      show();
+      if (cur !== was) reveal();
+    }
+    function pick(i) {
+      i = Number(i);
+      if (i === cur) return;
+      go(indexOf(i, 0));
+    }
+    function step(d) {
+      var n = counts[cur] || 1;
+      sub = Math.max(0, Math.min(n - 1, sub + d));
+      show();
+    }
+    var hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    items.forEach(function (b) {
+      b.addEventListener('mouseenter', function () { if (hover.matches && !phone.matches) pick(b.dataset.acc); });
+      b.addEventListener('focus', function () { pick(b.dataset.acc); });
+      b.addEventListener('click', function () {
+        if (phone.matches) { pick(b.dataset.acc); return; }
+        var n = counts[cur] || 1;
+        if (Number(b.dataset.acc) === cur && n > 1 && Date.now() - pickedAt > 400) { sub = (sub + 1) % n; show(); }
+        else pick(b.dataset.acc);
+      });
+    });
+    prev.addEventListener('click', function () { step(-1); });
+    next.addEventListener('click', function () { step(1); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) {
+        if (!es.some(function (e) { return e.isIntersecting; })) return;
+        io.disconnect();
+        items.forEach(function (b) { load(b.dataset.acc); });
+      }, { rootMargin: '400px 0px' });
+      io.observe(root);
+    }
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { step(-1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { step(1); e.preventDefault(); }
+    });
+    var startX = null, startY = 0, startT = 0, dx = 0, dragging = false, draggedAt = 0;
+    stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    stage.addEventListener('pointerdown', function (e) {
+      if (!phone.matches || e.button) return;
+      startX = e.clientX; startY = e.clientY; startT = Date.now(); dx = 0; dragging = false;
+    });
+    stage.addEventListener('pointermove', function (e) {
+      if (startX === null) return;
+      dx = e.clientX - startX;
+      if (!dragging) {
+        if (Math.abs(dx) < 8) return;
+        if (Math.abs(e.clientY - startY) > Math.abs(dx)) { startX = null; return; }
+        dragging = true;
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+        stage.classList.add('is-dragging');
+      }
+      var d = dx;
+      if ((at === 0 && d > 0) || (at === screens.length - 1 && d < 0)) d /= 3;
+      stage.style.setProperty('--drag', Math.round(d) + 'px');
+    });
+    function release() {
+      if (startX === null) return;
+      startX = null;
+      if (!dragging) return;
+      dragging = false; draggedAt = Date.now();
+      stage.classList.remove('is-dragging');
+      stage.style.removeProperty('--drag');
+      var speed = dx / Math.max(1, draggedAt - startT);
+      if (dx < -48 || speed < -0.4) go(at + 1);
+      else if (dx > 48 || speed > 0.4) go(at - 1);
+    }
+    stage.addEventListener('pointerup', release);
+    stage.addEventListener('pointercancel', release);
+    var wheelSum = 0, wheelLocked = false, wheelQuiet = 0, wheelDir = 0, wheelLow = Infinity, wheelAt = 0;
+    stage.addEventListener('wheel', function (e) {
+      var wx = e.deltaX, size = Math.abs(wx);
+      if (!phone.matches || size <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      clearTimeout(wheelQuiet);
+      wheelQuiet = setTimeout(function () { wheelLocked = false; wheelSum = 0; }, 120);
+      if (wheelLocked) {
+        var cooled = performance.now() - wheelAt > 420;
+        var turned = Math.sign(wx) !== wheelDir && size > 4;
+        var rising = size > 18 && size > wheelLow * 3 + 6;
+        wheelLow = Math.min(wheelLow, size);
+        if (!cooled || (!turned && !rising)) return;
+        wheelLocked = false;
+        wheelSum = 0;
+      }
+      wheelSum += wx;
+      if (Math.abs(wheelSum) < 24) return;
+      go(at + (wheelSum > 0 ? 1 : -1));
+      wheelLocked = true;
+      wheelDir = Math.sign(wheelSum);
+      wheelLow = size;
+      wheelAt = performance.now();
+      wheelSum = 0;
+    }, { passive: false });
+    stage.addEventListener('click', function (e) {
+      if (Date.now() - draggedAt < 300) return;
+      var near = e.target.closest('.ph.is-near');
+      if (near) { go(screens.indexOf(near)); return; }
+      if (phone.matches) { go(at + 1 < screens.length ? at + 1 : 0); return; }
+      var n = counts[cur] || 1;
+      if (n > 1) { sub = (sub + 1) % n; show(); }
+    });
+    show();
+  })();
+  (function () {
+    var stage = document.querySelector('.toast-stage');
+    if (!stage) return;
+    var scaleBox = stage.querySelector('.toast-scale');
+    var toast = stage.querySelector('.toast');
+    var items = Array.prototype.slice.call(toast.querySelectorAll('.toast-item'));
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var WIDEST = 361;
+    function spring(stiffness, damping, ms) {
+      var w0 = Math.sqrt(stiffness), z = damping / (2 * w0), wd = w0 * Math.sqrt(1 - z * z), out = [];
+      for (var i = 0; i <= 48; i++) {
+        var t = i / 48 * ms / 1000;
+        var x = 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + z * w0 / wd * Math.sin(wd * t));
+        out.push(i === 48 ? 1 : Math.round(x * 1000) / 1000);
+      }
+      return 'linear(' + out.join(', ') + ')';
+    }
+    try { if (CSS.supports('transition-timing-function', 'linear(0, 1)')) toast.style.setProperty('--toast-spring', spring(230, 21, 700)); } catch (e) {}
+    var sizes = [];
+    function measure() {
+      sizes = items.map(function (item) {
+        return { w: item.offsetWidth + 2, h: item.offsetHeight + 2, card: item.classList.contains('is-card') };
+      });
+    }
+    function fit() {
+      var room = stage.clientWidth;
+      scaleBox.style.transform = room < WIDEST ? 'scale(' + room / WIDEST + ')' : '';
+    }
+    var current = -1, timer = null, visible = false;
+    function shape(i) {
+      var s = sizes[i];
+      toast.style.width = s.w + 'px';
+      toast.style.height = s.h + 'px';
+      morphRadius(s.card);
+    }
+    var raf = 0, fromCard = null;
+    function morphRadius(toCard) {
+      cancelAnimationFrame(raf);
+      var from = fromCard, start = performance.now();
+      fromCard = toCard;
+      (function frame(now) {
+        var h = parseFloat(getComputedStyle(toast).height), cap = h / 2;
+        var p = from === null || from === toCard ? 1 : Math.min(1, (now - start) / 450);
+        var e = 1 - Math.pow(1 - p, 3);
+        var a = from ? 24 : cap, b = toCard ? 24 : cap;
+        var r = Math.min(cap, a + (b - a) * e);
+        toast.style.borderRadius = !toCard && r >= cap - .01 ? '9999px' : r + 'px';
+        if (now - start < 800) raf = requestAnimationFrame(frame);
+      })(start);
+    }
+    function show(i, instant) {
+      if (current >= 0) items[current].classList.remove('is-in');
+      current = i;
+      var item = items[i];
+      void item.offsetWidth;
+      if (instant) toast.classList.add('no-anim');
+      item.classList.add('is-in');
+      shape(i);
+      if (instant) { void toast.offsetWidth; toast.classList.remove('no-anim'); }
+    }
+    function active() { return visible && !document.hidden; }
+    function schedule() {
+      clearTimeout(timer);
+      timer = setTimeout(function () { show((current + 1) % items.length); schedule(); }, +items[current].dataset.hold || 2400);
+    }
+    var wasActive = false;
+    function update() {
+      var on = active();
+      stage.classList.toggle('is-paused', !on);
+      if (on && !wasActive) {
+        if (current !== 0) show(0, current < 0);
+        else { items[0].classList.remove('is-in'); void items[0].offsetWidth; items[0].classList.add('is-in'); }
+        schedule();
+      }
+      if (!on && wasActive) { clearTimeout(timer); timer = null; }
+      wasActive = on;
+    }
+    toast.addEventListener('click', function () {
+      if (!active()) return;
+      show((current + 1) % items.length);
+      schedule();
+    });
+    measure();
+    fit();
+    show(0, true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); shape(current); });
+    if ('ResizeObserver' in window) new ResizeObserver(fit).observe(stage);
+    document.addEventListener('visibilitychange', update);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; update(); }, { threshold: 0.3 }).observe(stage);
+    } else { visible = true; update(); }
+  })();
+  </script>
+  <script src="js/lazy-video.js?v=27"></script>
+  <script src="js/views.js?v=2"></script>
+</body>
+</html>
