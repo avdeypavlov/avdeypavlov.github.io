@@ -35,7 +35,7 @@
 
   var lazyVideos = [];
   var iphone = window.matchMedia('(hover: none)').matches && CSS.supports('font', '-apple-system-body');
-  var SHIMMER_DELAY = 700;
+  var SHIMMER_DELAY = 400;
   var SHIMMER_LIMIT = 30000;
   var held = false;
   function videoShown(video) {
@@ -44,8 +44,9 @@
     var view = video.closest('.view');
     return video.inView && (!view || view.classList.contains('is-active'));
   }
-  function addStill(video) {
-    if (video.still || !video.getAttribute('poster')) return;
+  function addStill(video, src) {
+    src = src || video.getAttribute('poster');
+    if (video.still || !src) return;
     var still = document.createElement('img'), style = getComputedStyle(video);
     still.className = 'video-still';
     still.alt = '';
@@ -53,21 +54,22 @@
     still.style.objectFit = style.objectFit;
     still.style.objectPosition = style.objectPosition;
     still.draggable = false;
-    still.addEventListener('load', function () {
-      if (video.framed && !under(video)) return;
-      if (video.framed) still.classList.add('is-under');
+    if (under(video)) {
+      still.classList.add('is-under');
+      video.after(still);
+      video.removeAttribute('poster');
+    } else still.addEventListener('load', function () {
+      if (video.framed) return;
       video.after(still);
       video.removeAttribute('poster');
     }, { once: true });
-    still.src = video.getAttribute('poster');
+    still.src = src;
     video.still = still;
   }
   function under(video) { return iphone && !video.classList.contains('cover-video'); }
   function showStill(video) {
     video.framed = false;
-    if (!video.still) return;
-    video.still.hidden = false;
-    video.still.classList.remove('is-under');
+    if (video.still) video.still.hidden = false;
   }
   function hideStill(video) {
     if (video.framed || video.seeking) return;
@@ -81,9 +83,7 @@
     video.startAt = 0;
     video.framed = true;
     requestAnimationFrame(function () { requestAnimationFrame(function () {
-      if (!video.framed || !video.still) return;
-      if (under(video)) video.still.classList.add('is-under');
-      else video.still.hidden = true;
+      if (video.framed && video.still && !under(video)) video.still.hidden = true;
     }); });
   }
   function awaitFirstFrame(video) {
@@ -93,11 +93,13 @@
   function setLoading(video, on) {
     if (on && video.loadingShown) return;
     video.loadingShown = on;
+    video.loadingAt = performance.now();
+    video.stoodAt = video.currentTime;
     clearTimeout(video.shimmerTimer);
     clearTimeout(video.shimmerEnd);
     if (!on) { video.parentElement.classList.remove('is-loading'); return; }
     video.shimmerTimer = setTimeout(function () {
-      if (videoShown(video) && (video.readyState < 3 || video.gated || video.turnTimer > 0)) video.parentElement.classList.add('is-loading');
+      if (videoShown(video)) video.parentElement.classList.add('is-loading');
     }, SHIMMER_DELAY);
     video.shimmerEnd = setTimeout(function () { video.parentElement.classList.remove('is-loading'); }, SHIMMER_LIMIT);
   }
@@ -163,8 +165,34 @@
     if (!warming && !lazyVideos.some(function (video) { return videoShown(video) && (video.gated || filling(video)); })) { clearInterval(ticker); ticker = 0; }
   }
   function startVideo(video) {
+    video.triedAt = performance.now();
     var attempt = video.play();
-    if (attempt) attempt.catch(function () { if (video.paused) setLoading(video, false); });
+    if (attempt) attempt.catch(function (error) {
+      if (!video.paused || error.name !== 'NotAllowedError') return;
+      video.refused = true;
+      setLoading(video, false);
+    });
+  }
+  function moves(video) {
+    if (video.paused || video.seeking || video.currentTime === video.stoodAt) return;
+    video.refused = false;
+    video.silent = 0;
+    setLoading(video, false);
+  }
+  var SILENCE = 5000, ASK_AGAIN = 400, ASK_REFUSED = 3000;
+  function insist(video) {
+    if (!videoShown(video) || video.stopped || video.error || video.turnTimer > 0) return;
+    var now = performance.now();
+    if (video.paused && !video.gated && now - (video.triedAt || 0) > (video.refused ? ASK_REFUSED : ASK_AGAIN)) {
+      if (video.refused || video.loadingShown) startVideo(video);
+      else syncVideo(video);
+    }
+    if (!video.loadingShown || video.readyState > 2) return;
+    if (now - Math.max(video.loadingAt, video.heardAt || 0) < SILENCE * Math.pow(2, video.silent || 0)) return;
+    video.silent = Math.min((video.silent || 0) + 1, 3);
+    video.heardAt = now;
+    if (video.currentSrc || video.file) reopen(video);
+    else video.load();
   }
   function checkStart(video) {
     if (!video.eager) return;
@@ -184,6 +212,7 @@
   function unfreeze() {
     if (document.hidden) return;
     lazyVideos.forEach(function (video) {
+      insist(video);
       var time = video.currentTime;
       video.seekingFor = videoShown(video) && !video.paused && video.seeking && video.readyState > 2 ? (video.seekingFor || 0) + 1 : 0;
       if (video.seekingFor === 4) {
@@ -201,6 +230,7 @@
       else if (video.stuckFor === 4) {
         video.startAt = time;
         showStill(video);
+        video.stuckFor = -6;
         video.src = video.currentSrc;
         syncVideo(video);
       }
@@ -209,7 +239,7 @@
   setInterval(unfreeze, 300);
   function syncVideo(video) {
     if (videoShown(video)) {
-      if (!video.paused || video.gated) return;
+      if (!video.paused || video.gated || video.stopped) return;
       setLoading(video, true);
       if (waitTurn(video)) return;
       gate(video);
@@ -236,9 +266,9 @@
     var src = video.dataset.poster;
     document.querySelectorAll('video[data-poster]').forEach(function (item) {
       if (item.dataset.poster !== src) return;
-      item.poster = src;
       item.removeAttribute('data-poster');
-      addStill(item);
+      if (!under(item)) item.poster = src;
+      addStill(item, src);
     });
   }
   var nearBlock = 'IntersectionObserver' in window && new IntersectionObserver(function (entries) {
@@ -287,7 +317,7 @@
   function drop(video) {
     showStill(video);
     video.preload = 'none';
-    if (iphone) closeFile(video);
+    if (iphone && !video.eager) closeFile(video);
     else video.src = video.currentSrc;
     video.rate = 0;
     video.loadLog = [];
@@ -319,7 +349,7 @@
     var open = lazyVideos.filter(function (video) { return !video.file && (video.preload === 'auto' || video.readyState); }).length;
     lazyVideos.forEach(function (video) {
       if (video.file) return;
-      if (!closable(video)) { video.leftAt = 0; watchPicture(video); return; }
+      if (!closable(video)) { video.leftAt = 0; return; }
       video.leftAt = video.leftAt || now;
       if (now - video.leftAt < (open > CROWD ? 300 : REST_AFTER) || (video.preload !== 'auto' && !video.readyState)) return;
       if (!video.framed && nearby.indexOf(video) >= 0) return;
@@ -332,27 +362,14 @@
     var above = video.getBoundingClientRect().bottom < 0;
     return distance(video) * (above === upwards ? 1 : 3);
   }
-  function watchPicture(video) {
-    if (video.eager || video.paused || !video.framed || video.seeking || video.mirrored || !video.requestVideoFrameCallback) { video.askedAt = null; return; }
-    if (video.askedAt != null) {
-      if (video.currentTime - video.askedAt > 1 && (video.reopened || 0) < RETRIES) {
-        video.reopened = (video.reopened || 0) + 1;
-        reopen(video);
-      }
-      return;
-    }
-    video.askedAt = video.currentTime;
-    video.requestVideoFrameCallback(function () { video.askedAt = null; });
-  }
   function reopen(video) {
-    video.askedAt = null;
     video.startAt = 0;
     drop(video);
     syncVideo(video);
   }
   function retry(video) {
     showStill(video);
-    if ((video.reopened || 0) >= RETRIES) return;
+    if ((video.reopened || 0) >= RETRIES) { setLoading(video, false); return; }
     video.reopened = (video.reopened || 0) + 1;
     setTimeout(function () { if (video.error) reopen(video); }, 1000);
   }
@@ -424,7 +441,9 @@
       warm();
     }, true);
     addStill(video);
-    video.addEventListener('playing', function () { setLoading(video, false); awaitFirstFrame(video); checkStart(video); });
+    video.addEventListener('playing', function () { awaitFirstFrame(video); checkStart(video); });
+    video.addEventListener('timeupdate', function () { moves(video); });
+    video.addEventListener('progress', function () { video.heardAt = performance.now(); });
     video.addEventListener('timeupdate', function () { if (!video.paused && video.currentTime > 0.25) hideStill(video); });
     video.addEventListener('waiting', function () { refill(video); });
     video.addEventListener('loadedmetadata', function () { if (video.eager && video.gated) gate(video); });
@@ -435,6 +454,67 @@
   function chooseFile(video) {
     if (!video.networkState && !video.src) video.append.apply(video, video.querySelectorAll('source'));
   }
+  var rings = [];
+  var RING = '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle class="video-ring-track" cx="8" cy="8" r="7"/>' +
+    '<circle class="video-ring-value" cx="8" cy="8" r="7" pathLength="100"/>' +
+    '<path class="video-ring-pause" d="M6 6h1v4h-1zM9 6h1v4h-1z"/><path class="video-ring-play" d="M6 5v6l5-3z"/></svg>';
+  function addRing(video) {
+    var box = video.closest('.myplan-case :is(.frame, .box, .step)');
+    if (!box || video.classList.contains('cover-video')) return;
+    var ring = rings.filter(function (item) { return item.box === box; })[0];
+    if (!ring) {
+      ring = { box: box, videos: [], button: document.createElement('button') };
+      ring.button.type = 'button';
+      ring.button.className = 'video-ring';
+      ring.button.innerHTML = RING;
+      ring.value = ring.button.querySelector('.video-ring-value');
+      ring.button.addEventListener('click', function () { if (ring.video) toggle(ring.video); drawRing(ring); });
+      box.appendChild(ring.button);
+      rings.push(ring);
+    }
+    ring.videos.push(video);
+    var opener = video.closest('button');
+    if (opener) opener.addEventListener('click', function () { if (video.stopped) toggle(video); });
+  }
+  function toggle(video) {
+    if (!video.stopped && !video.refused) {
+      video.stopped = true;
+      video.gated = false;
+      clearTimeout(video.turnTimer);
+      video.turnTimer = 0;
+      setLoading(video, false);
+      video.pause();
+      return;
+    }
+    video.stopped = false;
+    video.turnTimer = -1;
+    if (video.refused) { openFile(video); startVideo(video); }
+    else syncVideo(video);
+  }
+  function setOnce(ring, name, value, apply) {
+    if (ring[name] === value) return;
+    ring[name] = value;
+    apply(value);
+  }
+  function drawRing(ring) {
+    var video = ring.videos.filter(videoShown)[0];
+    if (!video && !ring.videos.some(function (item) { return !item.closest('.view:not(.is-active), .slide[inert]'); })) ring.video = null;
+    else if (video) ring.video = video;
+    setOnce(ring, 'on', !!ring.video, function (on) { ring.button.classList.toggle('is-on', on); });
+    if (!video) return;
+    var idle = !!(video.stopped || video.refused);
+    var loading = !idle && !!video.loadingShown && performance.now() - video.loadingAt > SHIMMER_DELAY;
+    setOnce(ring, 'idle', idle, function (on) {
+      ring.button.classList.toggle('is-stopped', on);
+      ring.button.setAttribute('aria-label', I18N.t(on ? 'Play the video' : 'Pause the video'));
+    });
+    setOnce(ring, 'loading', loading, function (on) { ring.button.classList.toggle('is-loading', on); });
+    setOnce(ring, 'part', loading ? 25 : Math.min(100, Math.round(video.currentTime / (video.duration || Infinity) * 1000) / 10), function (part) {
+      ring.value.style.strokeDashoffset = 100 - part;
+    });
+  }
+  setInterval(function () { if (!document.hidden) rings.forEach(drawRing); }, 100);
+
   function add() {
     var fresh = Array.prototype.filter.call(document.querySelectorAll('video[data-lazy]'), function (video) { return lazyVideos.indexOf(video) < 0; });
     fresh.forEach(function (video) {
@@ -446,6 +526,7 @@
     });
     fresh.forEach(posterLater);
     fresh.forEach(watch);
+    fresh.forEach(addRing);
   }
   add();
 })();

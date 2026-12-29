@@ -115,6 +115,8 @@
     "All service notifications in one list": "Все уведомления сервиса в одном списке",
     "Previous screen": "Предыдущий экран",
     "Next screen": "Следующий экран",
+    "Pause the video": "Поставить видео на паузу",
+    "Play the video": "Включить видео",
     "Swapping to a new eSIM": "Замена на новую eSIM",
     "Sometimes an employee needs a new eSIM: they're moving from a physical SIM or have lost their phone. The swap is started from the service screen, in its settings. The manager orders an eSIM, the employee installs it on their phone, and the manager confirms the installation in their app.": "Иногда сотруднику нужна новая eSIM: он переходит с физической SIM или потерял телефон. Замену запускают с экрана сервиса, в его настройках. Менеджер заказывает eSIM, сотрудник ставит на телефон, а установку подтверждает менеджер у себя в приложении.",
     "How it worked on the web": "Как было в вебе",

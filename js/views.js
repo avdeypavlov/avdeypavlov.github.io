@@ -51,11 +51,15 @@
     });
   }
   function build(name, url, page) {
-    var cover = coverIn(page), view = { name: name, url: url.split("#")[0], title: page.title, box: cover.parentElement, look: look(cover), lang: "en" };
+    var cover = coverIn(page), view = { name: name, url: url.split("#")[0], title: page.title, look: look(cover), lang: "en" };
+    cover.parentElement.setAttribute("data-cover-box", "");
     cover.remove();
     view.scripts = Array.prototype.slice.call(page.querySelectorAll("body script"));
     view.scripts.forEach(function (script) { script.remove(); });
-    view.nodes = Array.prototype.slice.call(page.body.childNodes).map(function (node) { return document.adoptNode(node); });
+    var body = document.importNode(page.body, true);
+    view.box = body.querySelector("[data-cover-box]");
+    view.box.removeAttribute("data-cover-box");
+    view.nodes = Array.prototype.slice.call(body.childNodes);
     views[name] = view;
     return view;
   }

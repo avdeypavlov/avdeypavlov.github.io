@@ -1874,8 +1874,16 @@ a.work-item[href]:focus-visible .work-caption-arrow {
   transition: opacity 450ms ease, transform 650ms cubic-bezier(.22, 1, .36, 1), filter 450ms ease,
               clip-path 0s linear var(--clip-delay, 0s);
 }
+.myplan-case .status-banner { border-radius: 24px; background: var(--tint); }
+.myplan-case .status-banner.is-ready { --tint: #fff1cc; }
+.myplan-case .status-banner.is-progress { --tint: #d3eafd; }
+.myplan-case .status-banner.is-cancelled { --tint: #e2e6e9; }
+html.dark .myplan-case .status-banner.is-ready { --tint: #fbf8ee; }
+html.dark .myplan-case .status-banner.is-progress { --tint: #e9f5fe; }
+html.dark .myplan-case .status-banner.is-cancelled { --tint: #f2f4f5; }
 .myplan-case .status-banner[data-pose="0"] { z-index: 4; transform: none; }
 .myplan-case .status-banner[data-pose="1"] { z-index: 3; transform: translateY(-9px) scale(.9); opacity: .7; filter: grayscale(1); clip-path: inset(0 0 calc(100% - 40px) 0); --clip-delay: 650ms; }
+html:not(.dark) .myplan-case .status-banner.is-ready[data-pose="1"] { filter: grayscale(1) brightness(.94); }
 .myplan-case .status-banner[data-pose="back"] { z-index: 1; transform: translateY(-18px) scale(.82); opacity: 0; filter: grayscale(1); clip-path: inset(0 0 calc(100% - 40px) 0); --clip-delay: 650ms; }
 .myplan-case .status-banner[data-pose="gone"] { z-index: 5; transform: translateY(-24px); opacity: 0; filter: blur(4px); }
 .myplan-case .status-deck.is-dragging .status-banner[data-pose="1"] { clip-path: none; --clip-delay: 0s; }
@@ -2483,6 +2491,40 @@ html.dark .myplan-case .live-frame {
 :has(> .video-still.is-under) { isolation: isolate; }
 .cover-video ~ .video-still { background: var(--media-surface); }
 
+.myplan-case .video-ring {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary-30);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 240ms ease-out, visibility 240ms, color 160ms ease-out;
+}
+.myplan-case .video-ring.is-on { opacity: 1; visibility: visible; }
+.video-ring svg { width: 16px; height: 16px; overflow: visible; }
+.video-ring circle { stroke: currentColor; stroke-width: 1; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.video-ring-track { opacity: 0.4; }
+.video-ring-value { stroke-dasharray: 100; stroke-dashoffset: 100; }
+.video-ring path { fill: currentColor; opacity: 0; transition: opacity 160ms ease-out; }
+.video-ring.is-stopped .video-ring-play { opacity: 1; }
+.video-ring.is-loading svg { animation: video-ring-turn 1.2s linear infinite; }
+.myplan-case .video-ring:focus-visible { color: var(--color-primary-60); outline: 2px solid var(--color-accent); outline-offset: -8px; border-radius: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .myplan-case .video-ring:hover { color: var(--color-primary-60); }
+  .video-ring:hover:not(.is-stopped, .is-loading) .video-ring-pause { opacity: 1; }
+}
+@keyframes video-ring-turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .video-ring.is-loading svg { animation: none; } }
+
 .myplan-case :is(.phone-screen, .browser-screen, .chart-screen):has(> video[data-lazy])::after,
 .work-media-box:has(> video[data-lazy])::after,
 .game-phone-screen::after {
@@ -2491,7 +2533,7 @@ html.dark .myplan-case .live-frame {
   inset: 0;
   z-index: 1;
   --media-shimmer: media-shimmer 2.8s cubic-bezier(.45, 0, .55, 1) infinite;
-  background: linear-gradient(105deg, transparent 43%, hsl(0 0% 100% / 0.28) 50%, transparent 57%) no-repeat;
+  background: linear-gradient(105deg, transparent 38%, hsl(0 0% 50% / 0.1) 45%, hsl(0 0% 100% / 0.28) 50%, hsl(0 0% 50% / 0.1) 55%, transparent 62%) no-repeat;
   background-size: 300% 100%;
   background-position: 150% 0;
   opacity: 0;
