@@ -32,7 +32,7 @@
     .snowcap { position: absolute; z-index: 2; margin: -72px 0 0 -24px; pointer-events: none; opacity: 0;
       transform: scaleY(0); transform-origin: 0 72px; transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease; }
     .frost { position: absolute; z-index: 1; pointer-events: none; clip-path: circle(0 at var(--from) 100%); transition: clip-path 1800ms cubic-bezier(0.22, 1, 0.36, 1) 500ms; }
-    html.snowing .frost { clip-path: circle(72px at var(--from) 100%); }
+    html.snowing .frost { clip-path: circle(156px at var(--from) 100%); }
     html:not(.winter) .frost { transition: clip-path 500ms ease; }
     html.snowing .winter-sky, html.snowing .snowcap { opacity: 1; }
     html.snowing .snowcap { transform: none; }
@@ -83,7 +83,6 @@
     var dark = root.classList.contains("dark");
     COL = dark ? { dark: dark, top: "#eef0f1", low: "#c6cdd6", edge: "rgba(255,255,255,.35)", flake: "rgb(226,234,243)" }
       : { dark: dark, top: "#ffffff", low: "#dfe3e8", edge: "rgba(92,102,116,.4)", flake: "#ffffff", rim: "rgba(84,94,108,.62)" };
-    COL.frost = dark ? "#7d9cba" : "#e4f0fb";
     drawFrost();
     drifts.forEach(function (d) { d.dirty = true; });
   }
@@ -135,62 +134,96 @@
     d.moving = most > 0.6;
   }
 
-  function rime(c, R, h, down, up) {
+  var REST = { reach: 1.6, deep: 1.3, thick: 1.1, dark: 0.25 }, HOVER = { reach: 2.1, deep: 2, thick: 1.7, dark: 0.35 };
+  function rime(c, R, h, down, up, seed, f) {
+    function roll(a, b) { seed = seed * 16807 % 2147483647; return a + seed / 2147483647 * (b - a); }
     function edge(s) {
       var q = Math.PI * 0.75 - s / R;
+      if (q > Math.PI * 1.5) return { x: R + (q - Math.PI * 1.5) * R, y: 0, n: Math.PI / 2 };
       if (q < Math.PI / 2) return { x: R + (Math.PI / 2 - q) * R, y: h, n: -Math.PI / 2 };
       return { x: R + Math.cos(q) * R, y: R + Math.sin(q) * R, n: q + Math.PI };
     }
-    function force(s) { return Math.pow(Math.max(0, 1 - (s > 0 ? s / down : -s / up)), 1.2); }
+    var D = down * f.reach, U = up * f.reach, farD = down * HOVER.reach, farU = up * HOVER.reach, most = 3;
+    function force(s) { return Math.pow(Math.max(0, 1 - (s > 0 ? s / D : -s / U)), 1.2); }
+    function out() { return lim((f.thick / most * 1.12 - roll(0, 1)) / 0.12, 0, 1); }
     function needle(x, y, a, len, bend, alpha, width) {
-      c.globalAlpha = alpha; c.lineWidth = width;
+      c.globalAlpha = Math.min(1, alpha * (0.5 + f.thick / 2)); c.lineWidth = width;
       c.beginPath(); c.moveTo(x, y);
       c.quadraticCurveTo(x + Math.cos(a) * len * 0.5, y + Math.sin(a) * len * 0.5, x + Math.cos(a + bend) * len, y + Math.sin(a + bend) * len);
       c.stroke();
     }
-    var seed = rnd(0, 6), s, p, f, i;
-    for (s = -up; s < down; s += 0.45) {
-      p = edge(s); f = force(s) * (0.55 + 0.45 * Math.sin(s * 0.55 + seed) * Math.sin(s * 0.23 + seed * 2));
-      var lean = (s > 0 ? 1 : -1) * rnd(0.5, 1.15);
-      needle(p.x, p.y, p.n + lean, 2 + 13 * f * rnd(0.4, 1), rnd(-0.15, 0.15), 0.12 + 0.7 * f * rnd(0.5, 1), rnd(0.35, 0.6));
+    var wave = roll(0, 6), s, p, q, i, seen;
+    for (s = -farU; s < farD; s += 0.45 / most) {
+      var lean = (s > 0 ? 1 : -1) * roll(0.5, 1.15), long = roll(0.4, 1), bend = roll(-0.15, 0.15), ink = roll(0.5, 1), width = roll(0.35, 0.6);
+      seen = out();
+      if (s > D || s < -U || !seen) continue;
+      p = edge(s); q = force(s) * (0.55 + 0.45 * Math.sin(s * 0.55 + wave) * Math.sin(s * 0.23 + wave * 2));
+      needle(p.x, p.y, p.n + lean, (2 + 13 * q * long) * f.deep * (0.4 + 0.6 * seen), bend, (0.12 + 0.7 * q * ink) * seen, width);
     }
-    [[2, 1, 17], [-3, -1, 14], [down * 0.3, 1, 13]].forEach(function (q) {
-      p = edge(q[0]);
-      var a = p.n + q[1] * rnd(0.75, 0.95), n = q[2];
-      needle(p.x, p.y, a, n, 0, 0.6, 0.6);
+    [[2, 1, 20], [-3, -1, 17], [down * 0.3, 1, 16]].forEach(function (one) {
+      p = edge(one[0]);
+      var a = p.n + one[1] * roll(0.75, 0.95), n = one[2], z = f.deep / 1.2;
+      needle(p.x, p.y, a, n * z, 0, 0.6, 0.6);
       for (i = 2; i < n; i += 1.1) [-1, 1].forEach(function (side) {
-        needle(p.x + Math.cos(a) * i, p.y + Math.sin(a) * i, a + side * 0.75, (n - i) * 0.42 * rnd(0.7, 1), -side * 0.15, 0.55 * (1 - i / n) + 0.1, 0.4);
+        needle(p.x + Math.cos(a) * i * z, p.y + Math.sin(a) * i * z, a + side * 0.75, (n - i) * z * 0.42 * roll(0.7, 1), -side * 0.15, 0.55 * (1 - i / n) + 0.1, 0.4);
       });
     });
-    for (i = 0; i < 420; i++) {
-      s = rnd(-up, down); f = force(s);
-      if (Math.random() > f + 0.08) continue;
+    for (i = 420 * most * HOVER.reach; i > 0; i--) {
+      var rare = roll(0, 1), far = roll(0, 1), pale = roll(0.2, 0.85), dot = roll(0.2, 0.55);
+      s = roll(-farU, farD); seen = out(); q = force(s);
+      if (s > D || s < -U || !seen || rare > q + 0.08) continue;
       p = edge(s);
-      var deep = (2 + 12 * f) * Math.pow(Math.random(), 2.2);
-      c.globalAlpha = rnd(0.2, 0.85) * (1 - deep / 18);
-      c.beginPath(); c.arc(p.x + Math.cos(p.n) * deep, p.y + Math.sin(p.n) * deep, rnd(0.2, 0.55), 0, 7); c.fill();
+      var deep = f.deep * (2 + 12 * q) * Math.pow(far, 2.2);
+      c.globalAlpha = lim(pale * (1 - deep / (18 * f.deep)) * seen, 0, 1);
+      c.beginPath(); c.arc(p.x + Math.cos(p.n) * deep, p.y + Math.sin(p.n) * deep, dot, 0, 7); c.fill();
     }
   }
   function drawFrost() {
     if (!scene || !scene.button) return;
-    var box = scene.button, k = ratio(), w = 72, h = box.offsetHeight;
+    var set = scene, box = set.button, k = ratio(), w = 144, h = box.offsetHeight, f = {};
     if (!h) return;
+    if (!set.frost.length) {
+      box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") freeze(set, 1); });
+      box.addEventListener("pointerleave", function () { freeze(set, 0); });
+      box.addEventListener("focus", function () { if (box.matches(":focus-visible")) freeze(set, 1); });
+      box.addEventListener("blur", function () { freeze(set, 0); });
+    }
+    for (var key in REST) f[key] = REST[key] + (HOVER[key] - REST[key]) * set.grown;
+    var ink = COL.dark ? "rgb(" + [125 - 73 * f.dark, 156 - 58 * f.dark, 186 - 43 * f.dark].map(Math.round) + ")" : "#e4f0fb";
     [0, 1].forEach(function (right) {
-      var cv = scene.frost[right];
+      var cv = set.frost[right];
       if (!cv) {
-        cv = scene.frost[right] = document.createElement("canvas");
+        cv = set.frost[right] = document.createElement("canvas");
         cv.className = "frost"; cv.setAttribute("aria-hidden", "true");
         cv.style.setProperty("--from", right ? "100%" : "0%");
-        box.parentElement.closest(".contact-beam").appendChild(cv);
+        cv.style.cssText += ";bottom:0;" + (right ? "right" : "left") + ":0";
+        box.closest(".contact-beam").appendChild(cv);
       }
-      cv.style.cssText += ";width:" + w + "px;height:" + h + "px;bottom:0;" + (right ? "right" : "left") + ":0";
-      cv.width = w * k; cv.height = h * k;
+      if (cv.width !== Math.round(w * k) || cv.height !== Math.round(h * k)) {
+        cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+        cv.style.width = w + "px"; cv.style.height = h + "px";
+      }
       var c = cv.getContext("2d"), R = h / 2;
       c.setTransform(right ? -k : k, 0, 0, k, right ? w * k : 0, 0);
+      c.clearRect(0, 0, w, h); c.save();
       c.beginPath(); c.arc(R, R, R - 1, Math.PI / 2, Math.PI * 1.5); c.lineTo(w, 1); c.lineTo(w, h - 1); c.closePath(); c.clip();
-      c.strokeStyle = c.fillStyle = COL.frost; c.lineCap = "round";
-      if (right) rime(c, R, h, 46, 40); else rime(c, R, h, 54, 30);
+      c.strokeStyle = c.fillStyle = ink; c.lineCap = "round";
+      if (right) rime(c, R, h, 46, 36, 77, f); else rime(c, R, h, 54, 30, 4242, f);
+      c.restore();
     });
+  }
+  function freeze(set, to) {
+    if (set.to === to || !snowing) return;
+    var from = set.grown, begin = performance.now(), time = to ? 800 : 1100;
+    set.to = to;
+    cancelAnimationFrame(set.growing);
+    (function step(now) {
+      var q = calm.matches ? 1 : lim((now - begin) / time, 0, 1);
+      set.grown = from + (to - from) * (1 - Math.pow(1 - q, 2.5));
+      if (!snowing || set !== scene) return;
+      drawFrost();
+      if (q < 1) set.growing = requestAnimationFrame(step);
+    })(begin);
   }
 
   var balls = [], men = [], air = [], crumbs = [], held = null, seen = null, hand = null, press = null;
@@ -714,6 +747,7 @@
       if (window.ResizeObserver) { var watch = new ResizeObserver(measure); drifts.forEach(function (d) { watch.observe(d.box); }); watch.observe(key); }
     }
     drifts = scene.drifts; balls = scene.balls; men = scene.men;
+    scene.grown = scene.to = 0;
     document.body.appendChild(sky);
   }
   function start() {

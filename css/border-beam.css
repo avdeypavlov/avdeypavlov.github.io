@@ -21,8 +21,8 @@ html.dark .contact-beam {
   --beam-flare: conic-gradient(transparent 0%, transparent 58%, rgba(0, 0, 0, 0.02) 62%, rgba(0, 0, 0, 0.08) 65%, rgba(0, 0, 0, 0.2) 67%, rgba(0, 0, 0, 0.4) 69%, rgba(0, 0, 0, 0.6) 70%, rgba(0, 0, 0, 0.6) 70.5%, rgba(0, 0, 0, 0.4) 71.5%, rgba(0, 0, 0, 0.2) 73%, rgba(0, 0, 0, 0.08) 75%, rgba(0, 0, 0, 0.02) 78%, transparent 82%);
   --beam-edge: inset 0 0 9px 1px rgba(0, 0, 0, 0.14);
   --beam-saturate: 1.5;
-  --beam-stroke: 0.12;
-  --beam-inner: 0.26;
+  --beam-stroke: 0.22;
+  --beam-inner: 0.48;
   --beam-bloom: 0.34;
 }
 
