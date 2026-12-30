@@ -4,7 +4,7 @@
   var dialog = document.querySelector(".resume"), badge = document.querySelector(".name-cv");
   if (!dialog || !badge || !dialog.showModal || !window.fetch) return;
 
-  var PHONE = { side: 12, start: 56, under: 172 }, WIDE = { width: 660, edge: 26 };
+  var PHONE = { side: 12, start: 56, under: 172, top: 1 }, WIDE = { width: 660, edge: 26 };
   var SPEED = 440, LEAVE = 200, BOUNCE = 0.16;
   var FILES = { en: "Avdey Pavlov – Product Designer CV.pdf", ru: "Авдей Павлов – Product Designer CV.pdf" };
   var SIZES = { en: "51 KB", ru: "133 КБ" };
@@ -113,7 +113,7 @@
     var W = dialog.clientWidth, H = dialog.clientHeight, phone = root.classList.contains("resume-over");
     var first = lim(Math.round(H * PHONE.start / 100), Math.min(260, H - 24), H - 24);
     var low = parseFloat(getComputedStyle(dialog).getPropertyValue("--low")) || 0;
-    G = { W: W, H: H, phone: phone, half: phone ? H - low - first : 0, low: low, near: phone && !!dialog.style.getPropertyValue("--side"), paper: getComputedStyle(page).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number), foot: parseFloat(getComputedStyle(foot).paddingBottom), dim: +getComputedStyle(shade).getPropertyValue("--dim") };
+    G = { W: W, H: H, phone: phone, half: phone ? H - low - first : 0, low: low, top: IOS ? PHONE.top : 0, near: phone && !!dialog.style.getPropertyValue("--side"), paper: getComputedStyle(page).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number), foot: parseFloat(getComputedStyle(foot).paddingBottom), dim: +getComputedStyle(shade).getPropertyValue("--dim") };
     G.gone = H + (phone ? 120 : 24 - WIDE.edge);
     sheet.style.width = phone ? "" : Math.min(WIDE.width, W - 32) + "px";
     if (phone) sheet.style.opacity = "";
@@ -137,7 +137,7 @@
       [shade, { opacity: q * G.dim }]
     ];
     if (!G.phone) return all;
-    var full = side > 0 ? 1 - y / G.half : side < 0 ? 0 : lim(-far / G.half, 0, 1), up = side > 0 ? y : side < 0 ? G.half : Math.min(y, G.half), wide = 1 - PHONE.side * 2 / G.W * (1 - full), squeeze = " scale(" + wide + ",1)", whole = " scale(" + wide + ")";
+    var full = side > 0 ? 1 - y / G.half : side < 0 ? 0 : lim(-far / G.half, 0, 1), up = (side > 0 ? y : side < 0 ? G.half : Math.min(y, G.half)) + G.top * full, wide = 1 - PHONE.side * 2 / G.W * (1 - full), squeeze = " scale(" + wide + ",1)", whole = " scale(" + wide + ")";
     return all.concat([
       [shape, { transform: "translate3d(0," + up + "px,0)" + squeeze }],
       [body, { transform: "translate3d(0," + up + "px,0)" + whole }],
