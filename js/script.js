@@ -184,79 +184,36 @@
       }, { rootMargin: "40px" }).observe(contactBeam);
     }
 
-    var contactEmail = document.querySelector(".contact-email");
-    if (contactEmail) {
-      var contactLabels = contactEmail.querySelector(".contact-email-labels");
-      var contactMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var contactWidthAnimation;
-      var contactResetTimer = null;
+    [[".contact-email", ".contact-email-labels", 260], [".copy-email", ".copy-email-measure", 220]].forEach(function (set) {
+      var button = document.querySelector(set[0]);
+      if (!button) return;
+      var words = button.querySelector(set[1]);
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var stretch, back;
 
-      function setContactCopied(copied) {
-        if (contactEmail.classList.contains("is-copied") === copied) return;
+      function setCopied(copied) {
+        if (button.classList.contains("is-copied") === copied) return;
 
-        var from = contactLabels.getBoundingClientRect().width;
-        if (contactWidthAnimation) contactWidthAnimation.cancel();
-        contactEmail.classList.toggle("is-copied", copied);
+        var from = words.getBoundingClientRect().width;
+        if (stretch) stretch.cancel();
+        button.classList.toggle("is-copied", copied);
 
-        if (!contactMotion.matches) {
-          var to = contactLabels.getBoundingClientRect().width;
-          contactWidthAnimation = contactLabels.animate(
+        if (!calm.matches) {
+          var to = words.getBoundingClientRect().width;
+          stretch = words.animate(
             [{ width: from + "px" }, { width: to + "px" }],
-            { duration: 260, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
+            { duration: set[2], easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
           );
         }
       }
 
-      contactEmail.addEventListener("click", function () {
-        var email = contactEmail.dataset.email;
-        copyText(email).then(function () {
-          setContactCopied(true);
-          clearTimeout(contactResetTimer);
-          contactResetTimer = setTimeout(function () { setContactCopied(false); }, 2100);
+      button.addEventListener("click", function () {
+        copyText(button.dataset.email).then(function () {
+          setCopied(true);
+          clearTimeout(back);
+          back = setTimeout(function () { setCopied(false); }, 2100);
         }).catch(function () {});
       });
-    }
-
-    var copyEmailButton = document.querySelector(".copy-email");
-    if (copyEmailButton) {
-      var measure = copyEmailButton.querySelector(".copy-email-measure");
-      var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-      var widthAnimation;
-      var resetTimer;
-
-      function setFooterEmailCopied(copied) {
-        if (copyEmailButton.classList.contains("is-copied") === copied) return;
-
-        var from = measure.getBoundingClientRect().width;
-        if (widthAnimation) widthAnimation.cancel();
-        copyEmailButton.classList.toggle("is-copied", copied);
-
-        if (!reducedMotion.matches) {
-          var to = measure.getBoundingClientRect().width;
-          widthAnimation = measure.animate(
-            [{ width: from + "px" }, { width: to + "px" }],
-            { duration: 220, easing: "cubic-bezier(0.23, 1, 0.32, 1)" }
-          );
-        }
-      }
-
-      copyEmailButton.addEventListener("click", function () {
-        var email = copyEmailButton.dataset.email;
-        copyText(email).then(function () {
-          setFooterEmailCopied(true);
-          clearTimeout(resetTimer);
-          resetTimer = setTimeout(function () { setFooterEmailCopied(false); }, 2100);
-        }).catch(function () {});
-      });
-    }
-
-    document.querySelectorAll(".work-media:not([data-lazy])").forEach(function (video) {
-      var tryPlay = function () {
-        var p = video.play();
-        if (p && p.catch) p.catch(function () {});
-      };
-      if (video.readyState >= 2) tryPlay();
-      else video.addEventListener("canplay", tryPlay, { once: true });
     });
   }
   window.initPage = initPage;

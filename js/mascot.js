@@ -41,12 +41,24 @@
     var sag = 0, dip = 0;
     var flake = null, snow = 0, petted = 0;
     var bird = null, fly = null, garden = null, bubble = 0, bits = [], tub = null, wet = false;
-    var hat = null, skates = false, rink = null, trail = [], cushion = 0, hop = 0, pom = { x: -1.9, u: 0, turn: 1, windX: 0, windY: 0, wasX: 0, wasY: 0 }, leg = 0, tilt = 0;
+    var hat = null, skates = false, rink = null, trail = [], cushion = 0, hop = 0, pom = { x: -1.9, u: 0, turn: 1, windX: 0, windY: 0, wasX: 0, wasY: 0 }, leg = 0, tilt = 0, ran = 0;
     var man = null, ball = null, lid = null;
     var me, it;
     var play = null, now = inCase ? 4 : winter() ? 0 : 2, feeding = false, before = "";
 
     function at(x, y, d) { ox = x; oy = y; dir = d; }
+    function on(x, half) {
+      var deep = 0, unit = cell / scale;
+      if (!inCase && winter()) {
+        if (still.matches || !window.snowDepth) deep = 3;
+        else {
+          var under = [-1, 0, 1].map(function (i) { return Math.min(3, window.snowDepth(host, (x + i * half + W / 2) * unit)); });
+          deep = half > 1 ? (under[0] + under[1] + under[2]) / 3 : Math.min.apply(Math, under);
+        }
+      }
+      g.setTransform(1, 0, 0, 1, 0, -Math.floor(deep * scale));
+    }
+    function onHer(x) { if (wet && tub) on(tub.x, 20); else on(x, 8); }
     function box(x, y, w, h, colour) {
       var a = ox + x * dir, b = ox + (x + w) * dir, left = Math.round((W / 2 + Math.min(a, b)) * cell), right = Math.round((W / 2 + Math.max(a, b)) * cell);
       var top = Math.round((H + oy + y) * cell), bottom = Math.round((H + oy + y + h) * cell);
@@ -80,7 +92,7 @@
       if (sag < 2.5 || skates && !me.lie) (me.push ? [-15, -8, -2, 5] : [-13, -8, -2, 3]).forEach(function (leg, i) {
         if (free && !i) return stretch();
         if (tilt > 0.2 && i < 2) box(leg, -8, 3, 4, i % 2 ? SHADE : FUR);
-        foot(leg, i % 2 ? SHADE : FUR, me.walk && (time * 5 + (i % 2)) % 2 < 1 ? 1 : 0);
+        foot(leg, i % 2 ? SHADE : FUR, me.run ? (Math.floor(time / HOP) + i) % 2 * 2 : me.walk && (time * 5 + (i % 2)) % 2 < 1 ? 1 : 0);
       });
       else if (skates) { box(-17, -3, 4, 2, FUR); box(-20, -4, 3, 3, "#fff"); box(-21, -4, 1, 4, DUST); }
       for (var part = 0; part < 4; part++) {
@@ -178,8 +190,8 @@
     function drawRink() {
       var w = Math.round((edge - 2) * rink.k);
       at(0, 0, 1);
-      box(-w, -1, w * 2, 1, "#e4edf7");
-      trail.forEach(function (q) { if (q.t > 0.75 || (Math.round(q.x) % 8 + 8) % 8 < 8 * q.t) box(Math.round(q.x) - 1, -1, 3, 1, "#9dc0ea"); });
+      for (var x = -w; x < w; x++) { on(x + 0.5, 1); box(x, -1, 1, 1, "#e4edf7"); }
+      trail.forEach(function (q) { if (q.t > 0.75 || (Math.round(q.x) % 8 + 8) % 8 < 8 * q.t) { on(q.x, 1); box(Math.round(q.x) - 1, -1, 3, 1, "#9dc0ea"); } });
     }
     function drawPup() {
       var on = pup.k * pup.k * (3 - 2 * pup.k), lie = it.lie, h = (lie ? -10 : -12) + (it.low ? 3 : 0);
@@ -203,7 +215,7 @@
       if (left > 3) { box(-1, -6, 2, 1, "#6aa84f"); box(-1.5, -5, 3, 1, "#f7a838"); }
       if (left > 2) box(-2.5, -4, 5, 1, "#f7a838");
       if (left > 1) box(-2.5, -3, 5, 1, "#f7a838");
-      if (left > 0) box(-1.5, -2, 3, 2, "#df8420");
+      if (left > 0) { box(-2.5, -2, 5, 1, "#df8420"); box(-1.5, -1, 3, 1, "#df8420"); }
     }
     function melon(x, y, bites) {
       at(x, y, 1);
@@ -215,7 +227,8 @@
     }
     function drawFruit() {
       for (var i = 0; i < pile; i++) mandarin(brow() + Math.sin(time * (wobble ? 9 : 3)) * i * (wobble ? 1 : 0.3) * cap.d, heap() - i * 4);
-      drops.forEach(function (f) { (f.melon ? melon : mandarin)(f.x, f.y, f.bites || 0); });
+      drops.forEach(function (f) { on(f.x, 3); (f.melon ? melon : mandarin)(f.x, f.y, f.bites || 0); });
+      onHer(cap.x);
     }
     function drawSwim(behind) {
       swim.forEach(function (f, i) {
@@ -244,7 +257,7 @@
     function drawGarden() {
       garden.beds.forEach(function (b) {
         var h = Math.round(b.h);
-        at(b.x, garden.y, 1);
+        on(b.x, 4); at(b.x, garden.y, 1);
         box(-4, -1, 8, 1, "#8a6a4f"); box(-2, -2, 5, 1, "#9c7a5c");
         if (h > 0) box(0, -h - 1, 1, h, "#5f9f52");
         if (h > 4) { box(1, -5, 2, 1, "#5f9f52"); box(-2, -4, 2, 1, "#5f9f52"); }
@@ -309,7 +322,7 @@
     }
     function room() { return pup.here && !pup.on ? edge - LEAD - 16 : edge - (WORLDS[now].name === "gum" ? 36 : 24); }
     function clampX(x) {
-      var r = room(), wall = man && !man.out ? man.x - 24 * man.d : null;
+      var r = room(), wall = man && !man.out && !feeding ? man.x - 24 * man.d : null;
       return lim(x, wall !== null && man.d < 0 ? wall : -r, wall !== null && man.d > 0 ? wall : r);
     }
     function* turn(d) {
@@ -331,20 +344,26 @@
         yield* hold(0.12, function () { me.front = true; });
       }
     }
+    function eager(far) { return lim(far / 1.5, 16, pup.here ? 24 : 32); }
+    var HOP = 0.26;
     function* walk(x, pose, speed) {
       x = clampX(x);
       if (Math.abs(x - cap.x) < 3) return;
       yield* turn(x > cap.x ? 1 : -1);
-      while (Math.abs(x - cap.x) > 0.5) {
+      for (var t = 0; Math.abs(x - cap.x) > 0.5; t += 1 / 30) {
+        var fast = speed && speed.call ? Math.min(speed(Math.abs(x - cap.x)), 16 + t * 40) : speed || 7;
+        if (!pose) cap.up = 0;
         if (warm <= 0) {
           me.walk = true;
-          cap.x += cap.d * Math.min(Math.abs(x - cap.x), (speed || 7) / 30);
+          if (!pose && fast > 18) { me.run = true; cap.up = -arc(time % HOP / HOP, 2); }
+          cap.x += cap.d * Math.min(Math.abs(x - cap.x), fast / 30);
           pup.lead = LEAD + 5;
-          if (speed >= 14 && winter() && !cap.up && time % 0.2 < 1 / 30) bit("crumb", cap.x - 12 * cap.d, -1, -12 * cap.d + rnd(-4, 4), rnd(-20, -10), 0.45, ICE);
+          if (fast >= 14 && winter() && (me.run || !cap.up) && time % 0.2 < 1 / 30) bit("crumb", cap.x - 12 * cap.d, -1, -12 * cap.d + rnd(-4, 4), rnd(-20, -10), 0.45, ICE);
         }
         if (pose) pose();
         yield;
       }
+      if (!pose) cap.up = 0;
       pup.lead = LEAD;
     }
     function spot() {
@@ -404,10 +423,10 @@
       hearts(f.x, f.y - 14, 2);
     }
     function* reach(f) {
-      var side = [1, -1].map(function (d) { var x = clampX(f.x - 20 * d); return { d: d, x: x, far: Math.abs(x - cap.x) + 3 * Math.abs(x + 20 * d - f.x) + (d === cap.d ? 0 : 6) }; })
+      var side = [1, -1].map(function (d) { var x = clampX(f.x - 20 * d); return { d: d, x: x, far: Math.abs(x - cap.x) + 3 * Math.abs(x + 20 * d - f.x) + (d === cap.d ? 0 : 6) + (man && !man.out && Math.abs(x - man.x) < 24 ? 200 : 0) }; })
         .sort(function (a, b) { return a.far - b.far; })[0];
       f.taken = true;
-      yield* walk(side.x, null, 16);
+      if (skates) yield* skid(side.x); else yield* walk(side.x, null, eager);
       yield* turn(side.d);
       var from = f.x, to = cap.x + 20 * cap.d;
       yield* hold(0.4, function (t, k) { me.low = it.wide = true; f.x = mix(from, to, k); });
@@ -464,7 +483,7 @@
       { name: "skate", cold: true, first: "lap", enter: dress, rest: glide, rare: [], acts: {
         lap: function* () {
           var far = away();
-          yield* ride(far, ["joy", "jump"]); yield* brake(); yield* ride(-far, ["low", "jump"]); yield* brake();
+          yield* ride(far, ["joy", "jump"], false, true); yield* ride(-far, ["low", "jump"], false, true);
           yield* hold(1.2, function () { me.front = me.shut = me.joy = true; });
         },
         pirouette: function* () {
@@ -474,25 +493,24 @@
           yield* happy(0.8);
         },
         jumps: function* () {
-          yield* ride(away(), ["jump", "jump"]); yield* brake();
+          yield* ride(away(), ["jump", "jump"], false, true);
           yield* hold(1, function () { me.low = 4; me.shut = me.joy = true; });
           hearts(cap.x + 7 * cap.d, crown() - 2, 1);
         },
         whirl: function* () {
           var far = away();
-          yield* ride(far, ["", "whirl"]); yield* brake();
+          yield* ride(far, ["", "whirl"], false, true);
           yield* ride(-far * 0.5, ["whirl", "low"]);
           yield* hold(1, function (t) { me.front = true; me.jit = t < 0.4; me.shut = me.joy = t > 0.4; });
         },
         backwards: function* () {
           yield* ride(away(), ["joy"], true);
           yield* hold(0.7, function () { me.front = me.wide = true; });
-          yield* ride(spot(), ["low"]);
-          yield* brake();
+          yield* ride(spot(), ["low"], false, true);
         },
         juggle: function* () {
           var high = Math.min(10, H - 39);
-          yield* ride(away() * rnd(0.2, 0.6), ["joy"]); yield* brake();
+          yield* ride(away() * rnd(0.2, 0.6), ["joy"], false, true);
           yield* hold(0.3, function () { me.sq = 2; me.nod = 1; });
           yield* hold(1.1, function (t, k) { me.hop = -arc(k, high); me.face = k > 0.1 && k < 0.9 ? Math.floor((k - 0.1) * 15) % 4 : 0; me.nod = me.face ? 0 : -1; if (t % 0.2 < 1 / 30) spray(cap.x, 1, 0); });
           yield* hold(0.25, function () { me.sq = 2; me.shut = true; });
@@ -501,7 +519,7 @@
         },
         slip: function* () {
           var far = away();
-          yield* ride(far, ["low"]); yield* brake();
+          yield* ride(far, ["low"], false, true);
           yield* ride(far * 0.2, [""]);
           yield* hold(0.5, function (t) { me.push = t % 0.2 < 0.1; me.jit = me.wide = true; });
           yield* hold(0.25, function (t, k) { cap.up = -arc(k, 5); me.wide = me.push = true; });
@@ -977,22 +995,23 @@
         yield* hold(0.7, function (t) { me.push = t % 0.24 < 0.12; me.jit = me.wide = true; });
       }
     }
-    function pace(k, sec) {
-      var a = Math.min(0.5, 0.7 / sec), way = k < a ? k * k / (2 * a) : k > 1 - a ? 1 - a - (1 - k) * (1 - k) / (2 * a) : k - a / 2;
-      return way / (1 - a);
+    var BRAKE = 0.5;
+    function pace(k, sec, stop) {
+      var a = Math.min(0.5, 0.7 / sec), b = Math.min(0.5, stop / sec), all = 1 - (a + b) / 2;
+      return (k < a ? k * k / (2 * a) : k > 1 - b ? all - (1 - k) * (1 - k) / (2 * b) : k - a / 2) / all;
     }
-    function* ride(to, tricks, backwards) {
+    function* ride(to, tricks, backwards, brake) {
       to = clampX(to);
-      var from = cap.x, way = Math.sign(to - from), far = Math.abs(to - from), sec = 1 + far / 75, part = (sec - 0.5) / tricks.length, v = 1, up = false, down = 0;
+      var from = cap.x, way = Math.sign(to - from), far = Math.abs(to - from), sec = 1 + far / 75, part = (sec - 0.5) / tricks.length, v = 1, up = false, down = 0, stop = brake ? BRAKE : 0.7;
       if (far < 14) return;
       yield* turn(backwards ? -way : way);
       yield* hold(0.25, function () { me.sq = 2; me.tilt = -0.6; });
       fan(cap.x - 14 * way, 6, -26 * way);
       for (var t = 0; t < sec;) {
         var i = lim(Math.floor((t - 0.3) / part), 0, tricks.length - 1), trick = tricks[i], jump = trick === "jump", long = jump ? Math.min(0.66, part * 0.8) : part * 0.75;
-        var q = (t - 0.3 - part * (i + 0.5)) / long + 0.5, on = q > 0 && q < 1;
+        var q = (t - 0.3 - part * (i + 0.5)) / long + 0.5, on = q > 0 && q < 1, dig = brake && t > sec - stop && !(jump && on);
         v += ((warm > 0 && !(jump && on) ? 0 : 1) - v) * 0.15;
-        cap.x = mix(from, to, pace(t / sec, sec));
+        ran = cap.x; cap.x = mix(from, to, pace(t / sec, sec, stop)); ran = cap.x - ran;
         cap.up = 0; me.glide = true;
         if (t < 0.22) { me.push = !backwards; me.sq = 1; me.tilt = 0.3; }
         else if (t > sec - 0.45) { me.leg = 0; me.sq = 1; me.tilt = -0.3; }
@@ -1007,22 +1026,22 @@
         else if (on && trick === "low") { me.sq = 2; me.leg = 0.6; me.tilt = 0; me.nod = 1; }
         else if (on && trick === "whirl") { me.face = Math.floor(q * q * (3 - 2 * q) * 8) % 4; me.leg = 0.4; me.tuck = me.shut = me.joy = true; }
         if (down-- > 0) { me.sq = 2; me.leg = 1; me.tilt = 0.6; me.shut = true; }
+        if (dig) {
+          me.leg = me.nod = 0; me.shut = me.joy = false; me.push = true; me.sq = 2; me.tilt = -1;
+          fan(cap.x + 12 * way, Math.round(5 * (sec - t) / stop), 34 * way);
+        }
         if (!up) trail.push({ x: cap.x, t: 1.3 });
         t += v / 30;
         yield;
       }
-      cap.x = to; cap.up = 0;
+      cap.x = to; cap.up = ran = 0;
+      if (brake) yield* hold(0.2, function () { me.sq = 1; });
     }
     function* glide() {
       breath();
       yield* hold(rnd(0.5, 1.2));
       yield* ride(away() * rnd(0.3, 0.9), [""]);
       yield* hold(rnd(0.5, 1.2), function (t) { me.shut = t > 0.3 && t < 0.42; });
-    }
-    function* brake() {
-      fan(cap.x + 12 * cap.d, 10, 34 * cap.d);
-      yield* hold(0.4, function () { me.push = true; me.sq = 2; me.tilt = -1; });
-      yield* hold(0.25, function () { me.sq = 1; });
     }
     function* spin(sec) {
       yield* hold(0.25, function () { me.sq = 2; me.leg = 0.7; me.tilt = -0.4; });
@@ -1044,7 +1063,18 @@
       return Math.round(Math.min((end - box.left) / 2 * scale / cell, edge - half));
     }
     function* hurry(x) { yield* walk(x, null, lim(Math.abs(x - cap.x) / 4, 14, 30)); }
-    function* visit() { yield* walk(man.x - 28 * man.d); yield* turn(man.d); }
+    function* skid(x) {
+      x = clampX(x);
+      var from = cap.x, far = Math.abs(x - from);
+      if (far < 3) return;
+      if (far < 14) {
+        yield* turn(Math.sign(x - from));
+        yield* hold(0.5, function (t, k) { me.glide = me.push = true; me.sq = 1; me.tilt = k < 0.3 ? 0.3 : -1; cap.x = mix(from, x, 1 - (1 - k) * (1 - k)); });
+        cap.x = x;
+      } else { yield* ride(x, [""], false, true); }
+    }
+    function* visit() { if (behind()) yield* hurry(man.x - 28 * man.d); yield* walk(man.x - 28 * man.d); yield* turn(man.d); }
+    function behind() { return (cap.x - man.x) * man.d > 0; }
     function* build() {
       if (man && man.out) while (man) yield;
       if (!man) {
@@ -1072,6 +1102,7 @@
           yield* hold(1, function () { me.front = me.shut = me.joy = true; });
         }
       }
+      if (behind()) yield* visit();
     }
     function* roll(b) {
       var d = man.d, home = man.x - d * (man.n ? 24 + 2 * b.r : 24), from = clampX(home - d * (man.n ? 18 : 46));
@@ -1166,8 +1197,8 @@
       if (tub && !tub.out && Math.abs(cap.x - tub.x) < 39) { yield* getOut(); return; }
       if (tub) tub.out = true;
       var y = cap.up, baby = pup.up;
-      yield* hold(0.3, function (t, k) { cap.up = mix(y, 0, k) - arc(k, hop); pup.up = mix(baby, 0, k); me.wide = it.wide = true; });
-      cap.up = pup.up = 0;
+      yield* hold(0.3, function (t, k) { cap.up = mix(y, 0, k) - arc(k, hop); pup.up = mix(baby, 0, k); me.wide = it.wide = true; if (skates) cap.x = clampX(cap.x + ran * (1 - k)); });
+      cap.up = pup.up = ran = 0;
       if (hop || y < -4) yield* land(5);
     }
     function* live(given) {
@@ -1237,7 +1268,7 @@
     }
     function drop(x, y) {
       var f = { x: lim(x, 4 - edge, edge - 4), y: y, vx: 0, vy: -24 };
-      if (man && !man.out) f.x = man.d > 0 ? Math.min(f.x, man.x - 14) : Math.max(f.x, man.x + 14);
+      if (man && !man.out && man.n && Math.abs(f.x - man.x) < 14) f.x = man.x + (f.x < man.x ? -14 : 14);
       if (wet) f.x = lim(f.x, tub.x - 70, tub.x + 70);
       if (wet) f.vx = (tub.x + [17, -17, -9][swim.length] * tub.d - f.x) / ((24 + Math.sqrt(576 + 240 * (-7 - f.y))) / 120);
       drops.push(f);
@@ -1339,16 +1370,17 @@
     function draw() {
       g.setTransform(1, 0, 0, 1, 0, 0);
       g.clearRect(0, 0, canvas.width, canvas.height);
-      if (!inCase && winter()) g.translate(0, -3 * scale);
-      if (tub) { drawTub(false); drawSwim(true); }
+      if (tub) { on(tub.x, 20); drawTub(false); drawSwim(true); }
+      onHer(cap.x);
       drawBits(true);
       if (garden) drawGarden();
       if (rink) drawRink();
-      if (man) { drawMan(); if (lid && lid.on === "man") { var top = manTop(); drawLid(top.x, top.y - Math.round(me.tip || 0)); } }
-      if (ball) drawBall(ball.x, ball.y, ball.r);
-      if (me.tuft) drawTuft();
+      if (man) { on(man.x, 8); drawMan(); if (lid && lid.on === "man") { var top = manTop(); drawLid(top.x, top.y - Math.round(me.tip || 0)); } }
+      if (ball) { on(ball.x, 3); drawBall(ball.x, ball.y, ball.r); }
+      if (me.tuft) { on(me.tuft.x, 3); drawTuft(); }
+      onHer(cap.x);
       drawCap();
-      if (pup.here || pup.gone) drawPup();
+      if (pup.here || pup.gone) { onHer(mix(pup.x, cap.x, pup.k)); drawPup(); onHer(cap.x); }
       if (hat && !hat.worn) { at(hat.x, hat.y, 1); drawHat(-7, 0); }
       if (lid && lid.on !== "man") { if (lid.on) drawLid(brow(), cap.up + head()); else drawLid(lid.x, lid.y); }
       drawFruit();
@@ -1356,7 +1388,8 @@
       if (fly) drawButterfly();
       if (bubble) drawBubble();
       if (flake) drawFlake();
-      if (tub) { drawSwim(false); drawTub(true); }
+      if (tub) { on(tub.x, 20); drawSwim(false); drawTub(true); }
+      onHer(cap.x);
       drawBits(false);
     }
     function fit() {
@@ -1400,7 +1433,7 @@
       var unit = cell / scale, all = [];
       if (inCase) return all;
       if (rink && !rink.out) all.push([0, (edge - 2) * rink.k]);
-      else if (tub || !cap.up) all.push([tub ? tub.x : cap.x, tub ? 24 : 16]);
+      else if (tub || me.run || !cap.up) all.push([tub ? tub.x : cap.x, tub ? 24 : 16]);
       if (man && !man.out && man.n) all.push([man.x, 12]);
       if (me.tuft && me.tuft.h > 0) all.push([me.tuft.x, 7]);
       if (garden && !garden.out) garden.beds.forEach(function (b) { all.push([b.x, 9]); });

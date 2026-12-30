@@ -40,7 +40,7 @@
   var held = false;
   function videoShown(video) {
     if (held) return false;
-    if (typeof video.mirrored === 'boolean') return video.mirrored;
+    if (typeof video.ordered === 'boolean') return video.ordered;
     var view = video.closest('.view');
     return video.inView && (!view || view.classList.contains('is-active'));
   }
@@ -256,6 +256,10 @@
     add: add,
     shown: videoShown,
     sync: syncVideo,
+    filling: filling,
+    fewOpen: iphone,
+    open: function (video) { openFile(video); video.preload = 'auto'; if (!video.networkState) video.load(); },
+    close: function (video) { if (!video.file && video.currentSrc && (video.readyState || video.preload === 'auto')) drop(video); },
     hold: function (on) {
       if (held === on) return;
       held = on;
@@ -297,7 +301,7 @@
     return Math.abs(box.top + box.height / 2 - innerHeight / 2);
   }
   function waitTurn(video) {
-    if (video.turnTimer === -1 || video.mirrored) return false;
+    if (video.turnTimer === -1 || video.ordered) return false;
     var own = fromMiddle(video), place = lazyVideos.indexOf(video);
     var before = lazyVideos.some(function (other, i) {
       if (other === video || !videoShown(other)) return false;
@@ -338,7 +342,7 @@
     video.append.apply(video, file.sources);
   }
   var READY_NEARBY = 2, REST_AFTER = 1500, CROWD = 6, RETRIES = 3, nearby = [], lastScroll = 0, upwards = false;
-  function closable(video) { return !video.eager && !videoShown(video) && typeof video.mirrored !== 'boolean'; }
+  function closable(video) { return !video.eager && !videoShown(video) && typeof video.ordered !== 'boolean'; }
   function rest() {
     if (document.hidden || held) return;
     var now = performance.now();

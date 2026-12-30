@@ -25,6 +25,8 @@
     "Game projects — UI and gameplay design for mobile games": "Игровые проекты — интерфейсы и геймплей мобильных игр",
     "Copy email": "Скопировать почту",
     "Close": "Закрыть",
+    "Download PDF": "Скачать PDF",
+    "Downloaded": "Скачано",
     "Open the gallery": "Открыть галерею",
     "Game interfaces": "Игровые интерфейсы",
     "my.plan — Avdey Pavlov": "my.plan — Авдей Павлов",
@@ -60,8 +62,8 @@
     "On the web, sections opened from dropdown menus in the header. You hover over an item, wait for the menu and go one more level deep. That's inconvenient even on desktop, and on a phone there's simply nothing to hover with.": "В вебе разделы открывались через выпадающие меню в шапке. Наводишь курсор на пункт, ждёшь меню и проходишь ещё уровень вложенности. Даже для десктопа это неудобно, а на телефоне наводить курсор просто некуда.",
     "I moved the main sections into a tab bar: Home, Usage, Controls and Products. The support chat, which sat in the bottom-right corner on the web, moved there too.": "Основные разделы я вынес в таб-бар: Home, Usage, Controls и Products. Туда же переехал чат поддержки, который в вебе висел в правом нижнем углу.",
     "Home now shows the list of services with their charges and alerts, and invoices can be reached right from there.": "На Home теперь список сервисов с расходами и алертами, а в инвойсы можно попасть прямо оттуда.",
-    "Mobile or web": "Мобайл или веб",
-    "Mobile": "Мобайл",
+    "Mobile or web": "Приложение или веб",
+    "Mobile": "Приложение",
     "Web": "Веб",
     "Open the full web screenshot": "Открыть полный скриншот веб-версии",
     "my.plan web: Usage dropdown menu over the service list and map": "Веб-версия my.plan: выпадающее меню Usage поверх списка сервисов и карты",
@@ -294,8 +296,9 @@
 
   var lang = "en";
   try {
-    var q = new URLSearchParams(location.search).get("lang");
-    if (q === "ru" || q === "en") { lang = q; localStorage.setItem("lang", q); }
+    var params = new URLSearchParams(location.search), q = params.get("lang"), cv = params.get("cv");
+    if (cv === "ru" || cv === "en") { lang = cv; if (!localStorage.getItem("lang")) localStorage.setItem("lang", cv); }
+    else if (q === "ru" || q === "en") { lang = q; localStorage.setItem("lang", q); }
     else lang = localStorage.getItem("lang") === "ru" ? "ru" : "en";
   } catch (e) {}
 

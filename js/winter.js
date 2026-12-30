@@ -12,6 +12,9 @@
     html.winter:not(.dark) .browser-window { background: #fff; }
     html.winter:not(.dark) :is(.seg, .lang-switch, .winter-pair, .name-cv:not(:hover)) { background: rgb(255 255 255 / 0.4); }
     html.winter:not(.dark) :is(.seg .pill, .lang-switch-thumb) { background: rgb(255 255 255 / 0.85); }
+    html.winter.dark :is(.seg, .lang-switch, .winter-pair) { background: rgb(255 255 255 / 0.03);
+      --color-primary-30: hsl(var(--primary) / 0.46); --color-primary-40: hsl(var(--primary) / 0.46); --color-primary-75: hsl(var(--primary) / 0.82); }
+    html.winter.dark :is(.seg .pill, .lang-switch-thumb) { background: rgb(255 255 255 / 0.06); }
     html.winter:not(.dark) .case-sidebar { --color-primary-40: hsl(var(--primary) / 0.46); }
     html.winter .case-toc li[data-active="true"] a { color: hsl(var(--primary)); }
     .winter-pair { display: flex; border-radius: 999px; corner-shape: round; background: var(--color-primary-4); }
@@ -28,6 +31,12 @@
     .winter-sky, .winter-air { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; pointer-events: none; }
     .winter-sky { z-index: -1; opacity: 0; transition: opacity 800ms ease; }
     .winter-air { z-index: 25; }
+    .winter-room { position: absolute; top: 0; left: 0; width: 100%; height: 100vh; pointer-events: none; }
+    html:not(.resume-over) .winter-room { animation: winter-room 500ms ease; }
+    @keyframes winter-room { from { opacity: 0; } }
+    html:not(.resume-over) .is-leaving .winter-room { opacity: 0; transition: opacity 100ms; }
+    html.resume-over .winter-room { clip-path: inset(0 round 38px); }
+    html:not(.snowing) .winter-room { display: none; }
     .snow-host { position: relative; }
     .snowcap { position: absolute; z-index: 2; margin: -72px 0 0 -24px; pointer-events: none; opacity: 0;
       transform: scaleY(0); transform-origin: 0 72px; transition: transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease; }
@@ -37,7 +46,7 @@
     html.snowing .winter-sky, html.snowing .snowcap { opacity: 1; }
     html.snowing .snowcap { transform: none; }
     html:not(.winter) .winter-sky, html:not(.winter) .snowcap { visibility: hidden; transition: opacity 500ms ease, transform 500ms ease, visibility 0s 500ms; }
-    html.snow-grab :is(.work-grid, .profile, .case-article) { cursor: grab; }
+    html.snow-grab :is(.work-grid, .profile, .case-article, .resume-text) { cursor: grab; }
     html.snow-grabbing, html.snow-grabbing * { cursor: grabbing !important; }
     @media (prefers-reduced-motion: reduce) { .winter-sky, .snowcap, .frost, .winter-toggle svg { transition: none !important; } }`;
   document.head.appendChild(css);
@@ -49,7 +58,7 @@
   function lim(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   var drifts = [], COL = {}, scenes = [], scene = null;
-  var ZONE = ".work, .profile, .case-article";
+  var ZONE = ".work, .profile, .case-article, .resume";
   function addDrift(host, box, thick, big, man, roof) {
     var cv = document.createElement("canvas");
     cv.className = "snowcap";
@@ -83,8 +92,9 @@
     var dark = root.classList.contains("dark");
     COL = dark ? { dark: dark, top: "#eef0f1", low: "#c6cdd6", edge: "rgba(255,255,255,.35)", flake: "rgb(226,234,243)" }
       : { dark: dark, top: "#ffffff", low: "#dfe3e8", edge: "rgba(92,102,116,.4)", flake: "#ffffff", rim: "rgba(84,94,108,.62)" };
-    drawFrost();
+    drawFrost(scene);
     drifts.forEach(function (d) { d.dirty = true; });
+    furnish();
   }
   function hAt(d, x) { return d.h[lim(Math.round(x / STEP), 0, d.h.length - 1)] || 0; }
   function corner(d, x) {
@@ -178,9 +188,9 @@
       c.beginPath(); c.arc(p.x + Math.cos(p.n) * deep, p.y + Math.sin(p.n) * deep, dot, 0, 7); c.fill();
     }
   }
-  function drawFrost() {
-    if (!scene || !scene.button) return;
-    var set = scene, box = set.button, k = ratio(), w = 144, h = box.offsetHeight, f = {};
+  function drawFrost(set) {
+    if (!set || !set.button) return;
+    var box = set.button, k = ratio(), w = 144, h = box.offsetHeight, f = {};
     if (!h) return;
     if (!set.frost.length) {
       box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") freeze(set, 1); });
@@ -197,7 +207,7 @@
         cv.className = "frost"; cv.setAttribute("aria-hidden", "true");
         cv.style.setProperty("--from", right ? "100%" : "0%");
         cv.style.cssText += ";bottom:0;" + (right ? "right" : "left") + ":0";
-        box.closest(".contact-beam").appendChild(cv);
+        set.host.appendChild(cv);
       }
       if (cv.width !== Math.round(w * k) || cv.height !== Math.round(h * k)) {
         cv.width = Math.round(w * k); cv.height = Math.round(h * k);
@@ -220,8 +230,8 @@
     (function step(now) {
       var q = calm.matches ? 1 : lim((now - begin) / time, 0, 1);
       set.grown = from + (to - from) * (1 - Math.pow(1 - q, 2.5));
-      if (!snowing || set !== scene) return;
-      drawFrost();
+      if (!snowing || (set !== scene && set !== room)) return;
+      drawFrost(set);
       if (q < 1) set.growing = requestAnimationFrame(step);
     })(begin);
   }
@@ -359,8 +369,9 @@
     return drifts.find(function (d) { return d.rect && x > d.rect.left + (d.from ? d.from + 8 : -8) && x < d.rect.right + 8 && y > d.rect.top - (d.big < 10 ? 12 : up) && y < d.rect.top + (d.slim ? 3 : 7); });
   }
   function deep(d) { return d.slim ? 3 : d.big < 10 ? 12 : 36; }
-  function control(e) { return !e.target.closest || !!e.target.closest("a, button, input, dialog"); }
-  function playing(e) { return snowing && !calm.matches && e.pointerType === "mouse" && !document.querySelector("dialog[open]"); }
+  function other(box) { return !!box && !(room && room.on && room.box === box); }
+  function control(e) { var el = e.target.closest && e.target.closest("a, button, input, dialog"); return !e.target.closest || !!el && (el.tagName !== "DIALOG" || other(el)); }
+  function playing(e) { return snowing && !calm.matches && e.pointerType === "mouse" && !other(document.querySelector("dialog[open]")); }
 
   function mascot(x, y) { return !!window.mascotAt && window.mascotAt(x, y); }
   function past() {
@@ -368,6 +379,13 @@
     held.past = held.past || held.way || Math.sign(mx - held.b.d.rect.left - held.was);
     return !held.past || held.way !== -held.past;
   }
+  window.snowDepth = function (host, x) {
+    var d = (scene ? scene.drifts : drifts).find(function (d) { return host.parentElement.contains(d.box); });
+    if (!d || !d.h.length) return 0;
+    x = lim(x, 0, d.w);
+    var q = x / STEP, i = Math.min(d.h.length - 2, Math.floor(q));
+    return d.h[i] + (d.h[i + 1] - d.h[i]) * (q - i) - corner(d, x);
+  };
   function tread(d, dt) {
     if (window.mascotFeet) window.mascotFeet(d.box).forEach(function (feet) {
       for (var i = Math.max(1, Math.ceil((feet.x - feet.half) / STEP)); i <= Math.min(d.h.length - 2, (feet.x + feet.half) / STEP); i++) {
@@ -566,7 +584,7 @@
     if (!over) {
       over = document.createElement("canvas");
       over.className = "winter-air"; over.setAttribute("aria-hidden", "true");
-      document.body.appendChild(over);
+      (room && room.on ? room.box : document.body).appendChild(over);
       over.width = over.clientWidth * k; over.height = over.clientHeight * k;
     }
     var c = over.getContext("2d");
@@ -579,22 +597,25 @@
     c.fillStyle = COL.top; c.fill(); c.strokeStyle = COL.edge; c.lineWidth = 0.6; c.stroke();
   }
 
-  var sky = document.createElement("canvas"), W = 0, H = 0, flakes = [], clock = 0, gyre = null, still = 2, cost = 0, share = 1;
-  sky.className = "winter-sky";
-  sky.setAttribute("aria-hidden", "true");
-  function flake() { return { q: Math.random(), x: rnd(0, W), y: rnd(0, H), z: Math.max(-0.2, 1.6 * Math.pow(Math.random(), 1.5) - 0.24), p: rnd(0, 6.28), vx: 0, vy: 22, a: 0 }; }
-  function fit() {
-    var k = ratio(), w = sky.clientWidth, h = sky.clientHeight;
-    if (sky.width !== Math.round(w * k) || sky.height !== Math.round(h * k)) { sky.width = Math.round(w * k); sky.height = Math.round(h * k); }
-    W = w; H = h;
-    var n = Math.round(lim(W * H / 2100, 120, 900) * share);
-    while (flakes.length < n) flakes.push(flake());
-    flakes.length = n;
+  var clock = 0, cost = 0, share = 1, sky = field("winter-sky", 120);
+  function field(name, least) {
+    var cv = document.createElement("canvas");
+    cv.className = name;
+    cv.setAttribute("aria-hidden", "true");
+    return { cv: cv, least: least, W: 0, H: 0, flakes: [], gyre: null, still: 2, lines: [], mask: null, across: 0, down: 0, seenAt: -1, scroll: function () { return scrollY; } };
+  }
+  function flake(o) { return { q: Math.random(), x: rnd(0, o.W), y: rnd(0, o.H), z: Math.max(-0.2, 1.6 * Math.pow(Math.random(), 1.5) - 0.24), p: rnd(0, 6.28), vx: 0, vy: 22, a: 0 }; }
+  function fit(o) {
+    var k = ratio(), w = o.cv.clientWidth, h = o.cv.clientHeight;
+    if (o.cv.width !== Math.round(w * k) || o.cv.height !== Math.round(h * k)) { o.cv.width = Math.round(w * k); o.cv.height = Math.round(h * k); }
+    o.W = w; o.H = h;
+    var n = Math.round(lim(o.W * o.H / 2100, o.least, 900) * share);
+    while (o.flakes.length < n) o.flakes.push(flake(o));
+    o.flakes.length = n;
   }
   var PANELS = ".hero-demo, .frame, .web-stage, .step-single, .box, .live-frame";
-  var lines = [], mask = null, across = 0, down = 0, seenAt = -1;
-  function readLines() {
-    lines = []; mask = null;
+  function readLines(o) {
+    o.lines = []; o.mask = null;
     var main = document.querySelector("main"), box = document.createRange(), node;
     if (!main) return;
     var walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -602,39 +623,39 @@
       if (!node.data.trim()) continue;
       var el = node.parentElement, side = el.closest(".profile, .case-sidebar");
       if ((!side && !main.contains(el)) || el.closest("script, style, dialog, .work-media-box, " + PANELS)) continue;
-      if (side && side.matches(".case-sidebar") && W < 840) continue;
-      var pinned = !!side && W >= 840;
+      if (side && side.matches(".case-sidebar") && o.W < 840) continue;
+      var pinned = !!side && o.W >= 840;
       box.selectNodeContents(node);
       Array.prototype.forEach.call(box.getClientRects(), function (r) {
-        if (r.width > 1) lines.push({ l: r.left, r: r.right, t: r.top + (pinned ? 0 : scrollY), b: r.bottom + (pinned ? 0 : scrollY), pinned: pinned });
+        if (r.width > 1) o.lines.push({ l: r.left, r: r.right, t: r.top + (pinned ? 0 : scrollY), b: r.bottom + (pinned ? 0 : scrollY), pinned: pinned });
       });
     }
   }
-  function cover() {
-    if (mask && seenAt === scrollY) return;
-    seenAt = scrollY; across = Math.ceil(W / CELL) + 1; down = Math.ceil(H / CELL) + 1;
-    var far = W < 700 ? 40 : 88;
-    mask = new Float32Array(across * down).fill(1);
-    lines.forEach(function (n) {
-      var t = n.t - (n.pinned ? 0 : scrollY), b = n.b - (n.pinned ? 0 : scrollY), few = W < 700 ? 0.2 : n.pinned ? 0 : 0.05;
-      if (b < -far || t > H + far) return;
-      for (var y = Math.max(0, Math.ceil((t - far) / CELL)); y < down && y * CELL < b + far; y++)
-        for (var x = Math.max(0, Math.ceil((n.l - far) / CELL)); x < across && x * CELL < n.r + far; x++) {
+  function cover(o) {
+    var at = o.scroll();
+    if (o.mask && o.seenAt === at) return;
+    o.seenAt = at; o.across = Math.ceil(o.W / CELL) + 1; o.down = Math.ceil(o.H / CELL) + 1;
+    var far = o.far || (o.W < 700 ? 40 : 88);
+    o.mask = new Float32Array(o.across * o.down).fill(1);
+    o.lines.forEach(function (n) {
+      var t = n.t - (n.pinned ? 0 : at), b = n.b - (n.pinned ? 0 : at), few = o.far ? 0 : o.W < 700 ? 0.2 : n.pinned ? 0 : 0.05;
+      if (b < -far || t > o.H + far) return;
+      for (var y = Math.max(0, Math.ceil((t - far) / CELL)); y < o.down && y * CELL < b + far; y++)
+        for (var x = Math.max(0, Math.ceil((n.l - far) / CELL)); x < o.across && x * CELL < n.r + far; x++) {
           var d = Math.hypot(Math.max(n.l - x * CELL, 0, x * CELL - n.r), Math.max(t - y * CELL, 0, y * CELL - b));
           d = lim((d - 6) / (far - 6), 0, 1);
-          var v = few + (1 - few) * d * d * (3 - 2 * d), i = y * across + x;
-          if (v < mask[i]) mask[i] = v;
+          var v = few + (1 - few) * d * d * (3 - 2 * d), i = y * o.across + x;
+          if (v < o.mask[i]) o.mask[i] = v;
         }
     });
   }
-  function wind(dt) {
-    clock += dt;
-    if (gyre) {
-      gyre.x += gyre.vx * dt; gyre.y += gyre.vy * dt;
-      if ((gyre.age += dt) > gyre.life) { gyre = null; still = rnd(2, 5); }
-    } else if ((still -= dt) < 0) {
+  function wind(o, dt) {
+    if (o.gyre) {
+      o.gyre.x += o.gyre.vx * dt; o.gyre.y += o.gyre.vy * dt;
+      if ((o.gyre.age += dt) > o.gyre.life) { o.gyre = null; o.still = rnd(2, 5); }
+    } else if ((o.still -= dt) < 0) {
       var s = Math.random() < 0.5 ? 1 : -1;
-      gyre = { x: W * (s > 0 ? rnd(0.05, 0.5) : rnd(0.5, 0.95)), y: H * rnd(0.15, 0.6), vx: s * rnd(50, 110), vy: rnd(10, 35), s: s, R: Math.min(W * 0.32, rnd(130, 230)), age: 0, life: rnd(5, 8) };
+      o.gyre = { x: o.W * (s > 0 ? rnd(0.05, 0.5) : rnd(0.5, 0.95)), y: o.H * rnd(0.15, 0.6), vx: s * rnd(50, 110), vy: rnd(10, 35), s: s, R: Math.min(o.W * 0.32, rnd(130, 230)), age: 0, life: rnd(5, 8) };
     }
   }
   var stirs = [], swing = null;
@@ -664,34 +685,33 @@
     var v = Math.hypot(vx, vy), k = Math.min(1, 96 / (v || 1));
     return { x: vx * k, y: vy * k, v: v * k };
   }
-  function fall(f, dt) {
+  function fall(o, f, dt) {
     var vx = 14 * Math.sin(f.x / 260 + clock * 0.3) * Math.cos(f.y / 210 - clock * 0.2) + 12 * Math.sin(clock * 0.21) + 6 * Math.sin(clock * 0.9 + f.p), vy = 15 + 17 * f.z, quick = 1.6;
-    if (gyre) {
-      var dx = f.x - gyre.x, dy = f.y - gyre.y, q = Math.hypot(dx, dy) || 1, R = gyre.R * 1.4;
+    if (o.gyre) {
+      var dx = f.x - o.gyre.x, dy = f.y - o.gyre.y, q = Math.hypot(dx, dy) || 1, R = o.gyre.R * 1.4;
       if (q < R) {
-        var p = 92 * Math.sin(Math.PI * gyre.age / gyre.life) * Math.min(1, 1.6 * (1 - q / R));
-        vx += (-dy / q * gyre.s - dx / q * 0.25) * p; vy += (dx / q * gyre.s - dy / q * 0.25) * p;
+        var p = 92 * Math.sin(Math.PI * o.gyre.age / o.gyre.life) * Math.min(1, 1.6 * (1 - q / R));
+        vx += (-dy / q * o.gyre.s - dx / q * 0.25) * p; vy += (dx / q * o.gyre.s - dy / q * 0.25) * p;
       }
     }
-    if (stirs.length) { var m = stir(f.x, f.y); vx += m.x; vy += m.y; quick += m.v / 12; }
+    if (o === sky && stirs.length) { var m = stir(f.x, f.y); vx += m.x; vy += m.y; quick += m.v / 12; }
     var ease = Math.min(1, dt * quick);
     f.vx += (vx - f.vx) * ease; f.vy += (vy - f.vy) * ease;
     f.x += f.vx * dt; f.y += f.vy * dt;
-    if (f.x < -6) f.x = W + 6; else if (f.x > W + 6) f.x = -6;
-    if (f.y > H + 6) { f.y = -6; f.x = rnd(0, W); f.a = 0; } else if (f.y < -30) f.y = -6;
+    if (f.x < -6) f.x = o.W + 6; else if (f.x > o.W + 6) f.x = -6;
+    if (f.y > o.H + 6) { f.y = -6; f.x = rnd(0, o.W); f.a = 0; } else if (f.y < -30) f.y = -6;
   }
-  function near(f) { return mask[lim(Math.round(f.y / CELL), 0, down - 1) * across + lim(Math.round(f.x / CELL), 0, across - 1)] || 0; }
-  function low(y) { return 1 - 0.7 * ease(lim((y / H - 0.35) / 0.65, 0, 1)); }
-  function drawSky(dt) {
-    var from = performance.now(), c = sky.getContext("2d"), k = ratio(), tones = [];
-    if (sky.width !== Math.round(W * k)) fit();
-    c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, W, H);
-    wind(dt); cover();
-    stirs = stirs.filter(function (e) { e.x += e.vx * 70 * dt; e.y += e.vy * 70 * dt; return (e.age += dt) < e.life; });
-    flakes.forEach(function (f) {
-      if (dt) fall(f, dt);
-      f.a += (lim((near(f) * 1.25 - f.q) * 4, 0, 1) - f.a) * (dt ? Math.min(1, dt * 5) : 1);
-      var a = (COL.rim ? 0.25 + 0.25 * f.z : 0.25 + 0.35 * f.z) * f.a * low(f.y), n = Math.min(9, Math.floor(a * 10));
+  function near(o, f) { return o.mask[lim(Math.round(f.y / CELL), 0, o.down - 1) * o.across + lim(Math.round(f.x / CELL), 0, o.across - 1)] || 0; }
+  function low(o, y) { return 1 - 0.7 * ease(lim((y / o.H - 0.35) / 0.65, 0, 1)); }
+  function drawSky(o, dt) {
+    var from = performance.now(), c = o.cv.getContext("2d"), k = ratio(), tones = [];
+    if (o.cv.width !== Math.round(o.W * k)) fit(o);
+    c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, o.W, o.H);
+    wind(o, dt); cover(o);
+    o.flakes.forEach(function (f) {
+      if (dt) fall(o, f, dt);
+      f.a += (lim((near(o, f) * 1.25 - f.q) * 4, 0, 1) - f.a) * (dt ? Math.min(1, dt * 5) : 1);
+      var a = (COL.rim ? 0.25 + 0.25 * f.z : 0.25 + 0.35 * f.z) * f.a * low(o, f.y), n = Math.min(9, Math.floor(a * 10));
       if (a > 0.03) (tones[n] = tones[n] || []).push(f);
     });
     tones.forEach(function (list, n) {
@@ -706,7 +726,69 @@
     });
     c.globalAlpha = 1;
     cost += (performance.now() - from - cost) * 0.05;
-    if (cost > 4 && share > 0.3) { share /= 2; cost = 0; fit(); }
+    if (cost > 4 && share > 0.3) { share /= 2; cost = 0; fit(o); }
+  }
+
+  var room = null;
+  function findRoom() {
+    var box = document.querySelector("dialog.resume"), kept = drifts;
+    if (!box || (room && room.box === box)) return;
+    var text = box.querySelector(".resume-text");
+    room = { box: box, text: text, on: false, balls: [], men: [], frost: [], grown: 0, to: 0, host: box.querySelector(".resume-button"), button: box.querySelector(".resume-get"), snow: field("winter-room", 60) };
+    room.snow.far = 34;
+    room.snow.scroll = function () { return text.scrollTop; };
+    drifts = [];
+    addDrift(room.host, room.button, 6, 8, 6);
+    room.drift = drifts[0];
+    drifts = kept;
+    new MutationObserver(function () {
+      room.on = box.open;
+      if (box.open) { room.grown = room.to = 0; hands(true); settle(); furnish(); if (snowing && room.inside) drawSky(room.snow, 0); wake(); }
+      else {
+        hands(false);
+        room.snow.cv.width = room.snow.cv.height = 0;
+        if (snowing) document.body.appendChild(sky.cv);
+        sky.cv.style.cssText = "";
+        setTimeout(measure);
+      }
+    }).observe(box, { attributes: true, attributeFilter: ["open"] });
+  }
+  function hands(inside) {
+    if (!room || !scene || !!room.mine === inside) return;
+    release(); held = seen = null; air = []; crumbs = [];
+    drawAir();
+    root.classList.remove("snow-grab");
+    var from = inside ? scene : room, to = inside ? room : scene;
+    from.balls = balls; from.men = men;
+    balls = to.balls; men = to.men; drifts = inside ? [room.drift] : scene.drifts;
+    drifts.forEach(function (d) { d.dirty = true; });
+    room.mine = inside;
+  }
+  function settle() {
+    room.inside = room.box.clientWidth < 640;
+    (room.inside ? room.text : room.box.querySelector(".resume-sheet")).before(room.snow.cv);
+    if (!snowing || !root.classList.contains("resume-over")) return;
+    scene.key.prepend(sky.cv);
+    sky.cv.style.cssText = "position:absolute;left:0;margin:0;top:" + (scrollY - scene.key.offsetTop) + "px";
+  }
+  function furnish() {
+    if (!room || !room.on || !snowing) return;
+    var o = room.snow, at = o.cv.getBoundingClientRect(), node, box = document.createRange();
+    fit(o); size(room.drift); paint(room.drift); drawFrost(room);
+    o.lines = []; o.mask = null;
+    if (!room.inside) return;
+    function add(r, pinned) {
+      var y = pinned ? 0 : room.text.scrollTop, k = o.cv.offsetWidth / at.width;
+      if (r.width > 1) o.lines.push({ l: (r.left - at.left) * k, r: (r.right - at.left) * k, t: (r.top - at.top) * k + y, b: (r.bottom - at.top) * k + y, pinned: pinned });
+    }
+    var walk = document.createTreeWalker(room.text, NodeFilter.SHOW_TEXT);
+    while ((node = walk.nextNode())) {
+      if (!node.data.trim()) continue;
+      box.selectNodeContents(node);
+      Array.prototype.forEach.call(box.getClientRects(), function (r) { add(r); });
+    }
+    room.box.querySelectorAll(".resume-text .photo").forEach(function (el) { add(el.getBoundingClientRect()); });
+    room.box.querySelectorAll(".resume-title, .resume-close").forEach(function (el) { add(el.getBoundingClientRect(), true); });
   }
 
   var winter = false, snowing = false, frame = 0, timer = 0, last = 0, skyDue = 0, slow = 0, offTimer = 0;
@@ -716,25 +798,33 @@
     if (!frame && !away()) frame = requestAnimationFrame(tick);
   }
   function rest(ms) { clearTimeout(timer); timer = setTimeout(wake, ms); }
+  function snowfall(dt) {
+    clock += dt;
+    stirs = stirs.filter(function (e) { e.x += e.vx * 70 * dt; e.y += e.vy * 70 * dt; return (e.age += dt) < e.life; });
+    drawSky(sky, dt);
+    if (room && room.on) drawSky(room.snow, dt);
+  }
   function tick(now) {
     frame = 0;
     if (away()) return;
-    if (document.querySelector("dialog[open]")) { release(); rest(400); return; }
+    var box = document.querySelector("dialog[open]");
+    if (other(box)) { release(); rest(400); return; }
+    if (box && room.inside && performance.now() < box.moving) { last = now; wake(); return; }
     var dt = Math.min(0.1, (now - last) / 1000), busy = play(Math.min(0.04, dt)) || !calm.matches;
     last = now;
-    if (calm.matches) { drawSky(0); }
-    else if ((skyDue += dt) > 0.012) { drawSky(skyDue); skyDue = 0; }
+    if (calm.matches) snowfall(0);
+    else if ((skyDue += dt) > 0.012) { snowfall(skyDue); skyDue = 0; }
     if ((slow += dt) > 0.5) { drifts.forEach(function (d) { if (d.moving) grow(d, slow); }); slow = 0; }
     drifts.forEach(function (d) { tread(d, dt); if (d.dirty && d.w) paint(d); });
     if (busy) wake();
   }
-  function measure() { if (!snowing) return; fit(); readLines(); drifts.forEach(size); wake(); }
+  function measure() { if (!snowing) return; fit(sky); if (!room || !room.on) readLines(sky); drifts.forEach(size); furnish(); wake(); }
 
   function enter() {
     var key = document.querySelector("main");
     scene = scenes.find(function (s) { return s.key === key; });
     if (!scene) {
-      scenes.push(scene = { key: key, drifts: drifts = [], balls: [], men: [], frost: [], button: document.querySelector(".contact-button") });
+      scenes.push(scene = { key: key, drifts: drifts = [], balls: [], men: [], frost: [], host: document.querySelector(".contact-beam"), button: document.querySelector(".contact-button") });
       document.querySelectorAll(".work-grid > .work-item").forEach(function (item, i) {
         addDrift(item, item.querySelector(".work-media-box"), 9, i ? 18 : 12, i ? 13 : 8);
       });
@@ -743,12 +833,13 @@
         if (tabs && !tabs.querySelector(".snowcap")) addDrift(tabs, tabs, 5, 7, 5);
         addDrift(getComputedStyle(panel).overflowY === "visible" ? panel : panel.parentElement, panel, 8, 12, 8, tabs);
       });
-      if (scene.button) addDrift(document.querySelector(".contact-beam"), scene.button, 6, 8, 6);
+      if (scene.button) addDrift(scene.host, scene.button, 6, 8, 6);
       if (window.ResizeObserver) { var watch = new ResizeObserver(measure); drifts.forEach(function (d) { watch.observe(d.box); }); watch.observe(key); }
     }
     drifts = scene.drifts; balls = scene.balls; men = scene.men;
     scene.grown = scene.to = 0;
-    document.body.appendChild(sky);
+    document.body.appendChild(sky.cv);
+    findRoom();
   }
   function start() {
     clearTimeout(offTimer);
@@ -756,7 +847,7 @@
     enter();
     snowing = true;
     colors(); measure();
-    void sky.offsetWidth;
+    void sky.cv.offsetWidth;
     root.classList.add("snowing");
   }
   function stop() {
@@ -767,7 +858,7 @@
       snowing = false; held = seen = null;
       balls = []; men = []; air = []; crumbs = [];
       drawAir();
-      sky.width = sky.height = 0;
+      sky.cv.width = sky.cv.height = 0;
       scenes.forEach(function (s) {
         s.balls = []; s.men = [];
         s.drifts.forEach(function (d) { d.cv.width = d.cv.height = 0; d.w = 0; d.h = []; });
@@ -816,9 +907,10 @@
   addEventListener("scroll", function () { if (calm.matches) wake(); }, { passive: true });
   document.addEventListener("visibilitychange", wake);
   document.addEventListener("viewleave", function () {
+    hands(false);
     release(); held = seen = null; air = []; crumbs = [];
     drawAir();
-    sky.remove();
+    sky.cv.remove();
     if (scene) { scene.balls = balls; scene.men = men; }
   });
   document.addEventListener("viewenter", function () {
@@ -830,4 +922,8 @@
 
   function later() { if (window.requestIdleCallback) requestIdleCallback(start, { timeout: 1500 }); else setTimeout(start, 300); }
   if (document.readyState === "complete") later(); else addEventListener("load", later);
+  document.addEventListener("resumelink", function () {
+    start();
+    if (snowing) drifts.forEach(function (d) { if (d.dirty && d.w) paint(d); });
+  });
 })();
