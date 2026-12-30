@@ -1422,7 +1422,8 @@
     this.press = function () {
       var p = where();
       if (!p) return;
-      if (p.her) { warm = 0; change(); } else if (hungry()) give(p.x, p.y + 3);
+      if (p.her) { warm = 0; change(); } else if (hungry()) give(p.x, p.y + 3); else return;
+      document.dispatchEvent(new CustomEvent("mascotplay", { detail: p.her ? "her" : "mandarin" }));
     };
     this.near = function (px, py) {
       var r = canvas.getBoundingClientRect(), unit = cell / scale, x = (px - r.left) / unit - W / 2, y = (py - r.top) / unit - H;
